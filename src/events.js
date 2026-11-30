@@ -44,5 +44,14 @@
     const players={};for(const row of rows){const p=players[row.owner]||(players[row.owner]={owner:row.owner,damage:0,income:0,healing:0});p.damage+=row.damage;p.income+=row.income;p.healing+=row.healing;}
     return{rows:rows.sort((a,b)=>b.damage-a.damage),players:Object.values(players),bossHealing};
   }
-  window.CatoonsEvents={classes,mapping,bosses,phaseClass,categoryOf,dailyBoss,badge,filters,targets,aura,report,escape};
+  // Version 0 preserves the 60-wave format in existing saved matches.
+  function eventFormat(variant='easy',version=1){
+    const insane=variant==='insane',legacy=version===0&&variant!=='easy';
+    const short=variant==='easy';
+    return {name:short?'Fácil':insane?'Insano':legacy?'Normal':'Difícil',legacy,
+      rounds:short?30:60,bossRounds:short?[30]:[20,40,60],hpFractions:short?[1]:[.5,.75,1],
+      multiplier:insane?5:1,cans:short?[5]:insane?[9,15,24]:[3,5,8],
+      clearCoins:short?90:180,clearXp:short?130:260};
+  }
+  window.CatoonsEvents={classes,mapping,bosses,phaseClass,categoryOf,dailyBoss,badge,filters,targets,aura,report,escape,eventFormat};
 })();

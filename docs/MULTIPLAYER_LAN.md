@@ -14,8 +14,9 @@ Criar e encontrar salas exige internet, pois o serviço público PeerServer do P
 - Cada participante pode posicionar, melhorar, reposicionar e vender seus próprios gatinhos.
 - Todos podem pedir o início da rodada e mudar a velocidade.
 - O anfitrião mantém a simulação oficial e envia o estado da partida aos demais jogadores.
-- **Evento diário de boss** separado das fases, disponível solo ou em equipe de até 4 jogadores, com 60 rodadas. O botão **Jogar solo** inicia diretamente, sem criar sala e sem internet.
-- O **Almirante Espinha** invade nas rodadas 20, 40 e 60, ficando mais resistente a cada aparição. A vida também escala com a equipe: solo ×0,66; 2 jogadores ×1,00; 3 jogadores ×1,34; 4 jogadores ×1,68.
+- **Requisitos de conta:** Infinito libera no nível 10 e eventos de bosses no nível 15. Todos os participantes precisam cumprir o nível do modo. Atualize o jogo em todos os aparelhos antes de criar a sala, para permitir a confirmação dos níveis pelo anfitrião.
+- **Evento diário de boss** separado das fases, disponível solo ou em equipe de até 4 jogadores, com 30 rodadas no Fácil ou 60 no Difícil/Insano. No nível 15 ou superior, o botão **Jogar solo** inicia diretamente, sem criar sala e sem internet.
+- O **Almirante Espinha** invade na rodada 30 no Fácil. No Difícil, aparece em 20/40/60 com 50%/75%/100% da vida-base. A vida também escala com a equipe: solo ×0,66; 2 jogadores ×1,00; 3 jogadores ×1,34; 4 jogadores ×1,68.
 - Para compensar equipes menores, cada jogador começa o evento com 🐟 650 solo, 🐟 500 em dupla, 🐟 425 em trio ou 🐟 350 com quatro jogadores. Solo recebe a quantidade normal de balões; em equipe vêm 2× mais.
 - A vida do Almirante é dividida em quatro etapas. No começo e ao perder cada etapa, ele recria um escudo e fica extremamente lento até a proteção ser rompida:
   1. escudo antiblindagem — só recebe dano de quem quebra blindados;
@@ -23,9 +24,9 @@ Criar e encontrar salas exige internet, pois o serviço público PeerServer do P
   3. escudo térmico — só recebe dano de fogo ou laser;
   4. escudo final — todos podem causar dano.
 - Barra de boss própria, com vida segmentada, escudo, etapa e requisito de dano visíveis durante a invasão.
-- O anfitrião escolhe **Normal** ou **Insano** antes de iniciar. O Insano multiplica vida e escudos por cinco, além da escala de equipe. Nas rodadas 18/19, 38/39 e 58/59, um aviso mostra a cobertura antiblindagem, camuflada e térmica da defesa.
+- O anfitrião escolhe **Fácil**, **Difícil** ou **Insano** antes de iniciar. O Insano multiplica vida e escudos por cinco, além da escala de equipe. Nas rodadas 18/19, 38/39 e 58/59, um aviso mostra a cobertura antiblindagem, camuflada e térmica da defesa.
 - O Gato Cipó prende inimigos comuns, mas aplica apenas lentidão nos bosses e mini-bosses: 35% na base, +5 pontos percentuais por tier de Raízes Profundas (até 60%) e 65% por 4s na maestria. Cipós não somam sua lentidão entre si nem a multiplicam com Gelo/escudo: prevalece a redução mais forte. Cada força tem sua própria duração; ataques fracos não prolongam a força da maestria. Veneno não conta como fogo no escudo térmico.
-- Cada invasão derrotada concede a todos os participantes 🥫 3/5/8 latas no Normal ou 🥫 9/15/24 no Insano. O boss final da campanha concede uma lata; mini-bosses não concedem latas. Os recibos da partida impedem duplicação ao reenviar snapshots ou reconectar.
+- Cada invasão derrotada concede a todos os participantes 🥫 5 latas no Fácil, 🥫 3/5/8 no Difícil ou 🥫 9/15/24 no Insano. O boss final da campanha concede uma lata; mini-bosses não concedem latas. Os recibos da partida impedem duplicação ao reenviar snapshots ou reconectar.
 - Derrotar uma invasão libera o broche **Caçador de Almirantes** e a compra do banner **Maré Conquistada**. Concluir as três invasões libera o broche da variante; o Insano também libera cosméticos exclusivos para compra.
 - Nova unidade de suporte **Caixinha de Areia**, com limite global de uma por equipe e três caminhos: ataques universais, velocidade/alcance ou mais salmões por estouros e fazendas.
 - **Eclipse Devorador** e Almirante alternam diariamente à meia-noite de **America/Sao_Paulo**, pelo relógio do dispositivo. O anfitrião define o chefe da sala; partidas em andamento não trocam de chefe.
@@ -53,7 +54,7 @@ Criar e encontrar salas exige internet, pois o serviço público PeerServer do P
 - Os dois devem usar exatamente o mesmo pacote do jogo.
 - Se um convidado perder temporariamente o canal, a equipe pausa por até **60 segundos**. Ele tenta reconectar automaticamente à mesma vaga, mantendo salmões, gatinhos e recompensas. Ao voltar, recebe o estado atual e a equipe continua.
 - Sair ou fechar a sala é uma ação explícita e não inicia recuperação. Encerrado o prazo, o anfitrião libera a vaga; não há migração de anfitrião nem recuperação após fechar/recarregar sua página.
-- Latas, broches e conclusões de mapas são registrados no save de cada participante conectado. As moedas e o XP regulares da tela de vitória continuam sendo registrados apenas no anfitrião nesta versão.
+- Latas, broches e conclusões de mapas são registrados no save de cada participante conectado. Convidados recebem seu próprio bônus de XP pela primeira vitória em cada mapa/dificuldade. As moedas e o XP regulares da tela de vitória continuam sendo registrados apenas no anfitrião nesta versão.
 - A quantidade inicial de participantes é mantida para a escala do boss e das ondas durante a partida, mesmo se alguém sair.
 - Compartilhe o ID apenas com quem você quer convidar. Ele dá acesso à sala enquanto ela estiver aberta.
 - Se o serviço público de salas estiver indisponível, o jogo informa o erro; o modo solo continua disponível.

@@ -1,8 +1,34 @@
 # Checklist de Beta / Playtest
 
-## Objetivo — v0.32.4
+## Objetivo — v0.37.0
 
 Validar se os sistemas atuais funcionam juntos antes de adicionar novas mecânicas grandes.
+
+## Progressão e eventos — v0.37.0
+
+- [ ] Ganhar o bônus de primeira vitória em cada mapa/dificuldade, repetir a fase e recarregar sem repetir o bônus. Saves com a estrela anterior não recebem bônus retroativo.
+- [ ] Confirmar o bônus próprio do convidado quando o anfitrião já concluiu o mapa.
+- [ ] Conferir as quatro identidades nos mapas Difíceis/Impossíveis. Treino, introdução, desafio semanal e Infinito mantêm suas regras próprias.
+- [ ] Concluir Fácil na rodada 30 com uma invasão; Difícil em 60 com bosses em 20/40/60 e vida-base 50%/75%/100%. Conferir as duas espécies de boss e escala de 1–4 jogadores.
+- [ ] Retomar checkpoint anterior e conferir formato legado de 60 rodadas.
+- [ ] Conferir maior perda de vidas por tipo/cor, contagem de escapes, empates, persistência e ausência de dicas no relatório.
+
+## Liberação de modos e sinergias
+
+- [ ] Conferir Infinito bloqueado no nível 9 e liberado no 10; bosses bloqueados no 14 e liberados no 15. São níveis da conta, separados do nível do herói.
+- [ ] Conferir bloqueios na Central, seleção, início solo, checkpoints, entrada e retomada cooperativa. Saves anteriores permanecem guardados.
+- [ ] Em equipe, impedir início se qualquer participante não cumprir o nível, inclusive após troca de conta.
+- [ ] Ler as oito sinergias pelo Almanaque e pelo Menu da partida. Conferir participantes, condição, efeito, destaque das ativas e proteção de gatinhos secretos.
+- [ ] Testar os atalhos da coleção e do Almanaque com toque, teclado e em notebook.
+
+## Objetivos opcionais por mapa
+
+- [ ] Abrir Campanha e expandir “Objetivos opcionais”. Conferir os três bônus e o orçamento do mapa/dificuldade selecionado.
+- [ ] Acompanhar unidades colocadas, salmões gastos e vendas pelo Menu da partida. Herói e níveis comprados entram na contagem; vender não reduz gastos nem colocações.
+- [ ] Vencer e receber 30 moedas por objetivo novo. Repetir a vitória não paga o mesmo objetivo novamente.
+- [ ] Concluir objetivos em partidas diferentes, sair, reabrir e confirmar que o progresso permanece separado por mapa e dificuldade.
+- [ ] Salvar uma nova partida e retomá-la. Checkpoints anteriores à v0.35.0 seguem jogáveis, com objetivos disponíveis na próxima partida.
+- [ ] Confirmar que Treino, Caixinha Misteriosa, Infinito, eventos, introdução e cooperativo não concedem esses bônus.
 
 ## 1. Primeira experiência
 
@@ -155,7 +181,7 @@ Validações automatizadas executadas em 23/10/2026:
 Ainda exige playtest humano: balanceamento de uma partida completa sem atalhos de teste, desempenho em celulares físicos e reconexão entre computadores distintos por LAN/VPN. A integração automatizada não demonstra que uma composição real vence o Insano.
 
 ```text
-Versão: v0.32.4
+Versão: v0.37.0
 Idioma:
 Mapa:
 Tier:

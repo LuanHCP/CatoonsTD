@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <meta name="theme-color" content="#081017">
   <title>Catoons TD</title>
-  <link rel="stylesheet" href="src/style.css?v=0.32.4">
+  <link rel="stylesheet" href="src/style.css?v=0.37.0">
 </head>
 <body>
   <main class="game-shell">
     <header class="hero">
       <div>
-        <span class="eyebrow">NAVEGADOR • v0.32.4 BETA</span>
+        <span class="eyebrow">NAVEGADOR • v0.37.0 BETA</span>
         <h1>Catoons TD</h1>
-        <p>Prepare sua equipe. Proteja o território.</p>
       </div>
       <div class="profile-cluster">
         <button type="button" id="profile-open" class="profile-open" data-go-screen="profile" aria-label="Abrir meu perfil">Meu perfil</button>
@@ -48,45 +47,33 @@
     <section id="screen-hub" class="screen active">
       <section class="lobby-hero panel">
         <div class="lobby-copy">
-          <span class="eyebrow">CENTRAL DE COMANDO</span>
-          <h2>Sua próxima missão<br><em>começa aqui.</em></h2>
-          <p>O progresso é salvo localmente. Vitórias rendem XP e moedas; cada dificuldade concluída acende uma estrela do mapa.</p>
-          <div class="level-card">
-            <div class="level-orb">🎖️ <b id="hub-level">1</b></div>
-            <div class="level-info">
-              <div><b id="hub-xp-text">0/100 XP</b><span id="hub-next-unlock">Próximo gatinho no nível 2</span></div>
-              <div class="xp-track"><i id="hub-xp-fill"></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="hub-mascot" aria-hidden="true">
-          <div class="mascot-moon"></div>
-          <div class="mascot-cat">🐱</div>
-          <div class="mascot-stars">✦　·　✧　·　✦</div>
+          <h2>Monte sua defesa</h2>
+          <p>Escolha seu modo de jogo</p>
         </div>
       </section>
-
 
       <section id="solo-checkpoints" class="checkpoint-list" aria-label="Partidas salvas" hidden></section>
-      <section class="mission-grid" aria-label="Escolha um modo de jogo">
-        <button type="button" class="mission-card campaign-mission" data-select-mode="campaign"><span class="mission-number">01 / EXPLORAR</span><span class="mission-art mission-route" aria-hidden="true">↗</span><b>Campanha</b><p>Escolha um mapa, monte a defesa e conquiste estrelas.</p><span class="mission-meta">SOLO OU EQUIPE <i>Jogar →</i></span></button>
-        <button type="button" class="mission-card infinite-mission" data-select-mode="infinite"><span class="mission-number">02 / SOBREVIVER</span><span class="mission-art" aria-hidden="true">∞</span><b>Infinito</b><p>Ondas sem fim. Até onde sua defesa consegue chegar?</p><span class="mission-meta">SOLO OU EQUIPE <i>Jogar →</i></span></button>
-        <button type="button" class="mission-card boss-mission" data-go-screen="event"><span class="mission-number">03 / ENFRENTAR</span><span class="mission-art" aria-hidden="true">◈</span><b>Boss diário</b><p>Enfrente o boss da rotação nas rodadas 20, 40 e 60, sozinho ou em equipe.</p><span class="mission-meta">SOLO OU EQUIPE · 1–4 <i>Entrar →</i></span></button>
-      </section>
-      <section class="lobby-grid collection-shortcuts">
-        <button class="lobby-card" type="button" data-go-screen="training"><span class="lobby-icon">🧪</span><span><b>Modo treino</b><small>Experimente defesas e inimigos</small></span></button>
+      <section class="hub-launcher" data-scenarios="hub" aria-label="Modos de jogo"></section>
+      <section class="lobby-grid collection-shortcuts" aria-label="Preparar equipe">
         <button class="lobby-card cats-card" type="button" data-go-screen="cats"><span class="lobby-icon">🐱</span><span><b>Gatinhos</b><small>Conheça e evolua sua coleção</small></span></button>
         <button class="lobby-card heroes-card" type="button" data-go-screen="heroes"><span class="lobby-icon">🦸</span><span><b>Heróis</b><small>Escolha o líder da defesa</small></span></button>
         <button class="lobby-card powers-card" type="button" data-go-screen="powers"><span class="lobby-icon">⚡</span><span><b>Poderes</b><small>Prepare sua mochila</small></span></button>
+        <button class="lobby-card" type="button" data-go-screen="cosmetics"><span class="lobby-icon">🥫</span><span><b>Cosméticos</b><small>Personalize seu perfil</small></span></button>
       </section>
 
       <section class="panel hub-summary-panel">
         <div class="panel-head">
           <div>
-            <span class="eyebrow">RESUMO DA CONTA</span>
             <h2>Seu progresso</h2>
           </div>
           <button type="button" id="reset-save" class="danger-button">Apagar progresso</button>
+        </div>
+        <div class="level-card">
+          <div class="level-orb">🎖️ <b id="hub-level">1</b></div>
+          <div class="level-info">
+            <div><b id="hub-xp-text">0/100 XP</b><span id="hub-next-unlock">Próximo gatinho no nível 2</span></div>
+            <div class="xp-track"><i id="hub-xp-fill"></i></div>
+          </div>
         </div>
         <div id="hub-summary" class="progress-summary"></div>
       </section>
@@ -96,69 +83,71 @@
       <section class="panel play-lobby-panel">
         <div class="panel-head">
           <div>
-            <span class="eyebrow">CONFIGURAR MISSÃO</span>
-            <h2>Prepare sua partida</h2>
-            <p>Escolha o modo, o mapa e a dificuldade. Jogue solo ou conecte sua equipe pelo ID da sala.</p>
+            <h2>Jogar</h2>
           </div>
-          <div class="selected-badge" id="selected-map-badge">Bosque dos Gatinhos • Campanha • Fácil</div>
         </div>
 
-        <div class="mode-strip">
-          <div>
-            <span class="eyebrow">01 / MODO DE JOGO</span>
-            <p id="mode-description">Campanha: conclua a fase, derrube o dirigível boss final e conquiste a estrela da dificuldade.</p>
+        <section class="play-modes" aria-label="Modo de jogo">
+          <div id="mode-picker" class="play-mode-picker">
+            <button type="button" class="selected" data-game-mode="campaign" aria-pressed="true">Campanha</button>
+            <button type="button" data-game-mode="infinite" aria-pressed="false">Infinito</button>
+            <button type="button" data-game-mode="random" aria-pressed="false">Caixinha Misteriosa</button>
           </div>
-          <div id="mode-picker" class="mode-picker">
-            <button type="button" class="selected" data-game-mode="campaign"><b>🏁 Campanha</b><small>Complete fases e conquiste estrelas</small></button>
-            <button type="button" data-game-mode="infinite"><b>∞ Infinito</b><small>Sobreviva e supere seu recorde</small></button>
-          </div>
+          <p id="mode-description"></p>
+          <p id="play-mode-lock" class="mode-level-notice" role="status" hidden></p>
           <div id="infinite-record" class="infinite-record" hidden>∞ Recorde: rodada <b>0</b></div>
-        </div>
+        </section>
 
         <div class="mission-setup-grid">
           <div class="mission-map-panel">
-        <div class="setup-step"><span>02</span><h3>Escolha seu mapa</h3><small>Comece pelos mapas iniciantes</small></div>
-        <div id="map-category-picker" class="map-category-picker" aria-label="Categorias de mapas"></div>
-        <div id="map-category-note" class="map-category-note"></div>
-        <div id="map-selection-grid" class="map-selection-grid"></div>
-
-
+            <h3 class="play-section-title">Escolher mapa</h3>
+            <div id="map-category-picker" class="map-category-picker" aria-label="Categorias de mapas"></div>
+            <div id="map-category-note" class="map-category-note"></div>
+            <div id="map-selection-grid" class="map-selection-grid"></div>
           </div>
           <aside class="mission-briefing" aria-label="Dificuldade e equipe">
-        <div class="difficulty-strip">
-          <div>
-            <span class="eyebrow">03 / DIFICULDADE</span>
-            <p id="difficulty-description">Escolha a estrela que quer conquistar.</p>
-          </div>
-          <div id="difficulty-picker" class="difficulty-picker"></div>
-          <button type="button" id="play-enter" class="primary big-action">Entrar no mapa</button>
-        </div>
-         <section class="room-console multiplayer-strip" data-room-panel aria-label="Sala cooperativa">
-          <div class="room-heading"><div><span class="eyebrow">CONEXÃO DA EQUIPE</span><h3>Sua sala</h3></div><span data-room-count class="room-count">1/4 jogadores</span></div>
-          <p data-room-status class="room-status" role="status">Jogue solo ou reúna sua equipe</p>
-          <div data-room-actions class="room-actions">
-            <button type="button" data-room-create class="primary">＋ Criar sala</button>
-            <div class="room-join"><label for="play-room-id">Já tem um ID?</label><div><input id="play-room-id" data-room-input type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 números" aria-label="ID da sala, 8 números"><button type="button" data-room-connect>Conectar →</button></div></div>
-          </div>
-          <div data-room-active class="room-active" hidden>
-            <div class="room-code"><span>ID DA SALA</span><strong data-room-id>···· ····</strong><button type="button" data-room-copy class="ghost">Copiar ID</button></div>
-            <button type="button" data-room-close class="room-leave">Fechar sala</button>
-          </div>
-          <div class="room-roster"><div data-room-slot class="room-slot"><span>01</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div><div data-room-slot class="room-slot"><span>02</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div><div data-room-slot class="room-slot"><span>03</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div><div data-room-slot class="room-slot"><span>04</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div></div>
-          <p data-room-help class="lan-help">Crie uma sala e compartilhe o ID. Seus amigos digitam e conectam.</p>
-        </section>
-         <div class="hero-loadout-strip">
-          <div>
-            <span class="eyebrow">HERÓI EQUIPADO</span>
-            <div id="play-hero-summary" class="play-hero-summary"></div>
-          </div>
-          <button type="button" class="ghost" data-go-screen="heroes">🦸 Trocar herói</button>
-        </div>
-
+            <div class="difficulty-strip">
+              <div>
+                <h3 class="play-section-title">Dificuldade</h3>
+              </div>
+              <div id="difficulty-picker" class="difficulty-picker"></div>
+              <div id="selected-map-badge" class="play-selection" aria-live="polite"></div>
+              <p id="first-victory-bonus" class="first-victory-bonus" hidden></p>
+              <button type="button" id="play-enter" class="primary big-action">Entrar no mapa</button>
+            </div>
+            <section id="map-identity" class="map-identity" aria-label="Identidade do mapa" hidden></section>
+            <details class="play-details map-objectives" id="map-objectives" hidden>
+              <summary id="map-objectives-summary"></summary>
+              <div id="map-objectives-list"></div>
+            </details>
+            <details class="play-details" id="play-team-options">
+             <summary>Equipe e herói</summary>
+             <section class="room-console multiplayer-strip" data-room-panel aria-label="Sala cooperativa">
+              <div class="room-heading"><div><span class="eyebrow">CONEXÃO DA EQUIPE</span><h3>Sua sala</h3></div><span data-room-count class="room-count">1/4 jogadores</span></div>
+              <p data-room-status class="room-status" role="status">Jogue solo ou reúna sua equipe</p>
+              <div data-room-actions class="room-actions">
+                <button type="button" data-room-create class="primary">＋ Criar sala</button>
+                <div class="room-join"><label for="play-room-id">Já tem um ID?</label><div><input id="play-room-id" data-room-input type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 números" aria-label="ID da sala, 8 números"><button type="button" data-room-connect>Conectar →</button></div></div>
+              </div>
+              <div data-room-active class="room-active" hidden>
+                <div class="room-code"><span>ID DA SALA</span><strong data-room-id>···· ····</strong><button type="button" data-room-copy class="ghost">Copiar ID</button></div>
+                <button type="button" data-room-close class="room-leave">Fechar sala</button>
+              </div>
+              <div class="room-roster"><div data-room-slot class="room-slot"><span>01</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div><div data-room-slot class="room-slot"><span>02</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div><div data-room-slot class="room-slot"><span>03</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div><div data-room-slot class="room-slot"><span>04</span><div><b>Vaga livre</b><small>Aguardando</small></div><i></i></div></div>
+              <p data-room-help class="lan-help">Crie uma sala e compartilhe o ID. Seus amigos digitam e conectam.</p>
+            </section>
+             <div class="hero-loadout-strip">
+              <div>
+                <span class="eyebrow">HERÓI EQUIPADO</span>
+                <div id="play-hero-summary" class="play-hero-summary"></div>
+              </div>
+              <button type="button" class="ghost" data-go-screen="heroes">🦸 Trocar herói</button>
+            </div>
+            </details>
           </aside>
         </div>
+        <div class="scenario-list play-scenarios" data-scenarios="play"></div>
       </section>
-
     </section>
 
     <section id="screen-profile" class="screen">
@@ -209,13 +198,14 @@
           <div class="event-copy">
             <span class="eyebrow">SOLO OU COOPERATIVO • BOSS DIÁRIO</span>
             <h2 id="event-title">Maré Blindada</h2>
-            <p id="event-description">O chefe ativo do dia invade a arena nas rodadas 20, 40 e 60.</p>
+            <p id="event-description">Uma invasão na rodada 30.</p>
+            <p id="event-level-lock" class="mode-level-notice" role="status" hidden></p>
             <div class="event-boss-name"><span id="event-icon">🦈</span><div><small id="event-date">CHEFE ATIVO HOJE</small><b id="event-name">Almirante Espinha</b></div></div>
             <div class="event-phase-preview">
               <span>1️⃣ 💥 Antiblindagem</span><span>2️⃣ 👁️ Detecta Camo</span><span>3️⃣ 🔥 Fogo/Laser</span><span>4️⃣ 🐾 Todos</span>
             </div>
             <p id="event-team-scale" class="event-team-scale">🐾 Solo • vida ×0,66 • 🐟 650 iniciais</p>
-            <div class="event-variant-picker" aria-label="Dificuldade do evento"><button type="button" data-event-variant="normal" class="selected"><b>Normal</b><small>Domine as quatro etapas</small></button><button type="button" data-event-variant="insane"><b>☠ Insano</b><small>5× vida e escudos · 3× latas</small></button></div>
+            <div class="event-variant-picker" aria-label="Dificuldade do evento"><button type="button" data-event-variant="easy" class="selected"><b>Fácil</b><small>30 rodadas · 1 boss</small></button><button type="button" data-event-variant="normal"><b>Difícil</b><small>20 / 40 / 60 · 50% / 75% / 100%</small></button><button type="button" data-event-variant="insane"><b>☠ Insano</b><small>5× vida e escudos · 3× latas</small></button></div>
             <p id="event-prize-preview" class="event-prize-preview"></p>
           </div>
         </div>
@@ -307,6 +297,7 @@
               <section id="td-synergy-panel" class="td-synergy-panel" hidden aria-live="polite"></section>
               <div id="match-class-filters" class="cat-class-filters compact-filters" aria-label="Filtrar gatinhos por categoria"></div>
               <div class="td-tower-picker" aria-label="Escolha um gatinho">
+                <button type="button" id="td-mystery-box" aria-label="Caixinha Misteriosa · 200 salmões" hidden><span aria-hidden="true">?</span><small>🐟 200</small></button>
                 <button type="button" data-td-tower="dart" aria-label="Dardo, 77 salmões" title="Dardo • 77 salmões"><span class="tower-icon">🐱</span><small>🐟77</small></button>
                 <button type="button" data-td-tower="frost" aria-label="Gelinho, 105 salmões" title="Gelinho • 105 salmões"><span class="tower-icon">❄️</span><small>🐟105</small></button>
                 <button type="button" data-td-tower="burst" aria-label="Bombinha, 154 salmões" title="Bombinha • 154 salmões"><span class="tower-icon">💥</span><small>🐟154</small></button>
@@ -429,7 +420,7 @@
             <h2>Gatinhos</h2>
             <p>Cada gatinho possui <b>Maestria própria até o nível 50</b>. Use-o nas partidas para ganhar XP, aumentar seus atributos e desbloquear uma habilidade exclusiva + skin dourada no nível máximo.</p>
           </div>
-          <div class="level-chip">🎖️ Nível <b id="cats-level">1</b></div>
+          <div class="collection-guide-actions"><button type="button" class="ghost" data-almanac-section="almanac-synergies">Consultar sinergias</button><div class="level-chip">🎖️ Nível <b id="cats-level">1</b></div></div>
         </div>
         <div id="collection-class-filters" class="cat-class-filters" role="group" aria-label="Filtrar coleção por categoria"></div>
         <div class="cats-mastery-layout">
@@ -487,6 +478,7 @@
 
     <section id="screen-missions" class="screen">
       <section class="panel fieldwork-panel">
+        <div class="scenario-list" data-scenarios="missions"></div>
         <div class="panel-head"><div><span class="eyebrow">PROGRESSO SOLO</span><h2>Missões diárias</h2><p>As missões mudam à meia-noite de Brasília. As moedas entram automaticamente ao concluir.</p></div></div>
         <div id="daily-missions" class="fieldwork-grid"></div>
         <div id="weekly-mission" class="fieldwork-card"></div>
@@ -503,12 +495,21 @@
       </section>
     </section>
     <section id="screen-tutorial" class="screen">
-      <section class="panel tutorial-panel">
+      <nav class="almanac-navigation" aria-label="Seções do Almanaque">
+        <button type="button" data-almanac-section="almanac-synergies">Sinergias</button>
+        <button type="button" data-almanac-section="almanac-enemies">Inimigos e bosses</button>
+        <button type="button" data-almanac-section="almanac-kittens">Gatinhos</button>
+      </nav>
+      <section id="almanac-synergies" class="panel tutorial-panel">
+        <div class="panel-head"><div><span class="eyebrow">GUIA DE COMBINAÇÕES</span><h2>Sinergias</h2><p>Mantenha os participantes em campo. A combinação habilita a sinergia; o efeito acontece quando a condição da ficha é atendida.</p><p>Os participantes podem ficar separados. Para combinar ataques no mesmo inimigo, sobreponha a cobertura deles. Resistências e detecção de camuflados continuam valendo.</p></div><span id="synergy-guide-count" class="level-chip"></span></div>
+        <div id="synergy-guide" class="synergy-guide"></div>
+      </section>
+      <section id="almanac-enemies" class="panel tutorial-panel">
         <div class="panel-head"><div><span class="eyebrow">ALMANAQUE</span><h2>Inimigos e bosses</h2><p>Encontre cada inimigo em uma partida para liberar a ficha com suas resistências e estratégias.</p></div><span id="almanac-count" class="level-chip"></span></div>
         <div id="tutorial-tiers" class="tier-legend"></div>
         <div id="tutorial-balloons" class="cat-collection tutorial-grid"></div>
       </section>
-      <section class="panel tutorial-panel">
+      <section id="almanac-kittens" class="panel tutorial-panel">
         <div class="panel-head">
           <div>
             <span class="eyebrow">GUIA RÁPIDO</span>
@@ -570,9 +571,9 @@
           <input type="file" id="menu-import-save-input" accept="application/json,.json" hidden>
         </div>
         <section class="beta-notice" aria-label="Informações do beta">
-          <b>🧪 Beta v0.32.4</b>
+          <b>🧪 Beta v0.37.0</b>
           <p>O progresso fica salvo somente neste navegador. Exporte seu save regularmente para não perder a evolução ao limpar os dados do navegador ou trocar de computador.</p>
-          <a class="ghost beta-feedback-button" href="https://github.com/LuanHCP/CatoonsTD/issues/new?template=bug_report.md&amp;title=%5BBETA%20v0.32.4%5D%20" target="_blank" rel="noopener noreferrer">🐞 Enviar feedback ou relatar bug</a>
+          <a class="ghost beta-feedback-button" href="https://github.com/LuanHCP/CatoonsTD/issues/new?template=bug_report.md&amp;title=%5BBETA%20v0.37.0%5D%20" target="_blank" rel="noopener noreferrer">🐞 Enviar feedback ou relatar bug</a>
         </section>
         <small id="menu-save-io-status" class="modal-hint" hidden></small>
       </div>
@@ -589,11 +590,21 @@
       <details class="enemy-guide credits-details">
         <summary>🎬 Créditos</summary>
         <div class="credits-body">
-          <p class="credits-game"><b>🐱 Catoons TD</b> <span id="credits-version">v0.32.4</span></p>
+          <p class="credits-game"><b>🐱 Catoons TD</b> <span id="credits-version">v0.37.0</span></p>
           <p>Criado por <b>Luan</b>.</p>
           <p>Trilha sonora, efeitos sonoros e toda a arte das torres, heróis e mapas são originais, feitos direto no jogo.</p>
           <p class="credits-thanks">Obrigado por jogar! 🐾</p>
         </div>
+      </details>
+      <section id="match-map-identity" class="map-identity match-only-action" hidden></section>
+      <details id="match-synergy-guide" class="match-synergy-guide match-only-action" hidden>
+        <summary>Consultar sinergias</summary>
+        <p>Mantenha os participantes em campo. A combinação habilita a sinergia; o efeito acontece quando a condição da ficha é atendida.</p>
+        <div id="match-synergy-guide-list" class="synergy-guide"></div>
+      </details>
+      <details id="match-map-objectives" class="map-objectives match-only-action" hidden>
+        <summary>Objetivos opcionais do mapa</summary>
+        <div id="match-map-objectives-list"></div>
       </details>
       <div class="modal-actions vertical">
         <button type="button" id="menu-resume" class="primary match-only-action">▶ Continuar</button>
@@ -641,15 +652,17 @@
     </div>
   </div>
 
-  <div id="result-screen" class="game-modal result-modal" aria-hidden="true">
+  <div id="result-screen" class="game-modal result-modal" role="dialog" aria-labelledby="result-title" aria-hidden="true">
     <div class="game-modal-card result-card">
-      <div id="result-icon" class="result-icon">🏆</div>
-      <span id="result-kicker" class="eyebrow">FASE CONCLUÍDA</span>
-      <h2 id="result-title">Vitória!</h2>
-      <p id="result-text">Você concluiu a fase.</p>
-      <div id="result-summary" class="result-summary"></div>
-      <div id="result-details" class="match-report"></div>
-      <div class="modal-actions">
+      <div class="result-content">
+        <div id="result-icon" class="result-icon">🏆</div>
+        <span id="result-kicker" class="eyebrow">FASE CONCLUÍDA</span>
+        <h2 id="result-title">Vitória!</h2>
+        <p id="result-text">Você concluiu a fase.</p>
+        <div id="result-summary" class="result-summary"></div>
+        <div id="result-details" class="match-report"></div>
+      </div>
+      <div class="modal-actions result-actions">
         <button type="button" id="result-next" class="primary">Próxima fase →</button>
         <button type="button" id="result-retry">↻ Jogar novamente</button>
         <button type="button" id="result-lobby">⌂ Lobby</button>
@@ -668,12 +681,12 @@
     </div>
   </div>
 
-  <script src="src/events.js?v=0.32.4"></script>
-  <script src="src/fieldwork.js?v=0.32.4"></script>
-  <script src="src/identity.js?v=0.32.4"></script>
-  <script src="src/cloud-save.js?v=0.32.4"></script>
+  <script src="src/events.js?v=0.37.0"></script>
+  <script src="src/fieldwork.js?v=0.37.0"></script>
+  <script src="src/identity.js?v=0.37.0"></script>
+  <script src="src/cloud-save.js?v=0.37.0"></script>
   <script src="src/vendor/peerjs.min.js"></script>
-  <script src="src/multiplayer.js?v=0.32.4"></script>
-  <script src="src/game.js?v=0.32.4"></script>
+  <script src="src/multiplayer.js?v=0.37.0"></script>
+  <script src="src/game.js?v=0.37.0"></script>
 </body>
 </html>

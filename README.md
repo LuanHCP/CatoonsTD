@@ -6,7 +6,9 @@
 
 > **Tower Defense web/desktop desenvolvido de forma iterativa com JavaScript, HTML e CSS, usando IA como copiloto de engenharia.**
 
-**Status:** Beta público · **Build:** v0.32.4
+Objetivos opcionais da campanha solo: até três unidades colocadas, orçamento de salmões e vitória sem vendas. Cada um concede 30 moedas uma vez por mapa e dificuldade. O progresso fica salvo no perfil.
+
+**Status:** Beta público · **Build:** v0.37.0
 **Plataformas:** Navegador moderno em computador e celular · Windows x64 via launcher local
 **Idiomas:** Português (Brasil) e English — detectado pelo navegador, com troca manual no jogo
 
@@ -32,6 +34,17 @@ Para testar localmente, você também pode abrir `index.html` em Edge/Chrome. Pa
 
 ## ✨ Destaques do projeto
 
+- **Primeira vitória por mapa e dificuldade:** +80/+130/+210 XP uma única vez no Fácil/Normal/Difícil.
+- **Identidades nos mapas avançados:** frentes alternadas, rajadas, emboscadas na neblina e procissões protegidas.
+- **Eventos:** Fácil até a rodada 30; Difícil até a 60, com bosses a 50%/75%/100% da vida nas rodadas 20/40/60.
+- **Perdas identificadas:** a derrota destaca o balão que mais tirou vidas, sem dicas automáticas.
+
+- **Modos por nível da conta:** Infinito no nível 10 e bosses no nível 15. No cooperativo, todos precisam cumprir o requisito.
+- **Guia de sinergias:** consulte as oito combinações no Almanaque ou pelo Menu da partida. A coleção tem um atalho; fichas de unidades secretas são reveladas após o desbloqueio.
+
+- **Caixinha Misteriosa**. Escolha um mapa e monte uma equipe surpresa em partidas solo. Cada caixa custa 200 salmões e revela um gatinho quando posicionada.
+- **Primeira Patrulha**. Uma partida de sete rodadas no Bosque para aprender posicionamento e upgrades, com um Mini Dirigível no final.
+- **Desafio semanal**. Doze rodadas com elenco fixo, limite de gatinhos total e por tipo, sem heróis, poderes ou bônus de maestria. A primeira vitória da semana rende 100 moedas. A primeira vitória em um desafio também libera o broche Defensor da Semana.
 - **Missões e treino**. Três missões solo rotativas, recompensa semanal, almanaque de inimigos e um campo de treino sem efeitos no perfil.
 - **Retomada solo**. Campanha e evento têm checkpoints separados entre rodadas. Abra **Continuar partida** na central para retomar.
 
@@ -53,7 +66,7 @@ Para testar localmente, você também pode abrir `index.html` em Edge/Chrome. Pa
 - **Apoie o criador** com QR Code e código Pix, sem conceder vantagens dentro do jogo.
 - **Campanha, modo Infinito e cooperativo experimental para 2–4 jogadores por LAN/VPN**, com carteiras individuais e o dobro de inimigos.
 - **Salas por ID numérico**, entrada automática e quatro vagas visíveis, em um lobby com seleção clara de modos. [Como conectar](docs/MULTIPLAYER_LAN.md).
-- **Evento diário Maré Blindada**, solo ou com até 4 jogadores, separado da campanha. O Almirante Espinha aparece nas rodadas 20, 40 e 60, com vida e economia ajustadas à equipe, quatro escudos especializados e barra de boss própria. Solo funciona offline.
+- **Evento diário Maré Blindada**, solo ou com até 4 jogadores, separado da campanha. O Almirante Espinha aparece na rodada 30 no Fácil ou em 20/40/60 no Difícil/Insano, com vida e economia ajustadas à equipe, quatro escudos especializados e barra de boss própria. Solo funciona offline.
 - **Boss Insano** com 5× de vida e escudo, além de 3× mais latas. Avisos nas duas rodadas anteriores mostram quais requisitos de dano faltam na defesa. O Cipó desacelera bosses e mini-bosses sem imobilizá-los: 35% na base, até 60% em Raízes Profundas e 65% por 4s com maestria. Não multiplica sua lentidão com a do Gelo: vale o efeito mais forte.
 - **Perfil personalizável** com nome, nível, banner, foto e broches permanentes por vitórias no evento e por concluir todos os mapas em cada dificuldade.
 - **Loja de cosméticos**: derrote bosses para ganhar latas de salmão, desbloqueie itens por conquistas e compre/equipe banners e fotos sem vantagens de combate. Moedas, salmões de partida e latas têm carteiras separadas.

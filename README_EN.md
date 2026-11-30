@@ -8,7 +8,13 @@
 
 > **Web/desktop Tower Defense built with HTML, CSS and JavaScript, using AI as an engineering copilot.**
 
-**Status:** Public Beta · **Build:** v0.32.4
+Endless unlocks at account level 10 and boss events at level 15. Every co-op player must meet the requirement. The Almanac and match Menu explain all eight synergies, with secret units hidden until unlocked.
+
+First victories on each map/difficulty grant a one-time +80/+130/+210 XP bonus. Advanced maps have authored route pressure, volleys, ambushes or protected processions. Easy events end at round 30; Hard events spawn bosses at rounds 20/40/60 with 50%/75%/100% base health. Defeat reports identify the balloons responsible for the greatest actual life loss, without tactical hints.
+
+Optional solo campaign objectives: place at most three units, stay within a salmon budget and win without selling. Each awards 30 coins once per map and difficulty. Progress is saved in the profile.
+
+**Status:** Public Beta · **Build:** v0.37.0
 **Platforms:** Modern desktop and mobile browsers · Windows x64 through a lightweight Go launcher
 **Languages:** English and Brazilian Portuguese (auto-detected, switchable in-game)
 
@@ -30,6 +36,9 @@ On GitHub Pages, **Profile → Sign in with Google** can link a guest save and s
 
 ## Highlights
 
+- **Mystery Box** lets you build a surprise team in solo matches. Each box costs 200 salmon and reveals a kitten when placed.
+- **First Patrol** takes new players through seven rounds, from placing and upgrading their first kittens to defeating a Mini Blimp.
+- **Weekly challenges** use a fixed roster, team and per-type limits, and twelve rounds. The first win each week earns 100 coins; the first challenge win also awards a medal.
 - four kitten categories with collection and in-match filters; secret/exclusive unlock status is independent of category;
 - two bosses alternating daily at midnight in São Paulo: Armored Tide and the new **Devouring Eclipse**, whose four local auras stun a marked category and heal within the current health segment, with a 3s warning;
 - distinct Eclipse medals, banners/avatar and a complete-event no-healing achievement;

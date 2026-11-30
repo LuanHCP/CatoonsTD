@@ -2,13 +2,16 @@
 // Profile cosmetics and achievement rewards are independent of match simulation.
 (() => {
   const medals=[
+    {id:'eventEasyVictor',name:'Primeira Maré',icon:'anchor',description:'Conclua o Almirante Espinha no Fácil, na rodada 30.'},
+    {id:'eclipseEasyVictor',name:'Eclipse Dissipado',icon:'moon',description:'Conclua o Eclipse Devorador no Fácil, na rodada 30.'},
+    {id:'weeklyChallengeVictor',name:'Defensor da Semana',icon:'star',description:'Vença um Desafio Semanal com a equipe restrita.'},
     {id:'weeklyDefender',name:'Patrulha da Semana',icon:'shield',description:'Conclua 10 missões diárias em uma mesma semana.'},
     {id:'eclipseSlayer',name:'Caçador do Eclipse',icon:'moon',description:'Derrote uma invasão do Eclipse Devorador.'},
     {id:'eclipseVictor',name:'Fim do Banquete',icon:'moon',description:'Conclua as três invasões do Eclipse Devorador.'},
     {id:'eclipseInsane',name:'Luz Impossível',icon:'crown',description:'Conclua o Eclipse Devorador no Insano.'},
     {id:'eclipsePure',name:'Banquete Negado',icon:'star',description:'Vença as três invasões do Eclipse sem ele recuperar vida em nenhuma delas.'},
     {id:'bossSlayer',name:'Caçador de Almirantes',icon:'anchor',description:'Derrote uma invasão do Almirante Espinha.'},
-    {id:'eventVictor',name:'Guardião da Maré',icon:'shield',description:'Vença as três invasões do evento Normal.'},
+    {id:'eventVictor',name:'Guardião da Maré',icon:'shield',description:'Vença as três invasões do evento Difícil.'},
     {id:'insaneVictor',name:'Lenda Abissal',icon:'crown',description:'Conclua o evento Insano até a rodada 60.'},
     {id:'campaignEasy',name:'Explorador Felino',icon:'star',description:'Conclua todos os mapas na dificuldade Fácil.'},
     {id:'campaignNormal',name:'Defensor Veterano',icon:'star',description:'Conclua todos os mapas na dificuldade Normal.'},
@@ -39,7 +42,7 @@
     for(const id of Array.isArray(src.owned)?src.owned:[])if(byId(id)&&!p.identity.owned.includes(id))p.identity.owned.push(id);
     for(const kind of ['banner','avatar'])if(byId(src[kind])?.kind===kind&&p.identity.owned.includes(src[kind]))p.identity[kind]=src[kind];
     p.honors={bossKills:finite(progress.bossKills),eventWins:finite(progress.eventWins),insaneWins:finite(progress.insaneWins),medals:medals.filter(m=>Array.isArray(progress.medals)&&progress.medals.includes(m.id)).map(m=>m.id),seenRewards:(Array.isArray(progress.seenRewards)?progress.seenRewards:[]).filter(id=>typeof id==='string').slice(-240)};
-    for(const key of ['eclipseKills','eclipseWins','eclipseInsaneWins','eclipsePureWins'])p.honors[key]=finite(progress[key]);
+    for(const key of ['eclipseKills','eclipseWins','eclipseInsaneWins','eclipsePureWins','eventEasyWins','eclipseEasyWins'])p.honors[key]=finite(progress[key]);
     sync(p);
   }
   function sync(p){
@@ -48,6 +51,8 @@
     if(p.honors.bossKills)award('bossSlayer');
     if(p.honors.eventWins)award('eventVictor');
     if(p.honors.insaneWins)award('insaneVictor');
+    if(p.honors.eventEasyWins)award('eventEasyVictor');
+    if(p.honors.eclipseEasyWins)award('eclipseEasyVictor');
     for(const [key,id] of [['eclipseKills','eclipseSlayer'],['eclipseWins','eclipseVictor'],['eclipseInsaneWins','eclipseInsane'],['eclipsePureWins','eclipsePure']])if(p.honors[key])award(id);
     for(const [difficulty,id] of [['easy','campaignEasy'],['normal','campaignNormal'],['hard','campaignHard']]){
       const maps=Object.values(p.maps||{});if(maps.length&&maps.every(map=>map.cleared?.[difficulty]))award(id);
@@ -60,7 +65,7 @@
     if(reward.bossKill)p.honors.bossKills++;
     if(reward.eventWin)p.honors.eventWins++;
     if(reward.insaneWin)p.honors.insaneWins++;
-    for(const [flag,key] of [['eclipseKill','eclipseKills'],['eclipseWin','eclipseWins'],['eclipseInsaneWin','eclipseInsaneWins'],['eclipsePureWin','eclipsePureWins']])if(reward[flag])p.honors[key]++;
+    for(const [flag,key] of [['eclipseKill','eclipseKills'],['eclipseWin','eclipseWins'],['eclipseInsaneWin','eclipseInsaneWins'],['eclipsePureWin','eclipsePureWins'],['eventEasyWin','eventEasyWins'],['eclipseEasyWin','eclipseEasyWins']])if(reward[flag])p.honors[key]++;
     if(reward.mapClear&&p.maps[reward.mapClear]&&['easy','normal','hard'].includes(reward.difficulty))p.maps[reward.mapClear].cleared[reward.difficulty]=true;
     sync(p);return true;
   }

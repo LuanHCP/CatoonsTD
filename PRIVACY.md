@@ -1,6 +1,6 @@
 # Privacidade — Catoons TD
 
-**Última atualização:** 10 de novembro de 2026
+**Última atualização:** 24 de novembro de 2026
 
 O cadastro no Catoons TD é opcional. O modo visitante guarda o progresso no navegador.
 
@@ -19,6 +19,7 @@ O cadastro no Catoons TD é opcional. O modo visitante guarda o progresso no nav
 - Ao jogar pela página do itch.io ou GitHub Pages, essas plataformas podem aplicar suas próprias políticas e registros técnicos.
 - Ao criar ou entrar em uma sala cooperativa, o jogo conecta ao PeerServer público do PeerJS para trocar IDs e dados técnicos de conexão WebRTC. Esse serviço pode receber o endereço IP e metadados de conexão; ele não recebe o save local. O estado da partida circula diretamente entre os participantes.
 - Os demais jogadores da sala podem receber informações técnicas de rede necessárias à conexão direta. Compartilhe o ID da sala somente com pessoas que deseja convidar.
+- O nível da conta é enviado ao anfitrião durante a sessão para conferir os requisitos dos modos: nível 10 para Infinito e nível 15 para bosses.
 - A reconexão utiliza um token temporário de sessão transmitido diretamente ao convidado para recuperar sua vaga por até 60 segundos. Fechar a página não preserva uma partida do anfitrião.
 
 ## Contato

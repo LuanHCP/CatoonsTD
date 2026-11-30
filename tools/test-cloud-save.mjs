@@ -114,6 +114,15 @@ spectator.playing(false);
 await spectator.controller.sync();
 assert.equal(spectator.profile.coins,2040);
 
+spectator.profile.maps.grove={cleared:{easy:true,normal:false,hard:false},wins:1,
+  objectives:{easy:['trio','budget'],normal:[],hard:[]}};
+spectator.controller.persist(spectator.profile);
+await spectator.controller.sync();
+const objectiveDevice=device();
+await signIn(objectiveDevice);
+assert.deepEqual(objectiveDevice.profile.maps.grove.objectives,
+  {easy:['trio','budget'],normal:[],hard:[]},'Map objectives must follow the account to another device');
+
 await pc.controller.signOut();
 await tick();
 assert.equal(pc.controller.owner(),null);

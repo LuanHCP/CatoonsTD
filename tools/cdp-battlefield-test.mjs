@@ -59,11 +59,13 @@ try{
   await waitFor(`document.querySelectorAll('#hero-collection .cat-portrait.has-art').length===4`);
   await screenshot('herois-v0323');
 
-  assert.deepEqual(await run(`Promise.all([...MAP_ART].map(async id=>{
+  const mapIds=await run('Object.keys(maps)');
+  assert.equal(mapIds.length,14);
+  assert.deepEqual(await run(`Promise.all(Object.keys(maps).map(async id=>{
     const image=loadArt(mapArtUrl(id));
     await image.decode();
     return image.naturalWidth;
-  }))`),Array(8).fill(1320));
+  }))`),Array(14).fill(1320));
   const loadedCats=await run(`Promise.all([...Object.keys(types),...Object.keys(HEROES),'elven-wizard'].map(async id=>{
     const image=loadArt(catArtUrl(id));
     await image.decode();
@@ -72,29 +74,25 @@ try{
   assert.deepEqual(loadedCats,Array(22).fill(224));
 
   await run(`setScreen('play');`);
-  for(const [category,count,illustrated] of [['beginner',6,false],['medium',4,true],['hardmaps',2,true],['impossible',2,true]]){
+  for(const [category,count] of [['beginner',6],['medium',4],['hardmaps',2],['impossible',2]]){
     await run(`document.querySelector('[data-map-category="${category}"]').click()`);
     assert.equal(await run('document.querySelectorAll("#map-selection-grid .map-preview").length'),count);
-    if(illustrated){
-      await waitFor(`document.querySelectorAll('#map-selection-grid .map-preview.has-art').length===${count}`);
-      assert(await run(`[...document.querySelectorAll('#map-selection-grid .map-preview-image')].every(img=>
-        img.naturalWidth===1320&&img.getBoundingClientRect().height>0&&getComputedStyle(img).visibility==='visible'
-      )`));
-    }else{
-      assert(await run(`[...document.querySelectorAll('#map-selection-grid .map-preview')].every(preview=>
-        getComputedStyle(preview).backgroundImage!=='none'
-      )`));
-    }
+    await waitFor(`document.querySelectorAll('#map-selection-grid .map-preview.has-art').length===${count}`);
+    assert(await run(`[...document.querySelectorAll('#map-selection-grid .map-preview-image')].every(img=>
+      img.naturalWidth===1320&&img.getBoundingClientRect().height>0&&getComputedStyle(img).visibility==='visible'
+    )`));
+    if(category==='beginner'){await delay(250);await screenshot('previas-iniciantes-v0325');}
     if(category==='medium')await screenshot('previas-mapas-v0324');
   }
-  await run(`document.querySelector('[data-map-choice="church"]').click();document.querySelector('#play-enter').click();`);
-  await waitFor(`Boolean(document.querySelector('#loading-preview.has-art .map-preview-image[src$="/church.webp"]'))`);
-  await waitFor(`document.body.dataset.screen==='game'&&__CatoonsTest.state.map==='church'`);
+  await run(`document.querySelector('[data-map-category="beginner"]').click();
+    document.querySelector('[data-map-choice="grove"]').click();document.querySelector('#play-enter').click();`);
+  await waitFor(`Boolean(document.querySelector('#loading-preview.has-art .map-preview-image[src$="/grove.webp"]'))`);
+  await waitFor(`document.body.dataset.screen==='game'&&__CatoonsTest.state.map==='grove'`);
   await waitFor(`!document.querySelector('#loading-screen').classList.contains('visible')`);
-  for(const map of ['harbor','canyon','ruins','factory','fork','storm','blind','church']){
+  for(const map of mapIds){
     await run(`personalTd.loadSelection('${map}','normal');setScreen('game');`);
     await delay(250);
-    await screenshot('mapa-'+map+'-v0323');
+    await screenshot('mapa-'+map+'-v0325');
   }
 
   const metrics=()=>run(`(()=>{
@@ -157,10 +155,10 @@ try{
   await delay(250);
   await screenshot('gatinhos-em-campo-v0323');
 
-  await run(`setScreen('play');document.querySelector('[data-map-category="medium"]').click();`);
-  await waitFor(`Boolean(document.querySelector('[data-map-choice="harbor"] .map-preview.has-art'))`);
+  await run(`setScreen('play');document.querySelector('[data-map-category="beginner"]').click();`);
+  await waitFor(`Boolean(document.querySelector('[data-map-choice="grove"] .map-preview.has-art'))`);
   const fallback=await run(`new Promise(resolve=>{
-    const preview=document.querySelector('[data-map-choice="harbor"] .map-preview');
+    const preview=document.querySelector('[data-map-choice="grove"] .map-preview');
     const img=preview.querySelector('img');
     preview.classList.remove('has-art');
     img.addEventListener('error',()=>resolve(getComputedStyle(img).visibility==='hidden'
@@ -170,7 +168,7 @@ try{
   assert(fallback,'The map card lost its fallback when the image failed');
 
   assert.deepEqual(errors,[]);
-  console.log('OK: 8 illustrated maps, 22 unit assets, 6 stable viewport/scale combinations in 4 modes, precise bench placement and wave controls.');
+  console.log('OK: 14 illustrated maps, 22 unit assets, 6 stable viewport/scale combinations in 4 modes, precise bench placement and wave controls.');
 }finally{
   try{await call('Page.close');}catch{}
   socket.close();

@@ -11,7 +11,7 @@ try{
   let ready=false;for(let i=0;i<100;i++){if(await evaluate('typeof __CatoonsTest!=="undefined"')){ready=true;break;}await new Promise(resolve=>setTimeout(resolve,100));}if(!ready)throw new Error('Jogo não carregou.');
   original=await evaluate('JSON.stringify(profile)');
   const result=await evaluate(`(()=>{
-    profile=cloneDefaultProfile();profile.level=10;profile.matchTutorialSeen=true;
+    profile=cloneDefaultProfile();profile.level=20;profile.matchTutorialSeen=true;
     personalTd.loadSelection('grove','normal','boss-event','normal');setScreen('game');
     const test=__CatoonsTest,s=test.state,boss=test.makeDailyBoss(20);boss.id=s.nextEnemyId++;boss.d=100;boss.speed=100;boss.bossShieldHp=0;
     const p=test.pointAt(boss.d,0),tower={id:1,type:'vine',owner:'host',x:p.x+40,y:p.y,paths:[0,0,0],level:1,cool:0,spent:225};

@@ -13,11 +13,12 @@ try{
   const [host,guest]=clients;
   for(const client of clients)await until(()=>client.eval('typeof personalTd!=="undefined"&&typeof __CatoonsTest!=="undefined"'), 'Jogo não carregou.');
   for(const client of clients)await client.eval(`EventRules.dailyBoss=()=>({...EventRules.bosses.${testBoss},dateKey:'2026-11-04'});true`);
-  for(const client of clients){original.push(await client.eval('JSON.stringify(profile)'));await client.eval('profile=cloneDefaultProfile();profile.matchTutorialSeen=true;saveProfile();true');}
+  for(const client of clients){original.push(await client.eval('JSON.stringify(profile)'));await client.eval('profile=cloneDefaultProfile();profile.level=20;profile.matchTutorialSeen=true;saveProfile();true');}
   await guest.eval(`(()=>{const original=Peer.prototype.connect;Peer.prototype.connect=function(...args){const conn=original.apply(this,args);window.__testConnection=conn;return conn;};return true;})()`);
   const id=await host.eval('CatoonsLan.createRoom()');await guest.eval(`CatoonsLan.joinRoom('${id}')`);
   await until(()=>host.eval('CatoonsLan.playerCount===2'), 'Anfitrião não confirmou a equipe.');
   await host.call('Page.bringToFront');
+  await until(()=>host.eval("teamModeUnlocked('boss-event')"),'A equipe não confirmou o nível 20.');
   await host.eval(`document.querySelector('[data-screen="event"]').click();document.querySelector('[data-event-variant="insane"]').click();document.querySelector('#event-start').click();true`);
   await wait(1700);await guest.call('Page.bringToFront');await wait(1700);
   await until(async()=>(await Promise.all(clients.map(client=>client.eval(`document.body.dataset.screen==='game'`)))).every(Boolean),'Evento não abriu.');

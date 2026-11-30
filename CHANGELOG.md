@@ -1,5 +1,67 @@
 # Changelog
 
+## v0.37.0 — progressão, identidades dos mapas e bosses
+
+- Primeira vitória de cada mapa/dificuldade dá +80/+130/+210 XP no Fácil/Normal/Difícil. O bônus não se repete e usa as estrelas existentes; o XP normal da partida continua disponível. Convidados recebem seu próprio bônus, sem duplicação por snapshots.
+- Vale Bifurcado alterna frentes; Ponte da Tempestade usa salvas; Passagem Cega concentra emboscadas camufladas; Festa na Igreja traz procissões protegidas por Anjos e Curandeiros. Regras especiais aplicadas à campanha e à Caixinha Misteriosa.
+- Boss Fácil: uma invasão na rodada 30. Difícil: rodadas 20/40/60, com 50%/75%/100% da vida-base. Insano continua com 5× vida e escudos. Recompensas e broches do Fácil são próprios.
+- Checkpoints antigos preservam o formato e o balanceamento anteriores do evento.
+- Derrota identifica o balão que mais retirou vidas na partida, com cor, quantidade e empates, sem recomendação de unidade ou estratégia. O histórico segue no checkpoint e no relatório cooperativo.
+
+
+## v0.36.1 — bosses no nível 15
+
+- Eventos de bosses passam a liberar no nível 15 da conta, inclusive para todos os participantes do cooperativo.
+- Infinito continua no nível 10. Partidas salvas e progresso permanecem preservados.
+
+
+## v0.36.0 — liberação de modos e guia de sinergias
+
+- Infinito libera no nível 10 da conta; eventos de bosses, no nível 20. Central, seleção de modos, checkpoints e cooperativo indicam os requisitos. O anfitrião aguarda que todos na equipe cumpram o nível exigido.
+- Progresso, conquistas e partidas salvas permanecem guardados quando o modo está bloqueado.
+- Almanaque com as oito sinergias, participantes, condições e efeitos. Gatinhos secretos só são revelados após o desbloqueio.
+- Acesso ao guia pela coleção e consulta no Menu da partida, com as sinergias ativas destacadas.
+
+
+## v0.35.0 — objetivos opcionais por mapa
+
+- Três bônus da campanha solo em cada mapa e dificuldade: vencer com até três unidades colocadas, respeitar um orçamento de salmões ou vencer sem vender. Podem ser concluídos em vitórias diferentes.
+- Cada objetivo concede 30 moedas uma única vez. Seleção de mapas, Menu da partida e resultado mostram o progresso, com histórico salvo no perfil e na nuvem.
+- O orçamento considera compras, upgrades, herói e níveis comprados. Vendas não descontam gastos nem unidades colocadas. Novos checkpoints preservam a tentativa; checkpoints anteriores continuam jogáveis e habilitam os objetivos na próxima partida.
+
+## v0.34.3 — seleção de modos na Central
+
+- Campanha, Infinito, Caixinha Misteriosa, Boss diário, Desafio semanal e Treino ficam juntos em um painel, com uma explicação curta de cada modo.
+- A Primeira Patrulha ganha um atalho para quem ainda não concluiu a introdução.
+- Banner compacto e atalhos de preparação da equipe separados da escolha de modo.
+
+## v0.34.2 — saída da tela de vitória no celular
+
+- Os botões de resultado ficam visíveis em telas baixas e no celular deitado. O resumo e as estatísticas podem ser rolados sem mover os botões.
+
+## v0.34.1 — efeitos de combate
+
+- Projéteis com silhuetas distintas, novos rastros para laser e eletricidade e impactos próprios para gelo, magia e fogo sombrio.
+- Explosões do Bombinha mostram a área atingida. Avião e bomba do Observador ganharam arte própria.
+- Efeitos simplificados em ondas densas e quando a preferência por movimento reduzido está ativa.
+
+## v0.34.0 — Caixinha Misteriosa e Central
+
+- Novo modo solo com 380 salmões iniciais, caixas de 200 salmões, sorteio após posicionamento válido e a primeira caixa garantida de ataque.
+- Gatinhos secretos podem sair em qualquer conta durante a partida. O modo usa os upgrades normais e tem um save de partida próprio.
+- Central com atalhos mais claros e tela de Jogar com seletores compactos, prévias ilustradas e opções de equipe recolhidas.
+
+## v0.33.0 — primeira partida e desafios semanais
+
+- Primeira Patrulha com sete rodadas no Bosque, orçamento para experimentar a equipe inicial e um Mini Dirigível no final.
+- Três desafios solo em rotação semanal, com lista fixa de gatinhos, limite total e por tipo e uma recompensa por semana.
+- Novos cartões ilustrados e efeitos de ataque distintos para explosões, gelo, eletricidade, magia e disparos.
+
+## v0.32.5 — arte dos mapas iniciantes
+
+- Novos cenários para Bosque dos Gatinhos, Prado das Patinhas, Riacho do Novelo, Serra Felina, Jardim das Lanternas e Pedágio da Meia-Noite.
+- As ilustrações aparecem na seleção de mapas, na tela de carregamento e durante a partida.
+
 ## v0.32.4 — prévias dos mapas
 
 - Restaura as ilustrações na seleção de mapas e na tela de carregamento.

@@ -8,6 +8,7 @@ const call=(method,params={})=>new Promise((resolve,reject)=>{const key=++id;pen
 const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 await call('Runtime.enable');await wait(600);
+await evaluate('profile.level=20;saveProfile();true');
 await evaluate(`EventRules.dailyBoss=()=>({...EventRules.bosses.spine,dateKey:'2026-11-03'});true`);
 await call('Emulation.setDeviceMetricsOverride',{width:740,height:430,deviceScaleFactor:1.35,mobile:false});
 await evaluate(`setScreen('hub');true`);await wait(250);

@@ -14,6 +14,137 @@ const I18N_LANG=(()=>{
   return /^pt/i.test(nav)?'pt':'en';
 })();
 const I18N_EN={
+  "Os inimigos atravessaram sua defesa.":"The enemies broke through your defenses.",
+  "Veja o resultado da partida.":"View the match results.",
+  "A aura atordoa a categoria marcada e alimenta a cura do boss.":"The aura stuns the marked class and feeds the boss's healing.",
+  "Quatro etapas com escudos de antiblindagem, camuflagem, fogo/laser e dano livre.":"Four stages with armor-breaking, camo detection, fire/laser and unrestricted damage shields.",
+  "30 rodadas · 1 boss":"30 rounds · 1 boss",
+  "latas por invasão":"cans per invasion",
+  "Identidade do mapa":"Map identity",
+  "Frentes alternadas":"Alternating fronts",
+  "A partir da rodada 5, uma frente concentra 75% dos balões, depois a outra; a terceira rodada divide a pressão igualmente.":"From round 5, one front takes 75% of the balloons, then the other; the third round splits the pressure evenly.",
+  "Rajadas da tempestade":"Storm gusts",
+  "A cada 4 rodadas, os balões chegam em salvas compactas de cinco, com rápidos misturados e intervalos entre as salvas.":"Every 4 rounds, balloons arrive in compact volleys of five, with fast balloons mixed in and breaks between volleys.",
+  "Embuçadas na neblina":"Fog ambushes",
+  "Após o primeiro terço da fase, cada terceira rodada concentra camuflados. Nas dificuldades Normal e Difícil, as emboscadas finais também trazem camuflados blindados.":"After the first third of the stage, every third round concentrates camo balloons. On Normal and Hard, late ambushes also bring armored camo balloons.",
+  "Procissões protegidas":"Protected processions",
+  "A partir da rodada 8, cada quarta rodada começa com um Anjo e um Curandeiro em cada rota. Os bancos mantêm a visão por cima dos pilares.":"From round 8, every fourth round starts with an Angel and a Healer on each route. Benches keep sightlines clear above the pillars.",
+  "Bônus de primeira vitória":"First victory bonus",
+  "incluído no total":"included in total",
+  "Primeira vitória nesta dificuldade":"First victory on this difficulty",
+  "Balão que mais tirou vidas":"Balloon that cost the most lives",
+  "Balões que mais tiraram vidas":"Balloons that cost the most lives",
+  "Vidas retiradas":"Lives lost",
+  "Quantidade que escapou":"Escaped count",
+  "Empate na maior perda de vidas.":"Tie for the most lives lost.",
+  "Desde a retomada deste save.":"Since this save was resumed.",
+  "Uma invasão na rodada 30.":"One invasion at round 30.",
+  "Três invasões nas rodadas 20, 40 e 60.":"Three invasions at rounds 20, 40 and 60.",
+  "Vida: 50% / 75% / 100%.":"Health: 50% / 75% / 100%.",
+  "Rodadas dos bosses":"Boss rounds",
+  "Invasões vencidas":"Invasions defeated",
+  "regras anteriores":"previous rules",
+  "Sinergias":"Synergies",
+  "Seções do Almanaque":"Almanac sections",
+  "GUIA DE COMBINAÇÕES":"COMBINATION GUIDE",
+  "Mantenha os participantes em campo. A combinação habilita a sinergia; o efeito acontece quando a condição da ficha é atendida.":"Keep the participants on the field. The combination enables the synergy; its effect triggers when the condition on the card is met.",
+  "Os participantes podem ficar separados. Para combinar ataques no mesmo inimigo, sobreponha a cobertura deles. Resistências e detecção de camuflados continuam valendo.":"Participants can stand apart. Overlap their coverage to combine attacks on the same enemy. Resistances and camo detection still apply.",
+  "Participantes":"Participants",
+  "Como funciona":"How it works",
+  "Disponível para montar":"Ready to build",
+  "Ativa em campo":"Active on the field",
+  "Sinergia secreta":"Secret synergy",
+  "Gatinho secreto":"Secret kitten",
+  "Descubra o gatinho secreto para revelar esta combinação.":"Discover the secret kitten to reveal this combination.",
+  "combinações":"combinations",
+  "reveladas":"revealed",
+  "Consultar sinergias":"Synergy guide",
+  "Libera no nível":"Unlocks at level",
+  "Nível da conta":"Account level",
+  "Continue na campanha para liberar este modo.":"Keep playing the campaign to unlock this mode.",
+  "Este requisito vale para cada jogador da equipe.":"Every player on the team must meet this requirement.",
+  "Todos os jogadores precisam atingir o nível exigido. Aguardando confirmação da equipe.":"All players must reach the required level. Waiting for team confirmation.",
+  "Objetivos opcionais":"Optional objectives",
+  "Objetivos opcionais do mapa":"Optional map objectives",
+  "Equipe enxuta":"Small team",
+  "Economia de salmões":"Salmon saver",
+  "Sem despedidas":"No goodbyes",
+  "Vença colocando até 3 unidades no total. Herói e gatinhos vendidos também contam.":"Win with at most 3 units placed in total. Heroes and sold kittens count too.",
+  "Vença sem vender nenhum gatinho.":"Win without selling any kittens.",
+  "Vença gastando até":"Win spending at most",
+  "Compras, upgrades e níveis comprados do herói contam. Vendas não devolvem orçamento.":"Purchases, upgrades and purchased hero levels count. Sales do not restore the budget.",
+  "Bônus da campanha solo, por mapa e dificuldade. Pode concluir em vitórias diferentes. Cada objetivo paga uma vez.":"Solo campaign bonuses, per map and difficulty. Complete them across different victories. Each objective pays once.",
+  "Concluído anteriormente":"Previously completed",
+  "Condição mantida":"Condition still met",
+  "Tente na próxima partida":"Try again next match",
+  "Novo objetivo concluído":"New objective completed",
+  "Os objetivos estarão disponíveis na próxima partida. Este save é de uma versão anterior.":"Objectives will be available next match. This checkpoint is from an earlier version.",
+  "unidades colocadas":"units placed",
+  "salmões gastos":"salmon spent",
+  "vendas":"sales",
+  "Campanha":"Campaign",
+  "Infinito":"Endless",
+  "Boss diário":"Daily boss",
+  "Escolha seu modo de jogo":"Choose your game mode",
+  "Preparar equipe":"Prepare your team",
+  "Comece por aqui":"Start here",
+  "Aprenda o básico em 7 rodadas.":"Learn the basics in 7 rounds.",
+  "Escolha um mapa e conquiste estrelas.":"Choose a map and earn stars.",
+  "Veja até onde sua defesa aguenta.":"See how far your defense can go.",
+  "Sorteie sua equipe com caixas de 200 salmões.":"Draw your team from boxes costing 200 salmon.",
+  "Enfrente o chefe do dia, solo ou com amigos.":"Face today's boss solo or with friends.",
+  "Equipe limitada e recompensa semanal.":"Limited roster and a weekly reward.",
+  "Experimente gatinhos e inimigos livremente.":"Try out kittens and enemies freely.",
+  "Modo treino":"Training",
+  "Cosméticos":"Cosmetics",
+  "Personalize seu perfil":"Customize your profile",
+  "Caixinha Misteriosa":"Mystery Box",
+  "Jogar solo":"Play solo",
+  "Uma caixa, um gatinho surpresa.":"One box, one mystery kitten.",
+  "Vença a fase.":"Clear the map.",
+  "Supere seu recorde.":"Beat your record.",
+  "Escolher mapa":"Choose a map",
+  "Escolher mapa →":"Choose a map →",
+  "Monte sua defesa":"Build your defense",
+  "Jogar":"Play",
+  "Solo ou em equipe":"Solo or co-op",
+  "Modos de jogo":"Game modes",
+  "Modo de jogo":"Game mode",
+  "Equipe e herói":"Team and hero",
+  "Sala cooperativa":"Co-op room",
+  "O modo Caixinha Misteriosa é solo. Saia da sala para iniciar.":"Mystery Box is solo. Leave the room to start.",
+  "Cada caixa custa 200 salmões. Escolha o lugar antes de descobrir o gatinho.":"Each box costs 200 salmon. Choose a spot before you find out which kitten it holds.",
+  "A primeira caixa traz um gatinho de ataque. Gatinhos secretos podem sair durante a partida.":"The first box contains an attacking kitten. Secret kittens can appear during the match.",
+  "Escolha um ponto do mapa para revelar o gatinho.":"Choose a spot on the map to reveal the kitten.",
+  "Todos os gatinhos elegíveis atingiram o limite.":"All eligible kittens are at their limit.",
+  "Caixinha revelada":"Mystery box opened",
+  "Primeira Patrulha":"First Patrol",
+  "Última Missa":"Last Mass",
+  "Travessia Elétrica":"Thunder Crossing",
+  "Turno da Meia-Noite":"Midnight Shift",
+  "Desafio semanal":"Weekly challenge",
+  "Primeira partida":"First match",
+  "Aprenda a posicionar e evoluir gatinhos. Derrube o Mini Dirigível na última rodada.":"Learn to place and upgrade kittens. Take down the Mini Blimp in the final round.",
+  "Equipe fixa, sem heróis, poderes ou bônus de maestria.":"Fixed roster, with no heroes, powers or mastery bonuses.",
+  "Equipe disponível":"Available kittens",
+  "por tipo":"per type",
+  "em campo":"on the field",
+  "Primeira vitória":"First win",
+  "Começar patrulha":"Start patrol",
+  "Inicie a rodada quando sua defesa estiver pronta. Use 2× ou 3× para acelerar a partida.":"Start the round when your defense is ready. Use 2× or 3× to speed up the match.",
+  "Detalhes do desafio":"Challenge details",
+  "Jogar desafio":"Play challenge",
+  "Jogar de novo":"Play again",
+  "Recompensa recebida":"Reward claimed",
+  "Saia da sala cooperativa para jogar esta missão solo.":"Leave the co-op room to play this solo mission.",
+  "Gatinho fora da equipe desta missão.":"This kitten is outside the mission roster.",
+  "Limite de gatinhos em campo atingido.":"You've reached the limit for kittens on the field.",
+  "Aguarde o fim da rodada atual.":"Wait for the current round to end.",
+  "Em andamento":"In progress",
+  "Heróis e poderes ficam fora desta missão.":"Heroes and powers are unavailable in this mission.",
+  "Mini Dirigível na última rodada.":"Mini Blimp in the final round.",
+  "Dirigível na última rodada.":"Boss blimp in the final round.",
+  "Toda segunda, à meia-noite de Brasília.":"Rotates every Monday at midnight, Brasília time.",
   "Todos":"All",
   "Padrão":"Standard",
   "Mágico":"Magic",
@@ -132,8 +263,8 @@ const I18N_EN={
   "s • bosses: lentidão": "s • boss slow",
   "Não causa dano por padrão: prende inimigos comuns e desacelera bosses sem pará-los. Combine com torres de dano.": "Deals no damage by default: roots regular enemies and slows bosses without stopping them. Combine with damage towers.",
   "O último escudo aceita todos os ataques. O Cipó desacelera bosses sem prendê-los.": "The last shield accepts every attack. Vine Cat slows bosses without rooting them.",
-  "NAVEGADOR • v0.32.4 BETA": "BROWSER • v0.32.4 BETA",
-  "🧪 Beta v0.32.4": "🧪 Beta v0.32.4",
+  "NAVEGADOR • v0.37.0 BETA": "BROWSER • v0.37.0 BETA",
+  "🧪 Beta v0.37.0": "🧪 Beta v0.37.0",
   "FICHA DE UPGRADES": "UPGRADE SHEET",
   "CAMINHO": "PATH",
   "EVOLUÇÃO": "PROGRESSION",
@@ -1721,9 +1852,8 @@ const MAP_CATEGORIES=[
   {id:'impossible',name:$t('Impossíveis'),icon:'💀',maps:['blind','church'],description:$t('2 desafios máximos de duas rotas: neblina ou caminhos em cruz, visão bloqueada, pouca economia e inimigos mais fortes.')}
 ];
 
-const MAP_ART=new Set(MAP_CATEGORIES.slice(1).flatMap(category=>category.maps));
 const mapArtUrl=id=>`assets/maps/${id}.webp`;
-const mapPreviewArt=id=>MAP_ART.has(id)?`<img class="map-preview-image" src="${mapArtUrl(id)}" alt="" decoding="async" width="1320" height="744">`:'';
+const mapPreviewArt=id=>`<img class="map-preview-image" src="${mapArtUrl(id)}" alt="" decoding="async" width="1320" height="744">`;
 const catArtUrl=id=>`assets/gatinhos/${id}.webp`;
 const artImages=new Map();
 function loadArt(url){
@@ -2284,7 +2414,7 @@ const DEFAULT_PROFILE = {
     electric:{level:1,xp:0,maxRewardClaimed:false}, vine:{level:1,xp:0,maxRewardClaimed:false}, salmon:{level:1,xp:0,maxRewardClaimed:false}, litter:{level:1,xp:0,maxRewardClaimed:false}, sniper:{level:1,xp:0,maxRewardClaimed:false},
     boomerang:{level:1,xp:0,maxRewardClaimed:false}, alchemist:{level:1,xp:0,maxRewardClaimed:false}, chronomancer:{level:1,xp:0,maxRewardClaimed:false}, demonking:{level:1,xp:0,maxRewardClaimed:false}, mister:{level:1,xp:0,maxRewardClaimed:false}, celestial:{level:1,xp:0,maxRewardClaimed:false}
   },
-  maps:Object.fromEntries(Object.keys(maps).map(id=>[id,{cleared:{easy:false,normal:false,hard:false},wins:0}])),
+  maps:Object.fromEntries(Object.keys(maps).map(id=>[id,{cleared:{easy:false,normal:false,hard:false},wins:0,objectives:Fieldwork.normalizeMapObjectives()}])),
   inventory:{frenzy:1,focus:0,blizzard:0,cash:0,heal:0},
   ownedSkins:{},
   equippedSkins:{},
@@ -2293,18 +2423,40 @@ const DEFAULT_PROFILE = {
   infiniteBest:Object.fromEntries(Object.keys(maps).map(id=>[id,{easy:0,normal:0,hard:0}]))
 };
 
-const CHECKPOINT_MODES=['campaign','boss-event'];
+const CHECKPOINT_MODES=['campaign','boss-event','random'];
+const EVENT_RULES_VERSION=1;
+const MODE_LEVEL_REQUIREMENTS={infinite:10,'boss-event':15};
+let roomPlayerLevels={},reportedModeLevel=null;
+function modeUnlocked(mode){return profile.level>=(MODE_LEVEL_REQUIREMENTS[mode]||1);}
+function teamModeUnlocked(mode){
+  if(!modeUnlocked(mode))return false;
+  const required=MODE_LEVEL_REQUIREMENTS[mode],lan=window.CatoonsLan;
+  return !required||!lan?.isHost||!lan.connected||lan.players.every(id=>id==='host'||roomPlayerLevels[id]>=required);
+}
+function modeLevelLabel(mode){return $t('Libera no nível')+' '+MODE_LEVEL_REQUIREMENTS[mode];}
+function modeLevelNotice(mode){return '🔒 '+modeLevelLabel(mode)+' · '+$t('Nível da conta')+' '+profile.level+'. '+$t('Continue na campanha para liberar este modo.');}
+function teamModeLevelNotice(mode){return modeUnlocked(mode)?'🔒 '+modeLevelLabel(mode)+'. '+$t('Todos os jogadores precisam atingir o nível exigido. Aguardando confirmação da equipe.'):modeLevelNotice(mode);}
+function renderRoomLevelBadges(){
+  const lan=window.CatoonsLan;if(!lan||lan.role==='solo')return;
+  $$('[data-room-panel]').forEach(panel=>panel.querySelectorAll('[data-room-slot]').forEach((slot,index)=>{
+    const id=['host','p2','p3','p4'][index];
+    const level=id===lan.localPlayerId?profile.level:roomPlayerLevels[id];
+    if(level&&slot.classList.contains('occupied')&&!slot.classList.contains('recovering'))slot.querySelector('small').textContent=$t('Nível da conta')+' '+level;
+  }));
+}
+const MYSTERY_BOX_COST=200;
+const MYSTERY_START_MONEY=380;
 const LOBBY_SCREENS=['hub','play','event','profile','cosmetics','cats','heroes','powers','tutorial','missions','training'];
-const CHECKPOINT_FIELDS=['map','difficulty','mode','eventVariant','eventBossId','matchId','wave','lastClearedWave','lastFarmPaidWave','lives','gameSpeed','nextTowerId','nextEnemyId','hero','towers','soldTowers','bossHealing','progressAwards','effects','masterySession','unitPlacedThisMatch','shadowBloons','airstrikes','bombs','worstLeak'];
+const CHECKPOINT_FIELDS=['map','difficulty','mode','eventVariant','eventBossId','matchId','wave','lastClearedWave','lastFarmPaidWave','lives','gameSpeed','nextTowerId','nextEnemyId','hero','towers','soldTowers','bossHealing','progressAwards','effects','masterySession','unitPlacedThisMatch','shadowBloons','airstrikes','bombs','worstLeak','objectivesVersion','eventRulesVersion','leakTotals','leakReportComplete'];
 function normalizeCheckpoints(saved){
   const slots={};
   for(const mode of CHECKPOINT_MODES){
     const slot=saved?.[mode];
     if(slot?.schema!==1||slot.mode!==mode||!Object.hasOwn(maps,slot.map)||!Object.hasOwn(difficulties,slot.difficulty))continue;
-    const rounds=mode==='boss-event'?60:mapRounds(slot.map,slot.difficulty);
+    const rounds=mode==='boss-event'?EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).rounds:mapRounds(slot.map,slot.difficulty);
     if(typeof slot.matchId!=='string'||!slot.matchId||!Number.isInteger(slot.wave)||slot.wave<0||slot.wave>=rounds)continue;
     if(!Number.isFinite(slot.money)||slot.money<0||!Number.isFinite(slot.lives)||slot.lives<=0||!Number.isFinite(slot.savedAt))continue;
-    if(mode==='boss-event'&&(!Object.hasOwn(EventRules.bosses,slot.eventBossId)||!['normal','insane'].includes(slot.eventVariant)))continue;
+    if(mode==='boss-event'&&(!Object.hasOwn(EventRules.bosses,slot.eventBossId)||!['easy','normal','insane'].includes(slot.eventVariant)))continue;
     if(!Array.isArray(slot.towers)||!Array.isArray(slot.soldTowers)||!Array.isArray(slot.progressAwards)||!slot.masterySession||!slot.effects)continue;
     if(slot.towers.some(t=>!t||!Object.hasOwn(types,t.type)||!Number.isFinite(t.x)||!Number.isFinite(t.y)))continue;
     if(slot.soldTowers.some(t=>!t||!Object.hasOwn(types,t.type))||slot.hero&&!Object.hasOwn(HEROES,slot.hero.type))continue;
@@ -2314,7 +2466,7 @@ function normalizeCheckpoints(saved){
 }
 function cloneDefaultProfile(){
   const p=JSON.parse(JSON.stringify(DEFAULT_PROFILE));window.CatoonsIdentity.normalize(p);
-  p.missions=Fieldwork.normalize();p.discoveries=[];p.checkpoints={};
+  p.missions=Fieldwork.normalize();p.scenarios=Fieldwork.normalizeScenarios();p.discoveries=[];p.checkpoints={};
   return p;
 }
 function requiredXp(level){ return Math.round(100*Math.pow(1.30,Math.max(0,level-1))); }
@@ -2330,6 +2482,7 @@ function normalizeProfile(saved){
     const src=saved.maps&&saved.maps[id];
     if(!src) continue;
     p.maps[id].wins=Math.max(0,Math.floor(Number(src.wins)||0));
+    p.maps[id].objectives=Fieldwork.normalizeMapObjectives(src.objectives);
     if(src.cleared){
       for(const d of difficultyOrder) p.maps[id].cleared[d]=Boolean(src.cleared[d]);
     }else if(src.stars!=null){
@@ -2395,6 +2548,7 @@ function normalizeProfile(saved){
   }
   window.CatoonsIdentity.normalize(p,saved);
   p.missions=Fieldwork.normalize(saved.missions);
+  p.scenarios=Fieldwork.normalizeScenarios(saved.scenarios);
   p.discoveries=Fieldwork.discoveries.filter(id=>Array.isArray(saved.discoveries)&&saved.discoveries.includes(id));
   p.checkpoints=normalizeCheckpoints(saved.checkpoints);
   return p;
@@ -2432,7 +2586,11 @@ let cloudSaves=null;
 let profile=initialAccount?normalizeProfile(initialAccount.profile):loadProfile();
 let personalTd=null;
 let lobbySelection={map:'grove',difficulty:'easy',mode:'campaign',category:'beginner'};
-let eventVariant='normal';
+function roomBusy(){
+  const lan=window.CatoonsLan;
+  return Boolean(lan?.isHost||lan?.isGuest||lan?.recovering||['creating','joining'].includes(lan?.status));
+}
+let eventVariant='easy';
 let eventSchedule=EventRules.dailyBoss(),eventBossId=eventSchedule.id;
 
 function initClassFilters(){
@@ -2777,10 +2935,12 @@ function grantXp(amount){
 }
 
 function nextUnlock(){
-  const locked=Object.entries(types).filter(([,t])=>t.unlockLevel>profile.level).sort((a,b)=>a[1].unlockLevel-b[1].unlockLevel);
+  const locked=[...Object.values(types).map(t=>({level:t.unlockLevel,name:t.name})),
+    ...Object.entries(MODE_LEVEL_REQUIREMENTS).map(([mode,level])=>({level,name:$t(mode==='infinite'?'Infinito':'Boss diário')}))]
+    .filter(item=>item.level>profile.level).sort((a,b)=>a.level-b.level);
   if(!locked.length) return $t('Todos os gatinhos atuais já foram liberados.');
-  const level=locked[0][1].unlockLevel;
-  const names=locked.filter(([,t])=>t.unlockLevel===level).map(([,t])=>t.name).join(', ');
+  const level=locked[0].level;
+  const names=locked.filter(item=>item.level===level).map(item=>item.name).join(', ');
   return $T`Próximo: ${names} no nível ${level}`;
 }
 
@@ -2799,6 +2959,7 @@ function setScreen(id,pushHistory=true){
     try{history.pushState({screen:id},'',`#${id}`);}catch(err){}
   }
   if(id==='play') renderMapLobby();
+  if(id==='hub') renderHub();
   if(id==='event') renderEventLobby();
   if(id==='profile'||id==='cosmetics')window.CatoonsIdentity.render(profile);
   if(id==='cats') renderCatCollection();
@@ -2817,6 +2978,7 @@ function setScreen(id,pushHistory=true){
 
 function renderHub(){
   renderCheckpoints();
+  renderScenarioCards('hub');
   const need=requiredXp(profile.level),pct=xpPercent();
   if($('#hub-level')) $('#hub-level').textContent=profile.level;
   if($('#hub-xp-text')) $('#hub-xp-text').textContent=`${profile.xp}/${need} XP`;
@@ -2838,14 +3000,69 @@ function renderCheckpoints(){
   root.hidden=!slots.length;
   root.innerHTML=slots.map(slot=>{
     const raid=slot.mode==='boss-event',name=raid?EventRules.bosses[slot.eventBossId].name:maps[slot.map].name;
-    const detail=raid?(slot.eventVariant==='insane'?$t('Insano'):$t('Normal')):difficulties[slot.difficulty].name;
-    return `<article class="checkpoint-card"><div><small>${$t('PARTIDA SOLO SALVA')}</small><h3>${name} · ${detail}</h3><span>${$T`Próxima rodada: ${slot.wave+1}`} · ❤ ${slot.lives} · 🐟 ${Math.floor(slot.money)}</span></div><button type="button" class="primary" data-checkpoint-mode="${slot.mode}">${$t('▶ Continuar partida')}</button></article>`;
+    const detail=raid?($t(EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).name)+(slot.eventRulesVersion?'':' · '+$t('regras anteriores')))
+      :[slot.mode==='random'?$t('Caixinha Misteriosa'):'',difficulties[slot.difficulty].name].filter(Boolean).join(' · ');
+    const locked=!modeUnlocked(slot.mode);
+    return `<article class="checkpoint-card"><div><small>${$t('PARTIDA SOLO SALVA')}</small><h3>${name} · ${detail}</h3><span>${$T`Próxima rodada: ${slot.wave+1}`} · ❤ ${slot.lives} · 🐟 ${Math.floor(slot.money)}</span></div><button type="button" class="primary" data-checkpoint-mode="${slot.mode}" ${locked?'disabled':''}>${locked?'🔒 '+modeLevelLabel(slot.mode):$t('▶ Continuar partida')}</button></article>`;
+  }).join('');
+}
+
+function renderScenarioCards(screen,calendar=Fieldwork.period()){
+  const root=$(`[data-scenarios="${screen}"]`);
+  root.dataset.week=calendar.weekKey;
+  const weekly=Fieldwork.weeklyChallenge(calendar),isMissions=screen==='missions';
+  if(screen==='hub'){
+    const modes=[
+      {title:'Campanha',description:'Escolha um mapa e conquiste estrelas.',image:'grove',attribute:'data-select-mode="campaign"',style:'campaign',symbol:'⚑'},
+      {title:'Infinito',description:'Veja até onde sua defesa aguenta.',image:'storm',attribute:'data-select-mode="infinite"',style:'infinite',symbol:'∞',mode:'infinite'},
+      {title:'Caixinha Misteriosa',description:'Sorteie sua equipe com caixas de 200 salmões.',image:'garden',attribute:'data-select-mode="random"',style:'random',symbol:'?'},
+      {title:'Boss diário',description:'Enfrente o chefe do dia, solo ou com amigos.',image:'harbor',attribute:'data-go-screen="event"',style:'boss',symbol:'♛',mode:'boss-event'},
+      {title:'Desafio semanal',description:'Equipe limitada e recompensa semanal.',image:weekly.map,attribute:'data-scenario-action="details"',style:'weekly',symbol:'◷'},
+      {title:'Modo treino',description:'Experimente gatinhos e inimigos livremente.',image:'meadow',attribute:'data-go-screen="training"',style:'training',symbol:'⚙'}
+    ];
+    root.innerHTML=(profile.scenarios.introWon?'':`
+      <article class="hub-first-match">
+        <div><small>${$t('Comece por aqui')}</small><h3>${$t('Primeira Patrulha')}</h3><p>${$t('Aprenda o básico em 7 rodadas.')}</p></div>
+        <button type="button" class="primary" data-scenario-action="intro">${$t('Começar patrulha')} →</button>
+      </article>`)+`
+      <div class="hub-mode-grid">${modes.map(mode=>`
+        <button type="button" class="hub-mode-card mode-${mode.style} ${mode.mode&&!modeUnlocked(mode.mode)?'mode-locked':''}" ${mode.attribute} ${mode.mode&&!modeUnlocked(mode.mode)?'disabled':''}>
+          <span class="hub-mode-art" aria-hidden="true"><img src="${mapArtUrl(mode.image)}" alt="" decoding="async"><i>${mode.symbol}</i></span>
+          <span class="hub-mode-copy"><b>${$t(mode.title)}</b><small>${$t(mode.description)}</small>${mode.mode&&!modeUnlocked(mode.mode)?`<strong class="mode-level-label">🔒 ${modeLevelLabel(mode.mode)} · ${profile.level}/${MODE_LEVEL_REQUIREMENTS[mode.mode]}</strong>`:''}</span>
+          <span class="hub-mode-arrow" aria-hidden="true">${mode.mode&&!modeUnlocked(mode.mode)?'🔒':'→'}</span>
+        </button>`).join('')}</div>`;
+    return;
+  }
+  const cards=screen==='play'||(!isMissions&&!profile.scenarios.introWon)?[Fieldwork.intro,weekly]:[weekly];
+  root.innerHTML=cards.map(scenario=>{
+    const challenge=Boolean(scenario.weekKey);
+    const won=challenge?profile.scenarios.weeklyWins.includes(scenario.weekKey):profile.scenarios.introWon;
+    const details=challenge
+      ?`<p>${$t('Equipe fixa, sem heróis, poderes ou bônus de maestria.')}</p>
+        <p class="scenario-roster">${$t('Equipe disponível')} · ${scenario.roster.map(id=>types[id].name).join(' · ')}</p>
+        <small>${$t('Toda segunda, à meia-noite de Brasília.')}</small>`
+      :`<p>${$t('Aprenda a posicionar e evoluir gatinhos. Derrube o Mini Dirigível na última rodada.')}</p>`;
+    const limits=challenge?`<span>${scenario.limit} ${$t('em campo')} · ${scenario.perType} ${$t('por tipo')}</span><span>♥ ${scenario.lives}</span>`:'';
+    const action=challenge&&!isMissions?'details':challenge?'weekly':'intro';
+    const label=action==='details'?'Detalhes do desafio':won?'Jogar de novo':challenge?'Jogar desafio':'Começar patrulha';
+    return `<article class="scenario-card ${challenge?'scenario-weekly':'scenario-intro'}">
+      <img class="scenario-background" src="${mapArtUrl(scenario.map)}" alt="" decoding="async">
+      <div class="scenario-copy">
+        <span class="eyebrow">${$t(challenge?'Desafio semanal':'Primeira partida')}</span>
+        <h3>${$t(scenario.name)}</h3>
+        <div class="scenario-stats"><span>${maps[scenario.map].name}</span><span>${$T`${scenario.rounds} rodadas`}</span>${limits}</div>
+        ${challenge&&!isMissions?'':details}
+        <small>${won?'✓ '+$t('Recompensa recebida'):$t('Primeira vitória')+' · 🪙 '+scenario.coins}</small>
+      </div>
+      <button type="button" class="primary" data-scenario-action="${action}">${$t(label)} →</button>
+    </article>`;
   }).join('');
 }
 
 function renderMissions(){
   const root=$('#daily-missions'),weekly=$('#weekly-mission');if(!root||!weekly)return;
   const calendar=Fieldwork.period(),track=Fieldwork.normalize(profile.missions,calendar);
+  renderScenarioCards('missions',calendar);
   root.dataset.day=calendar.dayKey;
   const labels={rounds:$t('Conclua rodadas'),pops:$t('Estoure balões'),armor:$t('Rompa blindagens'),camo:$t('Estoure balões camuflados'),win:$t('Vença um mapa da campanha'),boss:$t('Derrote uma invasão do evento ou um chefão da campanha'),mixedWin:$t('Vença na campanha com duas categorias de gatinhos em campo')};
   root.innerHTML=calendar.tasks.map(task=>{
@@ -2860,77 +3077,114 @@ function infiniteBestFor(mapId,diffId){
   return Math.max(0,Math.floor(Number(profile.infiniteBest?.[mapId]?.[diffId])||0));
 }
 
+function mapObjectiveTitle(id){
+  return $t({trio:'Equipe enxuta',budget:'Economia de salmões',noSales:'Sem despedidas'}[id]);
+}
+function mapObjectiveMarkup(map,difficulty,{stats=null,victory=false,earned=[]}={}){
+  const completed=profile.maps[map].objectives[difficulty];
+  const objectives=Fieldwork.mapObjectives(mapRounds(map,difficulty),towerPriceMultiplier(map));
+  const rows=objectives.map(o=>{
+    const fresh=earned.some(reward=>reward.id===o.id),done=completed.includes(o.id);
+    const met=stats&&Fieldwork.meetsMapObjective(o,stats);
+    const description=o.id==='trio'?$t('Vença colocando até 3 unidades no total. Herói e gatinhos vendidos também contam.'):
+      o.id==='noSales'?$t('Vença sem vender nenhum gatinho.'):
+      $t('Vença gastando até')+' 🐟 '+o.goal.toLocaleString(I18N_LANG==='en'?'en-US':'pt-BR')+'.';
+    const amount=stats?(o.id==='trio'?stats.placed+' / 3 · '+$t('unidades colocadas'):
+      o.id==='budget'?Math.ceil(stats.spent)+' / '+o.goal+' · '+$t('salmões gastos'):
+      stats.sales+' · '+$t('vendas')):'';
+    const status=fresh?$t('Novo objetivo concluído')+' · 🪙 +'+o.coins:done?$t('Concluído anteriormente'):
+      stats?$t(met&&!victory?'Condição mantida':'Tente na próxima partida'):'🪙 +'+o.coins;
+    return `<li data-map-objective="${o.id}" class="${fresh?'objective-new':done?'objective-done':stats&&!met?'objective-missed':''}"><span class="objective-symbol" aria-hidden="true">${done?'✓':stats&&!met?'−':'◇'}</span><div><b>${mapObjectiveTitle(o.id)}</b><p>${description}</p>${amount?`<small>${amount}</small>`:''}<strong class="objective-status">${status}</strong></div></li>`;
+  }).join('');
+  return '<p class="objective-help">'+$t('Bônus da campanha solo, por mapa e dificuldade. Pode concluir em vitórias diferentes. Cada objetivo paga uma vez.')+'</p><ul class="objective-list">'+rows+'</ul><p class="objective-help">'+$t('Compras, upgrades e níveis comprados do herói contam. Vendas não devolvem orçamento.')+'</p>';
+}
 function renderMapLobby(){
-  const infinite=lobbySelection.mode==='infinite';
+  renderRoomLevelBadges();
+  renderScenarioCards('play');
+  const infinite=lobbySelection.mode==='infinite',random=lobbySelection.mode==='random',busy=roomBusy();
   const category=MAP_CATEGORIES.find(c=>c.id===lobbySelection.category)||MAP_CATEGORIES[0];
   const availableMapIds=category.maps.filter(id=>maps[id]);
   const categoryHasMaps=availableMapIds.length>0;
 
   const categoryPicker=$('#map-category-picker');
   if(categoryPicker){
-    categoryPicker.innerHTML=MAP_CATEGORIES.map(c=>`<button type="button" class="map-category-button ${category.id===c.id?'selected':''} ${c.maps.length?'':'coming-soon'}" data-map-category="${c.id}"><span>${c.icon}</span><b>${c.name}</b><small>${c.maps.length?c.maps.length+' '+$t(c.maps.length===1?'mapa':'mapas'):$t('em breve')}</small></button>`).join('');
+    categoryPicker.innerHTML=MAP_CATEGORIES.map(c=>`<button type="button" class="map-category-button ${category.id===c.id?'selected':''}" data-map-category="${c.id}" aria-pressed="${category.id===c.id}"><b>${c.name}</b></button>`).join('');
     $$('[data-map-category]').forEach(btn=>btn.onclick=()=>{
       sfx('ui');
       lobbySelection.category=btn.dataset.mapCategory;
       const next=MAP_CATEGORIES.find(c=>c.id===lobbySelection.category)||MAP_CATEGORIES[0];
       if(next.maps.length&&!next.maps.includes(lobbySelection.map))lobbySelection.map=next.maps[0];
       renderMapLobby();
+      $('#map-selection-grid').scrollLeft=0;
     });
   }
   const categoryNote=$('#map-category-note');
   if(categoryNote){
-    categoryNote.innerHTML=$T`<b>${category.icon} ${category.name}</b><span>${category.description} • 🐾 Gatinhos: ${towerPriceDeltaLabel(category.maps[0]||'grove')}.</span>`;
-    categoryNote.classList.toggle('empty-category',!categoryHasMaps);
+    categoryNote.hidden=random||!categoryHasMaps;
+    categoryNote.textContent=$T`🐾 Gatinhos: ${towerPriceDeltaLabel(category.maps[0]||'grove')}.`;
   }
 
   const root=$('#map-selection-grid');
   if(root){
+    const visibleMaps=availableMapIds.join(',');
     if(!categoryHasMaps){
       root.innerHTML=$T`<div class="map-category-empty"><span>${category.icon}</span><div><b>Mapas ${category.name} em desenvolvimento</b><p>Esta categoria já está preparada para receber novos mapas sem misturar com os três mapas Iniciantes.</p></div></div>`;
-    }else{
-      root.innerHTML=availableMapIds.map(id=>{
-        const map=maps[id];
-        const label=infinite?$T`∞ sem limite • recorde ${infiniteBestFor(id,lobbySelection.difficulty)}`:$T`${mapRounds(id,lobbySelection.difficulty)} rodadas`;
-        return `
-        <button type="button" class="map-choice ${lobbySelection.map===id?'selected':''}" data-map-choice="${id}">
-          <div class="map-preview preview-${id}">${mapPreviewArt(id)}<span class="map-preview-label">${label}</span></div>
+    }else if(root.dataset.visibleMaps!==visibleMaps){
+      root.innerHTML=availableMapIds.map(id=>`
+        <button type="button" class="map-choice" data-map-choice="${id}">
+          <div class="map-preview preview-${id}">${mapPreviewArt(id)}<span class="map-preview-label"></span></div>
           <div class="map-choice-body">
-            <h3>${map.name}</h3>
-            <p>${map.description}</p>
-            <div class="map-star-row">${starMarkup(id)}</div>
+            <h3>${maps[id].name}</h3>
+            <div class="map-star-row"></div>
           </div>
-        </button>`;
-      }).join('');
+        </button>`).join('');
       $$('[data-map-choice]').forEach(btn=>btn.onclick=()=>{
         lobbySelection.map=btn.dataset.mapChoice;
         renderMapLobby();
       });
     }
+    root.dataset.visibleMaps=visibleMaps;
+    $$('[data-map-choice]').forEach(btn=>{
+      const id=btn.dataset.mapChoice,selected=lobbySelection.map===id;
+      btn.classList.toggle('selected',selected);
+      btn.setAttribute('aria-pressed',String(selected));
+      btn.querySelector('.map-preview-label').textContent=infinite
+        ?$T`∞ sem limite • recorde ${infiniteBestFor(id,lobbySelection.difficulty)}`
+        :$T`${mapRounds(id,lobbySelection.difficulty)} rodadas`;
+      const stars=btn.querySelector('.map-star-row');
+      stars.hidden=random||infinite;
+      if(!stars.hidden)stars.innerHTML=starMarkup(id)+`<small class="map-objective-count" title="${$t('Objetivos opcionais')}">◇ ${profile.maps[id].objectives[lobbySelection.difficulty].length}/3</small>`;
+    });
   }
 
   const modePicker=$('#mode-picker');
   if(modePicker){
-    $$('[data-game-mode]').forEach(btn=>btn.classList.toggle('selected',btn.dataset.gameMode===lobbySelection.mode));
+    $$('[data-game-mode]').forEach(btn=>{
+      const active=btn.dataset.gameMode===lobbySelection.mode;
+      const locked=!modeUnlocked(btn.dataset.gameMode);
+      btn.disabled=locked;
+      btn.textContent=$t(btn.dataset.gameMode==='infinite'?'Infinito':btn.dataset.gameMode==='random'?'Caixinha Misteriosa':'Campanha')+(locked?' · 🔒 '+modeLevelLabel(btn.dataset.gameMode):'');
+      btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',String(active));
+    });
     $$('[data-game-mode]').forEach(btn=>btn.onclick=()=>{
-      sfx('ui');lobbySelection.mode=btn.dataset.gameMode==='infinite'?'infinite':'campaign';renderMapLobby();
+      if(!modeUnlocked(btn.dataset.gameMode))return;
+      sfx('ui');lobbySelection.mode=btn.dataset.gameMode;renderMapLobby();
     });
   }
   const modeDescription=$('#mode-description');
-  if(modeDescription)modeDescription.textContent=infinite
-    ?$t('Infinito: não existe rodada final. A vida, velocidade e composição dos inimigos escalam continuamente; a cada 10 rodadas concluídas você recebe moedas permanentes.')
-    :$t('Campanha: conclua a fase, derrote o dirigível boss e conquiste a estrela da dificuldade.');
+  if(modeDescription)modeDescription.textContent=random
+    ?$t(busy?'O modo Caixinha Misteriosa é solo. Saia da sala para iniciar.':'Cada caixa custa 200 salmões. Escolha o lugar antes de descobrir o gatinho.')
+    :$t(infinite?'Supere seu recorde.':'Vença a fase.');
 
+  const modeNotice=$('#play-mode-lock');
+  modeNotice.hidden=teamModeUnlocked(lobbySelection.mode);
+  modeNotice.textContent=modeNotice.hidden?'':teamModeLevelNotice(lobbySelection.mode);
   const picker=$('#difficulty-picker');
   if(picker){
     picker.innerHTML=difficultyOrder.map(d=>{
       const diff=difficulties[d],cleared=profile.maps[lobbySelection.map]?.cleared?.[d]||false;
-      const endlessDescriptions={
-        easy:$t('Escalada mais lenta e mais vidas; no Infinito todas as cores aparecem e blindados entram só depois da rodada 20.'),
-        normal:$t('Escalada padrão do Infinito, com blindados e ameaças especiais chegando mais cedo.'),
-        hard:$t('Escalada mais agressiva, menos salmões/vidas e crescimento de vida/velocidade mais rápido.')
-      };
-      return `<button type="button" class="difficulty-button ${lobbySelection.difficulty===d?'selected':''}" data-difficulty="${d}" ${categoryHasMaps?'':'disabled'}>
-        <b>${infinite?'∞':(cleared?'⭐':'☆')} ${diff.name}</b><small>${infinite?endlessDescriptions[d]:diff.description}</small>
+      return `<button type="button" class="difficulty-button ${lobbySelection.difficulty===d?'selected':''}" data-difficulty="${d}" aria-pressed="${lobbySelection.difficulty===d}" ${categoryHasMaps?'':'disabled'}>
+        <b>${!random&&!infinite&&cleared?'★ ':''}${diff.name}</b>
       </button>`;
     }).join('');
     $$('[data-difficulty]').forEach(btn=>btn.onclick=()=>{
@@ -2939,20 +3193,36 @@ function renderMapLobby(){
     });
   }
 
+  const objectivePanel=$('#map-objectives');
+  const identity=Fieldwork.mapIdentities[lobbySelection.map],identityPanel=$('#map-identity');
+  identityPanel.hidden=!identity||infinite;
+  if(!identityPanel.hidden)identityPanel.innerHTML='<b>'+$t(identity.name)+'</b><p>'+$t(identity.description)+'</p>';
+  objectivePanel.hidden=random||infinite||busy||!categoryHasMaps;
+  if(!objectivePanel.hidden){
+    const count=profile.maps[lobbySelection.map].objectives[lobbySelection.difficulty].length;
+    $('#map-objectives-summary').textContent=$t('Objetivos opcionais')+' · '+count+'/3'+(count===3?' ✓':'');
+    $('#map-objectives-list').innerHTML=mapObjectiveMarkup(lobbySelection.map,lobbySelection.difficulty);
+  }
+  const firstWin=$('#first-victory-bonus');
+  firstWin.hidden=random||infinite||profile.maps[lobbySelection.map].cleared[lobbySelection.difficulty];
+  if(!firstWin.hidden)firstWin.textContent=$t('Primeira vitória nesta dificuldade')+' · +'+Fieldwork.firstVictoryXp(lobbySelection.difficulty)+' XP';
   const record=$('#infinite-record');
   if(record){
     record.hidden=!infinite||!categoryHasMaps;
     if(infinite&&categoryHasMaps)record.innerHTML=$T`∞ Recorde: rodada <b>${infiniteBestFor(lobbySelection.map,lobbySelection.difficulty)}</b>`;
   }
-  const diffDesc=$('#difficulty-description');
-  if(diffDesc)diffDesc.textContent=categoryHasMaps
-    ?(infinite?$t('A dificuldade define sua economia inicial, vidas e velocidade de escalada.'):$t('Cada mapa pode ser jogado em Fácil, Normal ou Difícil; a categoria do mapa é independente da dificuldade escolhida.'))
-    :$t('Escolha uma categoria com mapas disponíveis para selecionar a dificuldade.');
   const playEnter=$('#play-enter');
-  if(playEnter){const guest=window.CatoonsLan?.isGuest;playEnter.textContent=guest?$t('Aguarde o anfitrião iniciar'):infinite?$t('Iniciar Infinito →'):$t('Iniciar Campanha →');playEnter.disabled=!categoryHasMaps||guest||window.CatoonsLan?.recovering;}
+  if(playEnter){
+    const guest=window.CatoonsLan?.isGuest,loading=playEnter.dataset.loading==='1';
+    playEnter.textContent=loading?$t('🐾 Preparando mapa...'):guest?$t('Aguarde o anfitrião iniciar'):$t(random?'Jogar solo':'Jogar')+' →';
+    playEnter.disabled=loading||!categoryHasMaps||guest||window.CatoonsLan?.recovering||random&&busy||!teamModeUnlocked(lobbySelection.mode);
+    if(!modeUnlocked(lobbySelection.mode))playEnter.textContent='🔒 '+modeLevelLabel(lobbySelection.mode);
+  }
+  const team=$('#play-team-options');
+  team.hidden=random&&!busy;
+  if(busy)team.open=true;
   if($('#selected-map-badge')) $('#selected-map-badge').textContent=categoryHasMaps
-    ?`${maps[lobbySelection.map].name} • ${category.name} • ${infinite?$t('∞ Infinito'):$t('🏁 Campanha')} • ${difficulties[lobbySelection.difficulty].name}`
-    :$T`${category.icon} Mapas ${category.name} • em desenvolvimento`;
+    ?`${maps[lobbySelection.map].name} · ${difficulties[lobbySelection.difficulty].name}`:'';
   renderPlayHeroSummary();
 }
 
@@ -2966,8 +3236,9 @@ function renderRoomPanels(info){
     panel.querySelector('[data-room-status]').className='room-status '+(info.connected?'online':info.status==='error'?'error':'');
     panel.querySelector('[data-room-actions]').hidden=inRoom;
     panel.querySelector('[data-room-active]').hidden=!inRoom;
-    panel.querySelector('[data-room-create]').disabled=busy;
-    panel.querySelector('[data-room-connect]').disabled=busy;
+    const locked=Boolean(panel.closest('#screen-event'))&&!modeUnlocked('boss-event');
+    panel.querySelector('[data-room-create]').disabled=busy||locked;
+    panel.querySelector('[data-room-connect]').disabled=busy||locked;
     panel.querySelector('[data-room-id]').textContent=info.roomId||'···· ····';
     panel.querySelector('[data-room-copy]').disabled=!info.roomId||busy;
     panel.querySelector('[data-room-close]').textContent=busy?'Cancelar conexão':isHost?'Fechar sala':'Sair da sala';
@@ -2983,7 +3254,7 @@ function initLanLobby(){
   const lan=window.CatoonsLan;if(!lan)return;
   $$('[data-room-panel]').forEach(panel=>{
     const help=panel.querySelector('[data-room-help]'),input=panel.querySelector('[data-room-input]');
-    const run=async fn=>{try{await fn();}catch(error){help.textContent=error.message||String(error);}};
+    const run=async fn=>{if(panel.closest('#screen-event')&&!modeUnlocked('boss-event')){help.textContent=modeLevelNotice('boss-event');return;}try{await fn();}catch(error){help.textContent=error.message||String(error);}};
     panel.querySelector('[data-room-create]').onclick=()=>run(()=>lan.createRoom());
     panel.querySelector('[data-room-connect]').onclick=()=>run(()=>lan.joinRoom(input.value));
     input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,8);});
@@ -3000,7 +3271,7 @@ function initLanLobby(){
 
 function initEventLobby(){
   const start=$('#event-start');if(start)start.onclick=()=>personalTd?.startEvent?.();
-  $$('[data-event-variant]').forEach(button=>button.onclick=()=>{if(window.CatoonsLan?.isGuest)return;eventVariant=button.dataset.eventVariant==='insane'?'insane':'normal';renderEventLobby();window.CatoonsLan?.send('event-settings',{variant:eventVariant,boss:eventBossId,date:eventSchedule.dateKey});});
+  $$('[data-event-variant]').forEach(button=>button.onclick=()=>{if(window.CatoonsLan?.isGuest)return;eventVariant=['easy','normal','insane'].includes(button.dataset.eventVariant)?button.dataset.eventVariant:'easy';renderEventLobby();window.CatoonsLan?.send('event-settings',{variant:eventVariant,boss:eventBossId,date:eventSchedule.dateKey});});
 }
 
 function eventPlayerCount(playerCount){return Math.max(1,Math.min(4,Number(playerCount)||1));}
@@ -3008,21 +3279,26 @@ function eventTeamScale(playerCount){return 1+(eventPlayerCount(playerCount)-2)*
 function eventStartMoney(playerCount){return({1:650,2:500,3:425,4:350})[eventPlayerCount(playerCount)];}
 
 function renderEventLobby(){
+  renderRoomLevelBadges();
+  const locked=!teamModeUnlocked('boss-event'),notice=$('#event-level-lock');
+  notice.hidden=!locked;
+  notice.textContent=locked?teamModeLevelNotice('boss-event')+' '+$t('Este requisito vale para cada jogador da equipe.'):'';
+  $$('#screen-event [data-room-create],#screen-event [data-room-connect]').forEach(button=>button.disabled=!modeUnlocked('boss-event')||['creating','joining'].includes(window.CatoonsLan?.status));
   const lan=window.CatoonsLan,start=$('#event-start'),players=eventPlayerCount(lan?.connected?lan.playerCount:1),scale=$('#event-team-scale');
   if(!lan?.isGuest&&document.body.dataset.screen!=='game'){const previous=eventSchedule.dateKey;eventSchedule=EventRules.dailyBoss();eventBossId=eventSchedule.id;if(previous!==eventSchedule.dateKey)lan?.send('event-settings',{variant:eventVariant,boss:eventBossId,date:eventSchedule.dateKey});}
-  const boss=EventRules.bosses[eventBossId],next=EventRules.bosses[eventBossId==='spine'?'eclipse':'spine'];
+  const boss=EventRules.bosses[eventBossId],next=EventRules.bosses[eventBossId==='spine'?'eclipse':'spine'],format=EventRules.eventFormat(eventVariant);
   if($('#event-title'))$('#event-title').textContent=boss.title;if($('#event-name'))$('#event-name').textContent=boss.name;if($('#event-icon'))$('#event-icon').textContent=boss.icon;
   if($('#event-date'))$('#event-date').textContent='CHEFE ATIVO · '+eventSchedule.dateKey+' · Brasília';
   if($('#event-next-name'))$('#event-next-name').textContent=next.name;if($('#event-next-icon'))$('#event-next-icon').textContent=next.icon;
   $('#screen-event .event-lobby-panel')?.classList.toggle('eclipse',eventBossId==='eclipse');
   const art=$('#screen-event .event-boss-body>span');if(art)art.textContent=boss.icon;
   const insaneInfo=$('[data-event-variant="insane"] small');if(insaneInfo)insaneInfo.textContent=eventBossId==='eclipse'?'5× vida · 3× latas':'5× vida e escudos · 3× latas';
-  if($('#event-description'))$('#event-description').textContent=eventBossId==='eclipse'?'Invade nas rodadas 20, 40 e 60. A cada etapa, atordoa uma categoria dentro da aura e se cura com esses gatos. Aviso de 3s; reposicione ou venda para interromper. Heróis não pertencem às categorias.':'Invade nas rodadas 20, 40 e 60. Rompa os escudos antiblindagem, camuflado e térmico antes da etapa final.';
+  if($('#event-description'))$('#event-description').textContent=$t(eventVariant==='easy'?'Uma invasão na rodada 30.':'Três invasões nas rodadas 20, 40 e 60.')+(eventVariant==='easy'?'':' '+$t('Vida: 50% / 75% / 100%.'))+' '+(eventBossId==='eclipse'?$t('A aura atordoa a categoria marcada e alimenta a cura do boss.'):$t('Quatro etapas com escudos de antiblindagem, camuflagem, fogo/laser e dano livre.'));
   const preview=$('#screen-event .event-phase-preview');if(preview)preview.innerHTML=eventBossId==='eclipse'?Object.values(EventRules.classes).map((c,i)=>'<span>'+(i+1)+' · '+c.icon+' '+c.name+'</span>').join(''):'<span>1️⃣ 💥 Antiblindagem</span><span>2️⃣ 👁️ Detecta Camo</span><span>3️⃣ 🔥 Fogo/Laser</span><span>4️⃣ 🐾 Todos</span>';
-  if(start){start.disabled=Boolean(lan?.isGuest||lan?.recovering||['creating','joining'].includes(lan?.status)||start.dataset.loading==='1');start.textContent=start.dataset.loading==='1'?'Preparando arena…':lan?.isGuest?'Aguarde o anfitrião':players>1?'Iniciar evento em equipe →':'Jogar solo →';}
+  if(start){start.disabled=Boolean(locked||lan?.isGuest||lan?.recovering||['creating','joining'].includes(lan?.status)||start.dataset.loading==='1');start.textContent=locked?'🔒 '+modeLevelLabel('boss-event'):start.dataset.loading==='1'?'Preparando arena…':lan?.isGuest?'Aguarde o anfitrião':players>1?'Iniciar evento em equipe →':'Jogar solo →';}
   if(scale)scale.textContent=players===1?$T`🐾 Solo • vida ×${eventTeamScale(1).toFixed(2).replace('.',',')} • 🐟 ${eventStartMoney(1)} iniciais`:$T`👥 ${players} jogadores • vida ×${eventTeamScale(players).toFixed(2).replace('.',',')} • 🐟 ${eventStartMoney(players)} para cada`;
   $$('[data-event-variant]').forEach(button=>{button.classList.toggle('selected',button.dataset.eventVariant===eventVariant);button.disabled=Boolean(lan?.isGuest);button.setAttribute('aria-pressed',String(button.dataset.eventVariant===eventVariant));});
-  if($('#event-prize-preview'))$('#event-prize-preview').textContent=(eventVariant==='insane'?'🥫 9 / 15 / 24':'🥫 3 / 5 / 8')+' latas por invasão · '+(eventBossId==='eclipse'?'Broches e cosméticos lunares exclusivos. Vença sem cura para conquistar Banquete Negado.':'Derrotar o Almirante libera seu banner; vencer as 60 rodadas rende o broche da variante.');
+  if($('#event-prize-preview'))$('#event-prize-preview').textContent='🥫 '+format.cans.join(' / ')+' '+$t('latas por invasão')+' · '+$t(format.name)+' · '+format.rounds+' '+$t('rodadas');
 }
 function drawCollectionCat(id){
   const canvas=$('#cat-preview-canvas');if(!canvas)return;
@@ -3232,7 +3508,29 @@ const BALLOON_GUIDE={
   eclipse:{icon:'🌑',name:EventRules.bosses.eclipse.name,color:EventRules.bosses.eclipse.color,desc:$t('A aura atordoa uma categoria por etapa e recupera vida enquanto ela estiver no alcance. A cura é limitada à etapa atual.'),counter:$t('Padrão → Mágico → Tecnológico → Suporte. Reposicione a categoria marcada durante o aviso de 3 s. Heróis ficam livres da aura.')}
 };
 
+function synergyGuideMarkup(activeIds=[],matchTypes=[]){
+  const hiddenType=type=>types[type].secret&&!profile.secretUnlocks[type]&&!matchTypes.includes(type);
+  return Object.entries(SYNERGIES).map(([id,syn])=>{
+    const hidden=syn.towers.some(hiddenType);
+    const ready=!hidden&&syn.towers.every(type=>isTowerUnlocked(type)||matchTypes.includes(type)),active=activeIds.includes(id);
+    const required=Math.max(...syn.towers.map(type=>types[type].unlockLevel));
+    const participants=syn.towers.map(type=>{
+      const secret=hiddenType(type);
+      return `<span>${secret?'🔒 '+$t('Gatinho secreto'):types[type].icon+' '+types[type].name}</span>`;
+    });
+    if(syn.hero)participants.push(`<span>${HEROES[syn.hero].icon} ${HEROES[syn.hero].name}</span>`);
+    return `<article class="synergy-guide-card ${active?'synergy-guide-active':''} ${hidden?'synergy-guide-secret':''}" data-synergy-guide="${id}">
+      <h3>${hidden?'🔒 '+$t('Sinergia secreta'):syn.icon+' '+syn.name}</h3>
+      <small>${$t('Participantes')}</small><div class="synergy-participants">${participants.join('<i aria-hidden="true">＋</i>')}</div>
+      <h4>${$t('Como funciona')}</h4><p>${hidden?$t('Descubra o gatinho secreto para revelar esta combinação.'):syn.description}</p>
+      ${hidden?'':`<strong class="synergy-guide-status">${active?'✓ '+$t('Ativa em campo'):ready?$t('Disponível para montar'):'🔒 '+$t('Libera no nível')+' '+required}</strong>`}
+    </article>`;
+  }).join('');
+}
 function renderTutorial(){
+  $('#synergy-guide').innerHTML=synergyGuideMarkup();
+  const revealed=Object.values(SYNERGIES).filter(syn=>!syn.towers.some(type=>types[type].secret&&!profile.secretUnlocks[type])).length;
+  $('#synergy-guide-count').textContent=revealed+'/'+Object.keys(SYNERGIES).length+' '+$t('reveladas');
   const towerRoot=$('#tutorial-towers');
   if(towerRoot){
     towerRoot.innerHTML=Object.entries(types).filter(([id,t])=>!(t.secret||t.exclusive)||isTowerUnlocked(id)).map(([id,t])=>{
@@ -3371,16 +3669,21 @@ function renderUnlocks(){
   const mapId=personalTd&&personalTd.mapId?personalTd.mapId():lobbySelection.map;
   const category=mapCategoryForMap(mapId),mult=towerPriceMultiplier(mapId);
   const sideLabel=$('#td-side-label');
+  const rules=personalTd?.scenarioRules(),teamFull=rules&&personalTd.scenarioTeamFull();
+  const random=personalTd?.isRandom(),box=$('#td-mystery-box');
+  box.hidden=!random;
+  if(random)box.disabled=!personalTd.canDrawMysteryBox();
   if(sideLabel){
     const pct=Math.round((mult-1)*100);
-    sideLabel.textContent=$T`GATINHOS • MÁX 4 • ${category.name.toUpperCase()} ${pct===0?'NORMAL':`${pct>0?'+':''}${pct}%`}`;
+    sideLabel.textContent=random?$t('Caixinha Misteriosa'):rules?personalTd.scenarioTeamStatus():$T`GATINHOS • MÁX 4 • ${category.name.toUpperCase()} ${pct===0?'NORMAL':`${pct>0?'+':''}${pct}%`}`;
   }
   $$('.td-tower-picker [data-td-tower]').forEach(btn=>{
-    const id=btn.dataset.tdTower,unlocked=isTowerUnlocked(id),t=types[id],price=towerPrice(id,mapId);
-    btn.hidden=Boolean((t.secret||t.exclusive)&&!unlocked)||(matchClass!=='all'&&EventRules.categoryOf(id)!==matchClass);
+    const id=btn.dataset.tdTower,t=types[id],price=towerPrice(id,mapId);
+    const unlocked=rules?rules.roster.includes(id):isTowerUnlocked(id);
+    btn.hidden=random||(rules?!unlocked:Boolean((t.secret||t.exclusive)&&!unlocked)||(matchClass!=='all'&&EventRules.categoryOf(id)!==matchClass));
     if(!btn.querySelector('.cat-class-badge'))btn.insertAdjacentHTML('beforeend',EventRules.badge(id,$t));
     const placed=personalTd&&personalTd.towerCount?personalTd.towerCount(id):0;
-    const limit=t.limit||TOWER_LIMIT_PER_TYPE,maxed=placed>=limit;
+    const limit=rules?.perType||t.limit||TOWER_LIMIT_PER_TYPE,maxed=placed>=limit||Boolean(teamFull);
     btn.disabled=!unlocked||maxed;
     btn.classList.toggle('locked',!unlocked);
     btn.classList.toggle('maxed',maxed);
@@ -3390,13 +3693,15 @@ function renderUnlocks(){
     if(small)small.innerHTML=`🐟 ${price}<span class="tower-count">${placed}/${limit}</span>`;
     btn.title=!unlocked
       ?$T`Bloqueado: ${t.name} libera no nível ${t.unlockLevel}.`
-      :maxed
+      :teamFull?$t('Limite de gatinhos em campo atingido.'):maxed
         ?$T`${t.name}: limite de ${limit} unidade${limit===1?'':'s'} atingido.`
         :$T`${t.name} • 🐟 ${price} salmões (${category.name}) • ${placed}/${limit} no mapa • ${t.special}`;
   });
 }
 
 function renderProfileUi(){
+  const lan=window.CatoonsLan;
+  if(lan?.connected&&lan.isGuest&&reportedModeLevel!==profile.level){reportedModeLevel=profile.level;lan.send('player-level',{level:profile.level});}
   window.CatoonsIdentity.render(profile);
   const need=requiredXp(profile.level),pct=xpPercent();
   if($('#profile-level')) $('#profile-level').textContent=profile.level;
@@ -3405,14 +3710,29 @@ function renderProfileUi(){
   if($('#profile-stars-total')) $('#profile-stars-total').textContent=Object.keys(maps).length*3;
   if($('#header-xp-text')) $('#header-xp-text').textContent=`${profile.xp}/${need} XP`;
   if($('#header-xp-fill')) $('#header-xp-fill').style.width=`${pct}%`;
-  renderHub();renderMapLobby();renderCatCollection();renderHeroCollection();renderPowerShop();renderUnlocks();
+  renderHub();renderMapLobby();renderEventLobby();renderCatCollection();renderHeroCollection();renderPowerShop();renderUnlocks();
   if(personalTd) personalTd.renderHotbar();
 }
 
 function initNavigation(){
-  $$('[data-screen]').forEach(btn=>btn.onclick=()=>{sfx('ui');setScreen(btn.dataset.screen);});
-  $$('[data-go-screen]').forEach(btn=>btn.onclick=()=>{sfx('ui');setScreen(btn.dataset.goScreen);});
-  $$('[data-select-mode]').forEach(btn=>btn.onclick=()=>{sfx('ui');lobbySelection.mode=btn.dataset.selectMode;setScreen('play');});
+  $('.game-shell').addEventListener('click',event=>{
+    const guide=event.target.closest('[data-almanac-section]');
+    if(guide){sfx('ui');setScreen('tutorial');document.getElementById(guide.dataset.almanacSection)?.scrollIntoView({block:'start'});return;}
+    const button=event.target.closest('button[data-screen],button[data-go-screen],button[data-select-mode]');
+    if(!button)return;
+    sfx('ui');
+    if(button.dataset.selectMode){
+      if(!modeUnlocked(button.dataset.selectMode))return;
+      lobbySelection.mode=button.dataset.selectMode;
+      setScreen('play');
+    }else setScreen(button.dataset.screen||button.dataset.goScreen);
+  });
+  $$('[data-scenarios]').forEach(root=>root.onclick=event=>{
+    const action=event.target.closest('[data-scenario-action]')?.dataset.scenarioAction;
+    if(!action)return;
+    if(action==='details')setScreen('missions');
+    else personalTd?.startScenario(action);
+  });
   window.addEventListener('popstate',e=>{
     const id=(e.state&&e.state.screen)||(location.hash||'#hub').slice(1);
     if(document.body.dataset.screen==='game'&&id!=='game')personalTd?.leaveMatch(false);
@@ -3635,7 +3955,7 @@ const MATCH_TUTORIAL_STEPS=[
   {id:'powers',sel:'.power-hotbar-wrap',text:$t('Poderes gastam cargas da mochila e são temporários. Guarde-os para uma onda difícil, um Boss ou quando a defesa estiver perto de romper.'),task:$t('Poderes são consumíveis; usar é opcional.')},
   {id:'menu',sel:'#td-exit',text:$t('Por fim, o Menu pausa a partida e dá acesso a som, tamanho da interface, save e saída. Pronto: o resto você descobre jogando. 🐱'),task:$t('Tutorial concluído.')}
 ];
-let matchTutorialIndex=0,matchTutorialActive=false,matchTutorialAdvanceTimer=null;
+let matchTutorialIndex=0,matchTutorialActive=false,matchTutorialAdvanceTimer=null,matchTutorialSteps=MATCH_TUTORIAL_STEPS;
 function clearTutorialSpotlight(){ $$('.tutorial-spotlight').forEach(el=>el.classList.remove('tutorial-spotlight')); }
 function hideMatchTutorialOverlay(){
   clearTutorialSpotlight();
@@ -3645,31 +3965,34 @@ function hideMatchTutorialOverlay(){
 }
 function renderMatchTutorialStep(){
   clearTutorialSpotlight();
-  const step=MATCH_TUTORIAL_STEPS[matchTutorialIndex];
+  const step=matchTutorialSteps[matchTutorialIndex];
   if(!step){ endMatchTutorial(); return; }
   matchTutorialActive=true;
   const target=$(step.sel);if(target)target.classList.add('tutorial-spotlight');
-  if($('#match-tutorial-step'))$('#match-tutorial-step').textContent=$T`Treinamento • ${matchTutorialIndex+1}/${MATCH_TUTORIAL_STEPS.length}`;
+  if($('#match-tutorial-step'))$('#match-tutorial-step').textContent=$T`Treinamento • ${matchTutorialIndex+1}/${matchTutorialSteps.length}`;
   if($('#match-tutorial-text'))$('#match-tutorial-text').textContent=step.text;
   if($('#match-tutorial-task')){$('#match-tutorial-task').textContent=step.task||'';$('#match-tutorial-task').classList.toggle('done',false);}
   const nextBtn=$('#match-tutorial-next');
   if(nextBtn){
     if(step.action){nextBtn.disabled=true;nextBtn.textContent=$t('Faça a ação destacada');}
-    else{nextBtn.disabled=false;nextBtn.textContent=matchTutorialIndex>=MATCH_TUTORIAL_STEPS.length-1?$t('Concluir tutorial 🐱'):$t('Próximo →');}
+    else{nextBtn.disabled=false;nextBtn.textContent=matchTutorialIndex>=matchTutorialSteps.length-1?$t('Concluir tutorial 🐱'):$t('Próximo →');}
   }
 }
-function startMatchTutorial(){
+function startMatchTutorial(short=false){
+  matchTutorialSteps=short?[...MATCH_TUTORIAL_STEPS.slice(0,3),{
+    ...MATCH_TUTORIAL_STEPS[3],text:$t('Inicie a rodada quando sua defesa estiver pronta. Use 2× ou 3× para acelerar a partida.')
+  }]:MATCH_TUTORIAL_STEPS;
   matchTutorialIndex=0;const overlay=$('#match-tutorial');if(!overlay)return;
   overlay.hidden=false;renderMatchTutorialStep();
 }
 function advanceMatchTutorial(){
   matchTutorialIndex++;
-  if(matchTutorialIndex>=MATCH_TUTORIAL_STEPS.length){endMatchTutorial();return;}
+  if(matchTutorialIndex>=matchTutorialSteps.length){endMatchTutorial();return;}
   renderMatchTutorialStep();
 }
 function notifyMatchTutorialAction(action){
   if(!matchTutorialActive)return;
-  const step=MATCH_TUTORIAL_STEPS[matchTutorialIndex];
+  const step=matchTutorialSteps[matchTutorialIndex];
   if(!step||step.action!==action)return;
   if($('#match-tutorial-task')){$('#match-tutorial-task').textContent=$t('✓ Feito!');$('#match-tutorial-task').classList.add('done');}
   const nextBtn=$('#match-tutorial-next');if(nextBtn){nextBtn.disabled=true;nextBtn.textContent=$t('✓ Certo!');}
@@ -3681,9 +4004,13 @@ function endMatchTutorial(){
   hideMatchTutorialOverlay();
   if(!profile.matchTutorialSeen){profile.matchTutorialSeen=true;saveProfile();}
 }
-function maybeStartMatchTutorial(){if(profile.matchTutorialSeen)return;setTimeout(startMatchTutorial,450);}
+function maybeStartMatchTutorial(short=false){
+  if(profile.matchTutorialSeen)return;
+  setTimeout(()=>{if(!profile.matchTutorialSeen&&document.body.dataset.screen==='game'&&
+    (personalTd?.scenarioRules()===Fieldwork.intro)===short)startMatchTutorial(short);},450);
+}
 function initMatchTutorial(){
-  if($('#match-tutorial-next'))$('#match-tutorial-next').onclick=()=>{const step=MATCH_TUTORIAL_STEPS[matchTutorialIndex];if(step&&step.action)return;sfx('ui');advanceMatchTutorial();};
+  if($('#match-tutorial-next'))$('#match-tutorial-next').onclick=()=>{const step=matchTutorialSteps[matchTutorialIndex];if(step&&step.action)return;sfx('ui');advanceMatchTutorial();};
   if($('#match-tutorial-skip'))$('#match-tutorial-skip').onclick=()=>{sfx('ui');endMatchTutorial();};
 }
 
@@ -3700,20 +4027,22 @@ const loadingTips=[
   $t('Dica: árvores, pedras e obstáculos grandes bloqueiam a linha de visão dos gatinhos. Posicionamento agora importa mais.')
 ];
 
-function runMapLoading(mapId,diffId,onReady,modeId='campaign'){
+function runMapLoading(mapId,diffId,onReady,modeId='campaign',rules=null){
   const overlay=$('#loading-screen');
   if(!overlay){onReady();return;}
   const map=maps[mapId]||maps.grove,diff=difficulties[diffId]||difficulties.easy;
   const preview=$('#loading-preview');
-  const previewId=modeId==='boss-event'||!Object.hasOwn(maps,mapId)?'grove':mapId;
-  if(MAP_ART.has(previewId))loadArt(mapArtUrl(previewId));
+  const arena=modeId==='boss-event',previewId=arena||!Object.hasOwn(maps,mapId)?'grove':mapId;
+  if(!arena)loadArt(mapArtUrl(previewId));
   if(preview){
     preview.className=`loading-preview preview-${previewId}`;
-    preview.innerHTML=mapPreviewArt(previewId);
+    preview.innerHTML=arena?'':mapPreviewArt(previewId);
   }
   if($('#loading-map-name')) $('#loading-map-name').textContent=modeId==='boss-event'?'Arena · '+EventRules.bosses[eventBossId].title:map.name;
-  if($('#loading-diff-name')) $('#loading-diff-name').textContent=modeId==='infinite'?$T`∞ Infinito • ${diff.name} • sem rodada final`:modeId==='boss-event'?$t('👑 Evento diário • 60 rodadas • chefes em 20/40/60'):$T`${diff.name} • ${mapRounds(mapId,diffId)} rodadas`;
-  if($('#loading-tip')) $('#loading-tip').textContent=loadingTips[Math.floor(Math.random()*loadingTips.length)];
+  if($('#loading-diff-name')) $('#loading-diff-name').textContent=rules?$t(rules.name)+' · '+$T`${rules.rounds} rodadas`:modeId==='infinite'?$T`∞ Infinito • ${diff.name} • sem rodada final`:modeId==='boss-event'?$t('👑 Evento diário • 60 rodadas • chefes em 20/40/60'):$T`${diff.name} • ${mapRounds(mapId,diffId)} rodadas`;
+  if($('#loading-tip')) $('#loading-tip').textContent=rules
+    ?$t(rules.weekKey?'Equipe fixa, sem heróis, poderes ou bônus de maestria.':'Aprenda a posicionar e evoluir gatinhos. Derrube o Mini Dirigível na última rodada.')
+    :loadingTips[Math.floor(Math.random()*loadingTips.length)];
   const fill=$('#loading-bar-fill');
   if(fill) fill.style.width='0%';
   overlay.classList.add('visible');
@@ -3740,17 +4069,19 @@ function initPersonalTd(){
   const canvas=$('#personal-td-canvas');
   if(!canvas||personalTd) return;
   const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,MAX_LEVEL=4;
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const state={
     map:'grove',difficulty:'easy',mode:'campaign',eventVariant:'normal',eventBossId:'spine',soldTowers:[],bossHealing:0,matchPlayers:1,matchId:'',progressAwards:[],connectionPaused:false,money:720,lives:25,wave:0,lastClearedWave:0,lastFarmPaidWave:0,selected:null,selectedTower:null,selectedHero:false,repositionTower:null,hero:null,
     nextTowerId:1,nextEnemyId:1,paused:false,menuOpen:false,defeatShown:false,gameSpeed:1,waveActive:false,completed:false,rewardGranted:false,
     enemies:[],towers:[],shots:[],spawn:[],shadowBloons:[],pulses:[],lightning:[],airstrikes:[],bombs:[],floatTexts:[],particles:[],impactFx:[],muzzleFx:[],particleTimer:0,screenShake:0,last:0,
-    pendingClearCash:0,pendingWaveXp:0,paidMilestones:new Set(),worstLeak:null,
+    pendingClearCash:0,pendingWaveXp:0,paidMilestones:new Set(),worstLeak:null,eventRulesVersion:EVENT_RULES_VERSION,leakTotals:{},leakReportComplete:true,
     masteryXpGranted:false,masterySession:Object.fromEntries(Object.keys(types).map(id=>[id,{used:false,damage:0,pops:0,income:0,actions:0}])),
     effects:{frenzy:0,focus:0,blizzard:0},powerUiClock:0,synergyAnnounced:{},
     playtest:{visible:false,frames:0,fps:0,lastFpsAt:performance.now(),lastPanelAt:0},
     msg:$t('Escolha um mapa e uma dificuldade no lobby Play.')
   };
   const leaksByRound=new Map();
+  let scenario=null,scenarioLoading=false;
 
   const lan=window.CatoonsLan;
   let lanSnapshotAt=0;
@@ -3776,7 +4107,8 @@ function initPersonalTd(){
       paused:state.paused,defeatShown:state.defeatShown,gameSpeed:state.gameSpeed,waveActive:state.waveActive,completed:state.completed,
       rewardGranted:state.rewardGranted,pendingClearCash:state.pendingClearCash,pendingWaveXp:state.pendingWaveXp,
       paidMilestones:[...state.paidMilestones],effects:state.effects,hero:state.hero,
-      worstLeak:state.defeatShown?state.worstLeak:null,
+      worstLeak:state.defeatShown?state.worstLeak:null,eventRulesVersion:state.eventRulesVersion,
+      leakTotals:state.defeatShown?state.leakTotals:{},leakReportComplete:state.leakReportComplete,
       towers:state.towers,enemies:state.enemies,spawn:state.spawn,shadowBloons:state.shadowBloons,
       pulses:state.pulses.slice(-24),lightning:state.lightning.slice(-24),airstrikes:state.airstrikes.slice(-12),bombs:state.bombs.slice(-20),
       msg:state.msg
@@ -3789,6 +4121,7 @@ function initPersonalTd(){
   }
   function applyLanSnapshot(next){
     if(!lanGuest()||!next)return;
+    if(rejectLockedLanMode(next.mode))return false;
     if(guestMatchLoading){queuedGuestSnapshot=next;return;}
     const mapChanged=state.map!==next.map||state.mode!==next.mode;
     const localSelection={selected:state.selected,selectedTower:state.selectedTower,selectedHero:state.selectedHero,repositionTower:state.repositionTower};
@@ -3797,11 +4130,19 @@ function initPersonalTd(){
     state.shots=[];state.floatTexts=[];state.particles=[];state.impactFx=[];state.muzzleFx=[];
     Object.assign(state,localSelection);
     let profileChanged=Fieldwork.discover(profile.discoveries,state.enemies);
-    for(const reward of next.progressAwards||[])profileChanged=window.CatoonsIdentity.grant(profile,reward)||profileChanged;
+    let firstClearBonusXp=0;
+    for(const reward of next.progressAwards||[]){
+      const first=reward.mapClear&&profile.maps[reward.mapClear]&&!profile.maps[reward.mapClear].cleared[reward.difficulty];
+      const accepted=window.CatoonsIdentity.grant(profile,reward);
+      if(accepted&&first&&reward.firstClearXp===Fieldwork.firstVictoryXp(reward.difficulty)){
+        firstClearBonusXp+=reward.firstClearXp;grantXp(reward.firstClearXp);
+      }
+      profileChanged=accepted||profileChanged;
+    }
     if(profileChanged)saveProfile();
     if(mapChanged)configurePath();
     updateStats();renderUnlocks();renderHeroHud();renderSynergies();updateUpgradePanel();
-    if((next.completed||next.defeatShown)&&guestResultMatchId!==next.matchId){guestResultMatchId=next.matchId;showResult(Boolean(next.completed),{coins:0,xp:0});}
+    if((next.completed||next.defeatShown)&&guestResultMatchId!==next.matchId){guestResultMatchId=next.matchId;showResult(Boolean(next.completed),{coins:0,xp:firstClearBonusXp,firstClearBonusXp});}
   }
   function recordProgressReward(reward,persist=true){
     const entry={...reward,id:state.matchId+':'+reward.key};delete entry.key;
@@ -3841,30 +4182,44 @@ function initPersonalTd(){
     let announcedReady=false;
     lan.onStatus(info=>{
       state.connectionPaused=Boolean(info.recovering);document.body.classList.toggle('connection-paused',state.connectionPaused&&document.body.dataset.screen==='game');renderConnectionRecovery();
-      if(info.connected&&!announcedReady){announcedReady=true;lan.send('ready',{role:info.role});}
-      if(!info.connected)announcedReady=false;
+      if(info.connected&&!announcedReady){announcedReady=true;lan.send('ready',{role:info.role,level:profile.level});}
+      if(!info.connected){announcedReady=false;roomPlayerLevels={};reportedModeLevel=null;}
       if(['closed','error'].includes(info.status)&&document.body.dataset.screen==='game'&&!info.connected){state.paused=true;hideGameModal('#pause-menu');setScreen(isBossEvent()?'event':'play');}
     });
     lan.onMessage(message=>{
       if(message.type==='ready'&&lanHost()){
+        roomPlayerLevels[message.from]=Math.max(1,Math.floor(Number(message.payload?.level)||1));
+        renderMapLobby();renderEventLobby();
         if(document.body.dataset.screen==='game')lan.sendTo(message.from,'resume',{snapshot:lanSnapshot()});
         else{renderEventLobby();lan.send('lobby',{...lobbySelection});lan.send('event-settings',{variant:eventVariant,boss:eventBossId,date:eventSchedule.dateKey});}
       }
-      else if(message.type==='lobby'&&lanGuest()){
+      else if(message.type==='player-level'&&lanHost()){
+        roomPlayerLevels[message.from]=Math.max(1,Math.floor(Number(message.payload?.level)||1));
+        renderMapLobby();renderEventLobby();
+      }else if(message.type==='lobby'&&lanGuest()){
         const next=message.payload||{};lobbySelection.map=next.map||lobbySelection.map;lobbySelection.difficulty=next.difficulty||lobbySelection.difficulty;lobbySelection.mode=next.mode||lobbySelection.mode;renderMapLobby();
       }else if(message.type==='resume'&&lanGuest()){
-        guestMatchLoading=false;queuedGuestSnapshot=null;const next=message.payload?.snapshot;if(next){applyLanSnapshot(next);if(document.body.dataset.screen!=='game')setScreen('game');state.connectionPaused=Boolean(lan.recovering);renderConnectionRecovery();}
+        guestMatchLoading=false;queuedGuestSnapshot=null;const next=message.payload?.snapshot;if(next&&applyLanSnapshot(next)!==false){if(document.body.dataset.screen!=='game')setScreen('game');state.connectionPaused=Boolean(lan.recovering);renderConnectionRecovery();}
       }else if(message.type==='event-settings'&&lanGuest()){
-        eventVariant=message.payload?.variant==='insane'?'insane':'normal';eventBossId=message.payload?.boss==='eclipse'?'eclipse':'spine';eventSchedule={id:eventBossId,dateKey:message.payload?.date||eventSchedule.dateKey};renderEventLobby();
+        eventVariant=['easy','normal','insane'].includes(message.payload?.variant)?message.payload.variant:'easy';eventBossId=message.payload?.boss==='eclipse'?'eclipse':'spine';eventSchedule={id:eventBossId,dateKey:message.payload?.date||eventSchedule.dateKey};renderEventLobby();
       }else if(message.type==='start'&&lanGuest()){
         const next=message.payload||{};
+        if(rejectLockedLanMode(next.mode))return;
         guestMatchLoading=true;queuedGuestSnapshot=null;
-        runMapLoading(next.map,next.difficulty,()=>{if(!lanGuest()){guestMatchLoading=false;queuedGuestSnapshot=null;return;}loadSelection(next.map,next.difficulty,next.mode,next.variant,next.boss);setScreen('game');guestMatchLoading=false;if(queuedGuestSnapshot){const snapshot=queuedGuestSnapshot;queuedGuestSnapshot=null;applyLanSnapshot(snapshot);}setMsg($t('🐾 Cooperativo conectado. Cada jogador tem seus próprios salmões; vidas, mapa e ondas são compartilhados.'));},next.mode);
+        runMapLoading(next.map,next.difficulty,()=>{if(!lanGuest()||!loadSelection(next.map,next.difficulty,next.mode,next.variant,next.boss)){guestMatchLoading=false;queuedGuestSnapshot=null;return;}setScreen('game');guestMatchLoading=false;if(queuedGuestSnapshot){const snapshot=queuedGuestSnapshot;queuedGuestSnapshot=null;applyLanSnapshot(snapshot);}setMsg($t('🐾 Cooperativo conectado. Cada jogador tem seus próprios salmões; vidas, mapa e ondas são compartilhados.'));},next.mode);
       }else if(message.type==='return-lobby'&&lanGuest()){
         state.paused=true;closePauseMenu(false);hideGameModal('#result-screen');setScreen(message.payload?.screen==='event'?'event':'play');
       }else if(message.type==='action')handleLanAction(message.payload,message.from);
       else if(message.type==='snapshot')applyLanSnapshot(message.payload);
     });
+  }
+  function rejectLockedLanMode(mode){
+    if(modeUnlocked(mode))return false;
+    guestMatchLoading=false;queuedGuestSnapshot=null;
+    lan?.disconnect();state.paused=true;hideGameModal('#pause-menu');hideGameModal('#result-screen');
+    if(mode!=='boss-event')lobbySelection.mode=mode;
+    setScreen(mode==='boss-event'?'event':'play');
+    return true;
   }
   function renderConnectionRecovery(){
     const root=$('#connection-recovery');if(!root)return;
@@ -3888,9 +4243,29 @@ function initPersonalTd(){
   function currentMap(){return isBossEvent()?(state.eventBossId==='eclipse'?ECLIPSE_ARENA_MAP:EVENT_ARENA_MAP):maps[state.map];}
   function currentDifficulty(){return difficulties[state.difficulty];}
   function isInfinite(){return state.mode==='infinite';}
+  function isRandom(){return state.mode==='random';}
   function isBossEvent(){return state.mode==='boss-event';}
   function isTraining(){return state.mode==='training';}
-  function roomBusy(){return Boolean(lan?.isHost||lan?.isGuest||lan?.recovering||['creating','joining'].includes(lan?.status));}
+  function startScenario(mode){
+    if(scenarioLoading||!['intro','weekly'].includes(mode))return;
+    if(roomBusy()){alert($t('Saia da sala cooperativa para jogar esta missão solo.'));return;}
+    const rules=mode==='intro'?Fieldwork.intro:Fieldwork.weeklyChallenge();
+    sfx('ui');scenarioLoading=true;
+    runMapLoading(rules.map,rules.difficulty,()=>{
+      scenarioLoading=false;
+      if(roomBusy())return;
+      loadSelection(rules.map,rules.difficulty,mode,eventVariant,eventBossId,rules);
+      setScreen('game');
+      if(mode==='intro')maybeStartMatchTutorial(true);
+    },mode,rules);
+  }
+  function scenarioTeamFull(){return Boolean(scenario&&state.towers.length>=scenario.limit);}
+  function scenarioTeamStatus(){
+    return `${state.towers.length}/${scenario.limit} ${$t('em campo')} · ${scenario.perType} ${$t('por tipo')}`;
+  }
+  function allowedMatchTower(id){return scenario?scenario.roster.includes(id):isTowerUnlocked(id);}
+  function matchTowerLimit(id){return scenario?.perType||types[id].limit||TOWER_LIMIT_PER_TYPE;}
+  function matchMasteryLevel(id){return scenario?1:masteryState(id).level;}
   function canCheckpoint(){return state.matchPlayers===1&&!roomBusy()&&CHECKPOINT_MODES.includes(state.mode);}
   function captureCheckpoint(){
     if(!canCheckpoint()||state.waveActive||state.lives<=0||state.completed)return false;
@@ -3905,6 +4280,7 @@ function initPersonalTd(){
     return roomBusy()||!profile.checkpoints[mode]||confirm($t('Começar de novo substitui a partida solo salva deste modo. Continuar?'));
   }
   function resumeCheckpoint(mode){
+    if(!modeUnlocked(mode))return;
     if(roomBusy()){alert($t('Saia da sala cooperativa para continuar a partida solo.'));return;}
     const slot=normalizeCheckpoints(profile.checkpoints)[mode];
     if(!slot)return;
@@ -3912,13 +4288,17 @@ function initPersonalTd(){
     for(const key of CHECKPOINT_FIELDS)if(Object.hasOwn(slot,key))state[key]=structuredClone(slot[key]);
     for(const tower of state.towers)tower.elevated=Boolean(perchAt(tower.x,tower.y));
     state.money=slot.money;state.missionSettledWave=slot.wave;
+    state.objectivesVersion=slot.objectivesVersion??0;
+    state.eventRulesVersion=slot.eventRulesVersion??0;
+    state.leakTotals=slot.leakTotals||{};state.leakReportComplete=slot.leakReportComplete===true;
     setScreen('game');renderUnlocks();renderHeroHud();renderEffects();updateStats();
     setMsg($T`💾 Partida retomada. Próxima rodada: ${state.wave+1}.`);
   }
   function countMission(id,amount=1){
-    if(!isTraining()&&state.matchPlayers===1&&!roomBusy())state.missionCounts[id]=(state.missionCounts[id]||0)+amount;
+    if(!scenario&&!isTraining()&&state.matchPlayers===1&&!roomBusy())state.missionCounts[id]=(state.missionCounts[id]||0)+amount;
   }
   function settleMissionCounts(){
+    if(scenario)return 0;
     const coins=Fieldwork.advance(profile,state.missionCounts);
     state.missionCounts={};
     return coins;
@@ -3931,7 +4311,12 @@ function initPersonalTd(){
     for(const [id,amount] of Object.entries(state.pendingPowers))profile.inventory[id]=Math.max(0,profile.inventory[id]-amount);
     state.pendingPowers={};
   }
-  function matchRounds(){return isBossEvent()?60:mapRounds(state.map,state.difficulty);}
+  function eventRules(){return EventRules.eventFormat(state.eventVariant,state.eventRulesVersion??0);}
+  function matchRounds(){return scenario?.rounds||(isBossEvent()?eventRules().rounds:mapRounds(state.map,state.difficulty));}
+  function mapWaveRule(round,index){
+    return !scenario&&!isBossEvent()&&!isTraining()&&!isInfinite()
+      ?Fieldwork.mapWaveRule(state.map,round,index,matchRounds(),state.difficulty):{};
+  }
   function currentHeroDef(){return HEROES[profile.selectedHero]||HEROES.king;}
   function towerTypePresent(typeId){return state.towers.some(t=>t.type===typeId&&!t.eclipseStunned);}
   function togglePlaytestDebug(force){
@@ -4036,6 +4421,7 @@ function initPersonalTd(){
     const cost=heroLevelUpCost(h.level);
     if(state.money<cost){setMsg($T`Faltam 🐟 ${cost-Math.floor(state.money)} para upar ${HEROES[h.type].name}.`);return;}
     state.money-=cost;
+    h.spent=(h.spent||0)+cost;
     const missing=Math.max(0,heroRequiredXp(h.level)-(h.xp||0));
     grantHeroXp(missing);
     updateStats();
@@ -4165,6 +4551,16 @@ function initPersonalTd(){
     hideMatchTutorialOverlay();
     state.menuOpen=true;state.paused=true;syncVolumeUi();
     $$('.match-only-action').forEach(btn=>btn.hidden=false);
+    const identity=Fieldwork.mapIdentities[state.map],identityPanel=$('#match-map-identity');
+    identityPanel.hidden=!identity||isInfinite()||isTraining()||isBossEvent()||Boolean(scenario);
+    if(!identityPanel.hidden)identityPanel.innerHTML='<b>'+$t(identity.name)+'</b><p>'+$t(identity.description)+'</p>';
+    $('#match-synergy-guide-list').innerHTML=synergyGuideMarkup(activeSynergies().map(([id])=>id),
+      [...state.towers,...state.soldTowers].map(t=>t.type).concat(scenario?.roster||[]));
+    const objectivePanel=$('#match-map-objectives');
+    objectivePanel.hidden=!isObjectiveCampaign();
+    if(!objectivePanel.hidden)$('#match-map-objectives-list').innerHTML=state.objectivesVersion===1
+      ?mapObjectiveMarkup(state.map,state.difficulty,{stats:objectiveStats()})
+      :'<p class="objective-help">'+$t('Os objetivos estarão disponíveis na próxima partida. Este save é de uma versão anterior.')+'</p>';
     $('#menu-save-lobby').hidden=!canCheckpoint();
     $('#menu-lobby').hidden=canCheckpoint();
     $$('.settings-only-action').forEach(btn=>btn.hidden=true);
@@ -4202,29 +4598,35 @@ function initPersonalTd(){
     return null;
   }
   function showResult(victory,details={}){
+    hideMatchTutorialOverlay();
     state.paused=true;state.menuOpen=false;hideGameModal('#pause-menu');
     const masteryRewards=masteryMatchRewards(),masteryXpTotal=masteryRewards.reduce((sum,r)=>sum+r.xp,0),masteryCoinTotal=masteryRewards.reduce((sum,r)=>sum+r.coins,0);
     const endless=isInfinite(),raid=isBossEvent();
-    const next=victory&&!endless&&!raid?nextStageSelection():null;
+    const random=isRandom();
+    const next=victory&&!scenario&&!endless&&!raid&&!random?nextStageSelection():null;
     const resultCard=$('#result-screen .result-card');
     if(resultCard){resultCard.classList.toggle('victory',victory);resultCard.classList.toggle('defeat',!victory);}
     if($('#result-icon'))$('#result-icon').textContent=victory?'🏆':(endless?'∞':'💔');
-    if($('#result-kicker'))$('#result-kicker').textContent=victory?(raid?$t('EVENTO CONCLUÍDO'):$t('FASE CONCLUÍDA')):(endless?$t('MODO INFINITO ENCERRADO'):$t('DEFESA ROMPIDA'));
+    if($('#result-kicker'))$('#result-kicker').textContent=victory?$t(random?'Caixinha Misteriosa':raid?'EVENTO CONCLUÍDO':'FASE CONCLUÍDA'):$t(endless?'MODO INFINITO ENCERRADO':'DEFESA ROMPIDA');
     if($('#result-title'))$('#result-title').textContent=victory?$t('Vitória!'):(endless?$t('Fim do Infinito'):$t('Derrota'));
     if($('#result-text'))$('#result-text').textContent=victory
-      ?(raid?'Você venceu as três invasões de '+EventRules.bosses[state.eventBossId].name+'!':$T`${currentMap().name} • ${currentDifficulty().name} concluído.`)
-      :(endless?$T`Você chegou até a rodada ${Math.max(state.wave,state.lastClearedWave)}. Seu recorde fica salvo para a próxima tentativa.`:$t('Os inimigos atravessaram sua defesa. Reorganize as torres e tente novamente.'));
+      ?(scenario?$t(scenario.name)+' · '+$T`${scenario.rounds} rodadas`+' ✓':raid?EventRules.bosses[state.eventBossId].name+' · '+$t(eventRules().name)+' · '+eventRules().bossRounds.length+'/'+eventRules().bossRounds.length+' '+$t('Invasões vencidas'):$T`${currentMap().name} • ${currentDifficulty().name} concluído.`)
+      :(endless?$T`Você chegou até a rodada ${Math.max(state.wave,state.lastClearedWave)}. Seu recorde fica salvo para a próxima tentativa.`:$t('Os inimigos atravessaram sua defesa.'));
     if($('#result-summary'))$('#result-summary').innerHTML=victory
-      ?(raid?$T`<span>⚔️ 3/3 invasões vencidas</span><span>🪙 +${(details.coins||0)+masteryCoinTotal}</span><span>XP conta +${details.xp||0}</span><span>🐾 Maestria +${masteryXpTotal} XP</span>`:$T`<span>⭐ ${mapStars(state.map)}/3 no mapa</span><span>🪙 +${(details.coins||0)+masteryCoinTotal}</span><span>XP conta +${details.xp||0}</span><span>🐾 Maestria +${masteryXpTotal} XP</span>`)
+      ?(scenario?`<span>✓ ${$T`${scenario.rounds} rodadas`}</span><span>${details.coins?'🪙 +'+details.coins:$t('Recompensa recebida')}</span>`:
+        (raid?$T`<span>⚔️ ${eventRules().bossRounds.length}/${eventRules().bossRounds.length} ${$t("Invasões vencidas")}</span>`:random?'':$T`<span>⭐ ${mapStars(state.map)}/3 no mapa</span>`)+
+        $T`<span>🪙 +${(details.coins||0)+masteryCoinTotal}</span><span>XP conta +${details.xp||0}</span><span>🐾 Maestria +${masteryXpTotal} XP</span>`)
       :(endless
         ?$T`<span>✓ ${state.lastClearedWave} rodadas concluídas</span><span>∞ Recorde ${infiniteBestFor(state.map,state.difficulty)}</span><span>🐾 Maestria +${masteryXpTotal} XP</span>`
         :$T`<span>Rodada ${state.wave}/${matchRounds()}</span><span>Torres ${state.towers.length}</span><span>🐾 Maestria +${masteryXpTotal} XP</span>`);
+    if(details.firstClearBonusXp)$('#result-summary').insertAdjacentHTML('beforeend','<span>'+$t('Bônus de primeira vitória')+': +'+details.firstClearBonusXp+' XP ('+$t('incluído no total')+')</span>');
     const earnedCans=state.progressAwards.reduce((sum,reward)=>sum+(reward.cans||0),0);
-    if(earnedCans&&$('#result-summary'))$('#result-summary').insertAdjacentHTML('beforeend','<span>🥫 +'+earnedCans+' latas recebidas nesta partida</span>'+(raid&&victory?'<span>◈ '+(state.eventBossId==='eclipse'?'Conquistas do Eclipse liberadas':state.eventVariant==='insane'?'Lenda Abissal':'Guardião da Maré')+' · veja o Perfil</span>':''));
-    renderMatchReport(victory);
+    if(earnedCans&&$('#result-summary'))$('#result-summary').insertAdjacentHTML('beforeend','<span>🥫 +'+earnedCans+' latas recebidas nesta partida</span>'+(raid&&victory?'<span>◈ '+(state.eventBossId==='eclipse'?'Conquistas do Eclipse liberadas':state.eventVariant==='insane'?'Lenda Abissal':state.eventVariant==='easy'?'Primeira Maré':'Guardião da Maré')+' · veja o Perfil</span>':''));
+    renderMatchReport(victory,details.objectiveAwards||[]);
     const nextBtn=$('#result-next');if(nextBtn){nextBtn.hidden=!next;nextBtn.textContent=next?`${next.label} →`:$t('Próxima fase →');nextBtn.dataset.nextMap=next?next.map:'';nextBtn.dataset.nextDifficulty=next?next.difficulty:'';}
     if($('#result-retry'))$('#result-retry').textContent=victory?$t('↻ Jogar novamente'):$t('↻ Tentar novamente');
     showGameModal('#result-screen');
+    $('#result-screen .result-content').scrollTop=0;
     sfx(victory?'win':'lose');
   }
 
@@ -4248,37 +4650,48 @@ function initPersonalTd(){
       color:opts.crit?'#ffd36b':(big?'#ffb9b9':'#f2f6ff'),life:opts.crit||big?.7:.5,maxLife:opts.crit||big?.7:.5,dmg:true});
   }
 
-  // v0.21.0 — Combat Polish: recuo, clarão de disparo, impacto e tremor leve.
-  // Os efeitos são puramente visuais e têm limites rígidos para não pesar no modo infinito.
-  function towerFxColor(type,st){
-    if(type==='frost')return '#c8f5ff';
-    if(type==='burst')return '#ff9a6b';
-    if(type==='laser')return '#ff6574';
-    if(type==='ninja')return '#c4a2ff';
-    if(type==='wizard')return '#d8c4ff';
-    if(type==='electric')return '#ffe66d';
-    if(type==='vine')return '#78df91';
-    if(type==='sniper')return '#b7ffd0';
-    return (st&&st.color)||'#f3bf67';
-  }
+  const attackArt={
+    dart:{color:'#ffc785',shape:'strike'},
+    burst:{color:'#ffab60',shape:'blast'},
+    frost:{color:'#9ee9ff',shape:'ice'},
+    electric:{color:'#ffe679',shape:'spark'},
+    laser:{color:'#ff788f',shape:'beam'},
+    vine:{color:'#8ee5a4',shape:'leaf'},
+    sniper:{color:'#a8fad2',shape:'strike'},
+    ninja:{color:'#c7a7ff',shape:'slash'},
+    boomerang:{color:'#ffd387',shape:'slash'},
+    wizard:{color:'#c4aaff',shape:'rune'},
+    luna:{color:'#c9b8ff',shape:'rune'},
+    alchemist:{color:'#b4f881',shape:'vial'},
+    chronomancer:{color:'#96f1ed',shape:'clock'},
+    celestial:{color:'#8bdeff',shape:'star'},
+    demonking:{color:'#d48aff',shape:'flame'},
+    fireSpear:{color:'#ff9a57',shape:'flame'}
+  };
+  // Visual effects are short and capped for dense waves.
   function triggerAttackFx(unit,st,kind='shot'){
-    if(!unit)return;
+    if(!unit||reducedMotion.matches)return;
     unit.recoil=Math.max(unit.recoil||0,kind==='sniper'?.16:kind==='burst'?.13:.09);
     unit.attackFlash=.12;
-    if(state.muzzleFx.length<45 && !st?.fullAoe && !st?.rootHold){
+    if(state.muzzleFx.length<45&&!st?.fullAoe&&!st?.rootHold){
       const a=unit.angle||0,dist=kind==='sniper'?33:kind==='burst'?28:24;
+      const art=attackArt[st?.weapon==='fireSpear'?'fireSpear':unit.type];
       state.muzzleFx.push({x:unit.x+Math.cos(a)*dist,y:unit.y+Math.sin(a)*dist,angle:a,
-        color:towerFxColor(unit.type,st),kind,life:.11,maxLife:.11});
+        color:art?.color||st?.color||'#f3bf67',kind,shape:art?.shape,life:.12,maxLife:.12});
     }
   }
   function spawnImpactFx(enemy,amount,source){
     if(!enemy||amount<=0||state.impactFx.length>=80)return;
-    const p=pointAt(enemy.d,enemy.path),type=source&&source.sourceType||source&&source.heroType||'';
-    const color=towerFxColor(type,source),big=amount>=Math.max(4,(enemy.maxHp||amount)*.28);
-    state.impactFx.push({x:p.x,y:p.y,color,life:big?.24:.16,maxLife:big?.24:.16,big,
-      shards:big?7:4,seed:Math.random()*6.28});
-    enemy.hitFlash=Math.max(enemy.hitFlash||0,big?.12:.07);
-    if(big)state.screenShake=Math.max(state.screenShake,Math.min(4.2,1.1+amount*.05));
+    const p=pointAt(enemy.d,enemy.path);
+    const type=source?.weapon==='fireSpear'?'fireSpear':source?.heroType||source?.sourceType;
+    const art=attackArt[type],big=amount>=Math.max(4,(enemy.maxHp||amount)*.28);
+    const shape=art?.shape||'strike',color=art?.color||source?.color||'#ffc785';
+    const life=shape==='blast'?.32:big?.25:.19;
+    state.impactFx.push({x:p.x,y:p.y,color,life,maxLife:life,big,shape,seed:Math.random()*Math.PI*2});
+    if(!reducedMotion.matches){
+      enemy.hitFlash=Math.max(enemy.hitFlash||0,big?.085:.05);
+      if(big&&shape==='blast')state.screenShake=Math.max(state.screenShake,Math.min(1.5,.5+amount*.02));
+    }
   }
 
   function earlyWaveEconomyMultiplier(round=state.wave){
@@ -4997,7 +5410,9 @@ function initPersonalTd(){
     }
     if(litterBuff.detectsCamo)st.detectsCamo=true;if(litterBuff.breaksArmor)st.breaksArmor=true;if(litterBuff.universalPop)st.universalPop=true;
     st.popRewardMultiplier=1+(litterBuff.popRewardBonus||0);
-    const mastery=masteryState(t.type),mb=masteryBonusSummary(t.type,mastery.level);
+    const masteryLevel=matchMasteryLevel(t.type),mb=scenario
+      ?{incomeBonus:0,damage:0,range:0,attackReduction:0}
+      :masteryBonusSummary(t.type,masteryLevel);
     if(st.farm){
       st.farmIncome=Math.max(1,Math.round(st.farmIncome*(1+(mb.incomeBonus||0))));
     }else{
@@ -5007,7 +5422,7 @@ function initPersonalTd(){
       if(t.masteryBuffTimer>0&&t.type==='ninja')st.damage=Number((st.damage*2).toFixed(2));
       if(t.masteryBuffTimer>0&&t.type==='laser'){st.rate=Number((st.rate/2).toFixed(3));st.chainTargets=Math.max(st.chainTargets||0,5);st.chainRadius=Math.max(st.chainRadius||0,105);}
     }
-    st.masteryLevel=mastery.level;st.masteryMax=mastery.level>=50;
+    st.masteryLevel=masteryLevel;st.masteryMax=masteryLevel>=50;
     st.receivedSupport=buff;
     st.receivedObserver=observer;
     st.receivedHero=heroBuff;
@@ -5065,7 +5480,7 @@ function initPersonalTd(){
     const damage=Math.round(t.damageDealt||0),pops=Math.max(0,Math.floor(t.pops||0));
     const spent=Math.max(0,Math.round(t.spent||towerPrice(t.type,state.map))),refund=towerRefund(t);
     const income=Math.max(0,Math.round(t.incomeGenerated||0));
-    const ml=masteryState(t.type).level;
+    const ml=matchMasteryLevel(t.type);
     return types[t.type]?.farm
       ?$T`📊 Renda gerada 🐟 ${income} • Maestria ${ml}/50 • Investido 🐟 ${spent} • Venda 🐟 ${refund} (50%)`
       :$T`📊 Dano causado ${damage} • Eliminações ${pops} • Maestria ${ml}/50 • Investido 🐟 ${spent} • Venda 🐟 ${refund} (50%)`;
@@ -5076,11 +5491,14 @@ function initPersonalTd(){
     if(dock)dock.classList.toggle('placement-armed',armed);
     if(wrap)wrap.classList.toggle('placement-active',armed);
     $$('.td-tower-picker [data-td-tower]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tdTower===state.selected));
+    const box=$('#td-mystery-box'),armedBox=state.selected==='__mystery__';
+    box.classList.toggle('active',armedBox);box.setAttribute('aria-pressed',String(armedBox));
     const heroBtn=$('#td-hero-deploy');if(heroBtn)heroBtn.classList.toggle('active',state.selected==='__hero__');
   }
 
   function cancelPlacement(silent=false){
-    const previous=state.selected==='__hero__'?currentHeroDef():(state.selected?types[state.selected]:null);
+    const previous=state.selected==='__mystery__'?{name:$t('Caixinha Misteriosa')}
+      :state.selected==='__hero__'?currentHeroDef():types[state.selected];
     state.selected=null;syncPlacementUi();
     if(!silent&&previous)setMsg($T`Posicionamento de ${previous.name} cancelado.`);
   }
@@ -5097,6 +5515,7 @@ function initPersonalTd(){
   }
 
   function armHeroPlacement(){
+    if(scenario||isRandom())return;
     if(state.hero){setMsg($T`🦸 ${HEROES[state.hero.type].name} já está em campo. Só é permitido 1 herói por partida.`);return;}
     cancelReposition(true);state.selected='__hero__';state.selectedTower=null;state.selectedHero=false;syncPlacementUi();updateUpgradePanel();renderHeroHud();
   }
@@ -5408,7 +5827,7 @@ function initPersonalTd(){
     if(perf)perf.textContent=towerPerformanceText(t);
     if(sellBtn)sellBtn.textContent=$T`🐟 Vender ${towerRefund(t)}`;
     if(moveBtn)moveBtn.textContent=$t('↔ Reposicionar');
-    if(abilityBtn){const m=masteryState(t.type),ab=MASTERY_ABILITIES[t.type];abilityBtn.hidden=m.level<50;abilityBtn.disabled=(t.masteryAbilityCd||0)>0;abilityBtn.textContent=m.level>=50?`${ab.icon} ${ab.name}${(t.masteryAbilityCd||0)>0?` • ${Math.ceil(t.masteryAbilityCd)}s`:''}`:$t('⭐ Habilidade Nv.50');}
+    if(abilityBtn){const level=matchMasteryLevel(t.type),ab=MASTERY_ABILITIES[t.type];abilityBtn.hidden=level<50;abilityBtn.disabled=(t.masteryAbilityCd||0)>0;abilityBtn.textContent=level>=50?`${ab.icon} ${ab.name}${(t.masteryAbilityCd||0)>0?` • ${Math.ceil(t.masteryAbilityCd)}s`:''}`:$t('⭐ Habilidade Nv.50');}
     updatePriorityRow(t);
     const st=towerStats(t);
 
@@ -5618,8 +6037,9 @@ function initPersonalTd(){
 
   function waveEnemyCount(round){
     const coopMultiplier=state.matchPlayers>1?2:1;
+    if(scenario)return scenario.weekKey?8+round*2:5+round*2;
     if(isBossEvent()){
-      const bossRound=round===20||round===40||round===60;
+      const bossRound=eventRules().bossRounds.includes(round);
       return Math.round((bossRound?18+round*.45:12+round*1.35)*coopMultiplier);
     }
     if(isInfinite()){
@@ -5638,7 +6058,7 @@ function initPersonalTd(){
       const k=enemyKind(round,i);
       if(k!=='normal')kinds.add(k);
     }
-    const boss=isBossEvent()?(round===20||round===40||round===60):!isInfinite()&&round===matchRounds();
+    const boss=isBossEvent()?eventRules().bossRounds.includes(round):!isInfinite()&&round===matchRounds();
     return{tier:tierOf(waveHp(round)).name,kinds,boss};
   }
 
@@ -5665,10 +6085,10 @@ function initPersonalTd(){
         if((!needsCamo||earlier.has('camo')||earlier.has('camoArmored'))&&(!needsArmor||['armored','heavyArmored','camoArmored'].some(kind=>earlier.has(kind))))break;
       }
     }
-    if(needsCamo&&!earlier.has('camo')&&!earlier.has('camoArmored'))news.push($t('🥷 Primeiros camuflados: prepare um Sniper ou detecção'));
-    if(needsArmor&&!['armored','heavyArmored','camoArmored'].some(kind=>earlier.has(kind)))news.push($t('🛡️ Primeiros blindados: prepare um Bombinha ou quebra de blindagem'));
+    if(!scenario?.weekKey&&needsCamo&&!earlier.has('camo')&&!earlier.has('camoArmored'))news.push($t('🥷 Primeiros camuflados: prepare um Sniper ou detecção'));
+    if(!scenario?.weekKey&&needsArmor&&!['armored','heavyArmored','camoArmored'].some(kind=>earlier.has(kind)))news.push($t('🛡️ Primeiros blindados: prepare um Bombinha ou quebra de blindagem'));
     for(const kind of upcoming.kinds)if(!previous.kinds.has(kind))news.push(waveKindLabels[kind]||kind);
-    if(upcoming.boss)news.push(isBossEvent()?EventRules.bosses[state.eventBossId].icon+' '+EventRules.bosses[state.eventBossId].name:'👑 BOSS');
+    if(upcoming.boss)news.push(scenario===Fieldwork.intro?'👑 '+$t('Mini Dirigível'):isBossEvent()?EventRules.bosses[state.eventBossId].icon+' '+EventRules.bosses[state.eventBossId].name:'👑 BOSS');
     const milestone=isInfinite()&&next%10===0;
     if(milestone)news.push($T`🪙 +${infiniteMilestoneReward(next)} moedas permanentes ao concluir`);
     root.className=`next-wave-alert ${news.length?'warning':'quiet'}`;
@@ -5685,7 +6105,7 @@ function initPersonalTd(){
     const hpPct=Math.max(0,Math.min(100,(boss.hp||0)/Math.max(1,boss.maxHp||1)*100)),shieldPct=Math.max(0,Math.min(100,(boss.bossShieldHp||0)/Math.max(1,boss.bossShieldMax||1)*100));
     const eclipse=boss.raidBoss==='eclipse',requirement=eclipse?EventRules.classes[EventRules.phaseClass(boss.bossPhase)]:bossShieldRequirement(boss.bossPhase||1);
     if($('#event-boss-icon'))$('#event-boss-icon').textContent=eclipse?'🌑':'🦈';
-    if($('#event-boss-title'))$('#event-boss-title').textContent=boss.name+(state.eventVariant==='insane'?' · INSANO':'');if($('#event-boss-encounter'))$('#event-boss-encounter').textContent=$T`INVASÃO ${boss.encounter}/3 • RODADA ${boss.round}`;
+    if($('#event-boss-title'))$('#event-boss-title').textContent=boss.name+' · '+$t(eventRules().name);if($('#event-boss-encounter'))$('#event-boss-encounter').textContent=$T`INVASÃO ${boss.encounter}/${eventRules().bossRounds.length} • RODADA ${boss.round}`;
     if($('#event-boss-phase'))$('#event-boss-phase').textContent=$T`ETAPA ${boss.bossPhase}/4`;
     if($('#event-boss-health-fill'))$('#event-boss-health-fill').style.width=`${hpPct}%`;if($('#event-boss-health-text'))$('#event-boss-health-text').textContent=`${Math.ceil(boss.hp)} / ${Math.ceil(boss.maxHp)} HP`;
     if($('#event-boss-shield-fill'))$('#event-boss-shield-fill').style.width=`${eclipse?Math.min(100,(boss.auraCount||0)*25):shieldPct}%`;if($('#event-boss-shield-text'))$('#event-boss-shield-text').textContent=eclipse?((boss.auraWarning||0)>0?'⚠ Aura '+requirement.name+' em '+Math.ceil(boss.auraWarning)+'s · retire essa categoria da área':requirement.icon+' '+requirement.name+' · '+(boss.auraCount||0)+' gatos alimentando a cura · até '+Math.ceil(boss.auraHealRate||0)+' HP/s'):(boss.bossShieldHp||0)>0?$T`${requirement.icon} Escudo: ${requirement.label} • ${Math.ceil(boss.bossShieldHp)} HP`:$t('✓ Escudo rompido • velocidade normal');
@@ -5693,7 +6113,7 @@ function initPersonalTd(){
   }
   function renderBossPreparation(){
     const root=$('#boss-preparation');if(!root)return;
-    const upcoming=[20,40,60].find(round=>round>state.wave),show=isBossEvent()&&!state.completed&&upcoming&&upcoming-state.wave<=2;
+    const upcoming=eventRules().bossRounds.find(round=>round>state.wave),show=isBossEvent()&&!state.completed&&upcoming&&upcoming-state.wave<=2;
     root.hidden=!show;if(!show)return;
     if(state.eventBossId==='eclipse'){root.innerHTML='<b>🌑 Eclipse na rodada '+upcoming+'</b><div>'+Object.values(EventRules.classes).map((c,i)=>'<span class="missing">Etapa '+(i+1)+': '+c.icon+' '+c.name+'</span>').join('')+'</div><small>Aviso de 3s antes de cada categoria. Só gatos na aura ficam atordoados e curam o boss. Reposicione ou venda; heróis não são afetados.</small>';delete root.dataset.contentKey;return;}
     const stats=state.towers.map(towerStats).filter(st=>!st.farm&&!st.supportOnly&&((st.damage||0)>0||st.burn));if(state.hero)stats.push(heroStats(state.hero));
@@ -5747,11 +6167,12 @@ function initPersonalTd(){
     if($('#td-count'))$('#td-count').textContent=state.enemies.length+state.spawn.length;
     if($('#td-map-meta'))$('#td-map-meta').textContent=endless
       ?$T`${map.description} • ∞ Infinito ${diff.name} • recorde ${infiniteBestFor(state.map,state.difficulty)} • moedas permanentes a cada 10 rodadas.`
-      :isBossEvent()?$T`${map.description} • 👑 Evento diário • invasões nas rodadas 20, 40 e 60.`:$T`${map.description} • ${diff.name} • estrelas do mapa ${mapStars(state.map)}/3.`;
-    if($('#game-map-title'))$('#game-map-title').textContent=map.name;
-    if($('#game-difficulty-text'))$('#game-difficulty-text').textContent=isTraining()?$t('🧪 Modo treino') :endless
+      :isBossEvent()?$T`${map.description} • 👑 Evento diário • ${eventRules().bossRounds.join(" / ")}`:$T`${map.description} • ${diff.name} • estrelas do mapa ${mapStars(state.map)}/3.`;
+    if($('#td-exit'))$('#td-exit').title=$t('Abrir menu da partida')+(isObjectiveCampaign()?' · '+$t('Objetivos opcionais'):'');
+    if($('#game-map-title'))$('#game-map-title').textContent=scenario?$t(scenario.name):map.name;
+    if($('#game-difficulty-text'))$('#game-difficulty-text').textContent=isRandom()?$t('Caixinha Misteriosa')+' · '+diff.name:scenario?map.name+' · '+$t(scenario.weekKey?'Desafio semanal':'Primeira partida'):isTraining()?$t('🧪 Modo treino') :endless
       ?$T`∞ Modo Infinito • ${diff.name} • melhor: rodada ${infiniteBestFor(state.map,state.difficulty)}`
-      :isBossEvent()?'👑 '+EventRules.bosses[state.eventBossId].title+' · '+(state.eventVariant==='insane'?'INSANO · 5× vida':'Normal')+' · '+(state.matchPlayers>1?'Equipe LAN/VPN':'Solo'):$T`🏁 Campanha • ${diff.name} • ${profile.maps[state.map].cleared[state.difficulty]?$t('⭐ já concluída'):$t('☆ estrela ainda não conquistada')}`;
+      :isBossEvent()?'👑 '+EventRules.bosses[state.eventBossId].title+' · '+$t(eventRules().name)+' · '+(state.matchPlayers>1?'Equipe LAN/VPN':'Solo'):$T`🏁 Campanha • ${diff.name} • ${profile.maps[state.map].cleared[state.difficulty]?$t('⭐ já concluída'):$t('☆ estrela ainda não conquistada')}`;
     const start=$('#td-start');
     if(start){
       // Mantém os mesmos elementos durante o clique. Recriar o conteúdo a cada frame fazia
@@ -5769,6 +6190,8 @@ function initPersonalTd(){
         start.disabled=true;
         const label=state.enemies.length||state.spawn.length?$t('Final em campo'):$t('Finalizando');
         start.title=label;setStartContent('⌛',label);
+      }else if(scenario&&state.waveActive){
+        start.disabled=true;start.title=$t('Aguarde o fim da rodada atual.');setStartContent('◷',$t('Em andamento'));
       }else{
         start.disabled=false;
         const next=state.wave+1,overlap=state.enemies.length||state.spawn.length;
@@ -5789,12 +6212,13 @@ function initPersonalTd(){
 
   function reset(){
     const map=currentMap(),diff=currentDifficulty();
-    state.worstLeak=null;leaksByRound.clear();
+    state.worstLeak=null;leaksByRound.clear();state.objectivesVersion=1;
+    state.eventRulesVersion=EVENT_RULES_VERSION;state.leakTotals={};state.leakReportComplete=true;
     state.matchId=crypto.randomUUID();state.progressAwards=[];state.soldTowers=[];state.bossHealing=0;state.matchPlayers=activeWalletIds().length;state.connectionPaused=false;
-    const startingMoney=isTraining()?100000:isBossEvent()?eventStartMoney(activeWalletIds().length):MATCH_START_MONEY;
+    const startingMoney=scenario?.money??(isTraining()?100000:isBossEvent()?eventStartMoney(activeWalletIds().length):isRandom()?MYSTERY_START_MONEY:MATCH_START_MONEY);
     state.playerWallets=Object.fromEntries(activeWalletIds().map(id=>[id,startingMoney]));
     if(!state.playerWallets.host)state.playerWallets.host=startingMoney;
-    state.lives=Math.max(1,map.lives+diff.extraLives);
+    state.lives=scenario?.lives??Math.max(1,map.lives+diff.extraLives);
     state.wave=0;state.lastClearedWave=0;state.lastFarmPaidWave=0;state.selected=null;state.selectedTower=null;state.selectedHero=false;state.repositionTower=null;state.hero=null;state.nextTowerId=1;state.nextEnemyId=1;
     state.unitPlacedThisMatch=false;
     state.missionCounts={};state.missionSettledWave=0;state.pendingBossRewards=[];state.pendingPowers={};
@@ -5807,29 +6231,36 @@ function initPersonalTd(){
     if($('#td-pause')){$('#td-pause').textContent='⏸';$('#td-pause').title=$t('Pausar');}
     hideGameModal('#pause-menu');hideGameModal('#result-screen');
     $('#training-controls').hidden=!isTraining();
-    setMsg(isTraining()?$t('Monte sua defesa e selecione os alvos. Use o botão Chamar alvos para começar.'):isInfinite()
+    $('#power-hotbar').closest('.power-hotbar-wrap').hidden=Boolean(scenario);
+    $('.td-hero-slot').hidden=Boolean(scenario)||isRandom();
+    $('#match-class-filters').hidden=Boolean(scenario)||isRandom();
+    setMsg(isRandom()?$t('A primeira caixa traz um gatinho de ataque. Gatinhos secretos podem sair durante a partida.'):scenario?(scenario.weekKey?$t('Heróis e poderes ficam fora desta missão.'):$t('Aprenda a posicionar e evoluir gatinhos. Derrube o Mini Dirigível na última rodada.')):isTraining()?$t('Monte sua defesa e selecione os alvos. Use o botão Chamar alvos para começar.'):isInfinite()
       ?$T`${map.name} • ∞ Infinito ${diff.name}. Não existe rodada final: a dificuldade sobe continuamente e cada 10 rodadas concluídas rende moedas permanentes.`
       :isBossEvent()
-        ?EventRules.bosses[state.eventBossId].name+' invade nas rodadas 20, 40 e 60. '+(state.eventBossId==='eclipse'?'Retire a categoria marcada da aura para impedir atordoamento e cura.':'Prepare dano para os quatro escudos.')
+        ?EventRules.bosses[state.eventBossId].name+' · '+$t('Rodadas dos bosses')+': '+eventRules().bossRounds.join(' / ')+'. '+(state.eventBossId==='eclipse'?'Retire a categoria marcada da aura para impedir atordoamento e cura.':'Prepare dano para os quatro escudos.')
       :state.map==='church'
         ?$T`${map.name} • ${diff.name}. ⛪ Coloque gatinhos nos bancos marcados com patinhas para enxergar por cima dos pilares. As duas rotas se cruzam no centro.`
         :$T`${map.name} • ${diff.name}. Obstáculos grandes bloqueiam a visão. Chame as rodadas no seu ritmo — você pode sobrepor ondas.`);
     renderHotbar();renderEffects();renderUnlocks();renderHeroHud();updateStats();
   }
 
-  function loadSelection(mapId,diffId,modeId='campaign',variant=eventVariant,bossId=eventBossId){
+  function loadSelection(mapId,diffId,modeId='campaign',variant=eventVariant,bossId=eventBossId,rules=null){
+    if(!teamModeUnlocked(modeId))return false;
+    scenario=rules;
     state.map=mapId in maps?mapId:'grove';
     state.difficulty=diffId in difficulties?diffId:'easy';
-    state.mode=['infinite','boss-event','training'].includes(modeId)?modeId:'campaign';
-    state.eventVariant=variant==='insane'?'insane':'normal';
+    state.mode=scenario?modeId:['infinite','boss-event','training','random'].includes(modeId)?modeId:'campaign';
+    state.eventVariant=['easy','normal','insane'].includes(variant)?variant:'easy';
     state.eventBossId=bossId==='eclipse'?'eclipse':'spine';
-    if(!isBossEvent()&&!isTraining())lobbySelection={map:state.map,difficulty:state.difficulty,mode:state.mode,category:'beginner'};
+    if(!scenario&&!isBossEvent()&&!isTraining())lobbySelection={map:state.map,difficulty:state.difficulty,mode:state.mode,category:mapCategoryForMap(state.map).id};
     reset();
+    return true;
   }
 
-  function powerQuantity(id){return isTraining()?1:Math.max(0,(profile.inventory[id]||0)-(state.pendingPowers[id]||0));}
+  function powerQuantity(id){return scenario?0:isTraining()?1:Math.max(0,(profile.inventory[id]||0)-(state.pendingPowers[id]||0));}
   function usePower(id){
     const p=powers[id];if(!p)return;
+    if(scenario){setMsg($t('Heróis e poderes ficam fora desta missão.'));return;}
     if(powerQuantity(id)<=0){setMsg($T`Sem cargas de ${p.name}. Compre no lobby Poderes.`);return;}
     if(p.duration&&(!state.wave||(!state.enemies.length&&!state.spawn.length))){setMsg($T`${p.name} é temporário. Inicie uma rodada antes de usar.`);return;}
     if(p.duration&&effectActive(id)){setMsg($T`${p.name} já está ativo.`);return;}
@@ -5865,7 +6296,7 @@ function initPersonalTd(){
       const growth=Math.pow(state.difficulty==='hard'?1.095:state.difficulty==='normal'?1.082:1.07,post/5);
       return Number((layered*growth).toFixed(2));
     }
-    const maxTier=state.difficulty==='easy'?4:state.difficulty==='hard'?6:5;
+    const maxTier=scenario||state.difficulty==='easy'?4:state.difficulty==='hard'?6:5;
     const progress=totalRounds>1?Math.min(1,(wave-1)/(totalRounds-1)):1;
     return Number((1+progress*(maxTier-1)).toFixed(2));
   }
@@ -5894,6 +6325,20 @@ function initPersonalTd(){
   }
 
   function enemyKind(round,index){
+    if(scenario===Fieldwork.intro){
+      if(round>=5&&index%9===0)return 'armored';
+      if(round>=3&&index%5===2)return 'fast';
+      return 'normal';
+    }
+    if(scenario?.weekKey){
+      const laneIndex=Math.floor(index/2);
+      if(round>=8&&(laneIndex===2||round>=11&&laneIndex===9))return 'camo';
+      if(round>=5&&laneIndex%7===4)return round>=10&&laneIndex===4?'heavyArmored':'armored';
+      if(round>=3&&laneIndex%7===6)return scenario.hazard;
+      return 'normal';
+    }
+    const identityKind=mapWaveRule(round,index).kind;
+    if(identityKind)return identityKind;
     const special=specialEnemyKind(round,index);
     if(special)return special;
     const armorAllowed=state.difficulty!=='easy'||(isInfinite()&&round>=20); // No Infinito até o Fácil recebe blindagem mais tarde.
@@ -5938,21 +6383,26 @@ function initPersonalTd(){
   function makeBoss(round){
     const map=currentMap(),diff=currentDifficulty();
     const strongest=strongestRegularDurability(round);
-    const hp=Number((strongest*75).toFixed(1));
-    const speed=(50+round*3.15)*map.speedMultiplier*diff.speed*.44*.55;
+    const hp=scenario?.bossHp??Number((strongest*75).toFixed(1));
+    const pace=scenario?(scenario.bossPace??(scenario.weekKey ? .42 : .63)):.44*.55;
+    const speed=(50+round*3.15)*map.speedMultiplier*diff.speed*pace;
     // Recompensa própria para não transformar o boss em uma fonte absurda de salmões.
     const reward=Math.round((90+round*8)*map.rewardMultiplier*diff.waveReward);
-    return{at:0,round,kind:'boss',armored:false,camo:false,name:BOSS_NAMES[state.map]||$t('Chefão'),
+    return{at:0,round,kind:'boss',armored:false,camo:false,name:scenario===Fieldwork.intro?$t('Mini Dirigível'):BOSS_NAMES[state.map]||$t('Chefão'),
       hp,maxHp:hp,elite:false,speed,reward,regenPause:0,d:0,slowTimer:0,color:'#ffb347',bossScale:75,strongestHp:strongest};
   }
 
   function makeDailyBoss(round){
-    const map=isTraining()?EVENT_ARENA_MAP:currentMap(),diff=currentDifficulty(),strongest=strongestRegularDurability(round,60),encounter=Math.max(1,Math.min(3,Math.round(round/20)));
-    const players=eventPlayerCount(state.matchPlayers),teamScale=eventTeamScale(players),bossScale=[0,120,185,275][encounter],variantScale=state.eventVariant==='insane'?5:1;
+    const format=eventRules(),map=isTraining()?EVENT_ARENA_MAP:currentMap(),diff=currentDifficulty();
+    const encounter=Math.max(1,Math.min(format.bossRounds.length,format.bossRounds.indexOf(round)+1||Math.round(round/20)));
+    const referenceRound=format.legacy?round:format.rounds,strongest=strongestRegularDurability(referenceRound,format.rounds);
+    const players=eventPlayerCount(state.matchPlayers),teamScale=eventTeamScale(players);
+    const lifeFraction=format.legacy?1:format.hpFractions[encounter-1];
+    const bossScale=format.legacy?[0,120,185,275][encounter]:275*lifeFraction,variantScale=format.multiplier;
     const eclipse=state.eventBossId==='eclipse',normalHp=Number((strongest*bossScale*teamScale*(eclipse?1.25:1)).toFixed(1)),hp=normalHp*variantScale,shieldMax=eclipse?0:Number((normalHp*(.12+encounter*.025)).toFixed(1))*variantScale;
     const speed=(50+round*2.2)*map.speedMultiplier*diff.speed*.22,reward=Math.round((220+encounter*180)*map.rewardMultiplier*diff.waveReward);
     return{at:0,round,kind:'boss',eventBoss:true,raidBoss:eclipse?'eclipse':'spine',encounter,armored:false,camo:false,name:eclipse?'Eclipse Devorador':$t('Almirante Espinha'),auraRadius:150,auraWarning:eclipse?3:0,healedTotal:0,
-      hp,maxHp:hp,elite:false,speed,reward,regenPause:0,d:0,slowTimer:0,color:'#55c7c2',bossScale,strongestHp:strongest,
+      hp,maxHp:hp,elite:false,speed,reward,regenPause:0,d:0,slowTimer:0,color:'#55c7c2',bossScale,strongestHp:strongest,lifeFraction,
       bossPhase:1,bossShieldHp:shieldMax,bossShieldMax:shieldMax,blockedFxTimer:0};
   }
 
@@ -5962,6 +6412,8 @@ function initPersonalTd(){
   function pickEnemyPath(round,index){
     const map=currentMap();
     if(!map.paths||map.paths.length<2)return 0;
+    const identityPath=mapWaveRule(round,index).path;
+    if(Number.isInteger(identityPath))return identityPath;
     if(round<=2)return 0;
     if(round<=4)return 1;
     return index%2;
@@ -5969,13 +6421,13 @@ function initPersonalTd(){
 
   function makeEnemy(round,index,trainingKind=null){
     const map=currentMap(),diff=currentDifficulty(),kind=trainingKind==='elite'?'normal':trainingKind||enemyKind(round,index);
-    const eliteMod=Math.max(5,8-Math.floor(round/6)),elite=trainingKind?trainingKind==='elite':index%eliteMod===0&&round>2;
+    const eliteMod=Math.max(5,8-Math.floor(round/6)),elite=trainingKind?trainingKind==='elite':scenario!==Fieldwork.intro&&index%eliteMod===0&&round>2;
     // Sem multiplicador de mapa/dificuldade nem variação por índice: a cor da camada
     // (Vermelho..Preto) precisa significar sempre a mesma quantidade de tiros.
     const base=waveHp(round)*(elite?1.45:1);
     const roundSpeed=isInfinite()?Math.min(round,45):round;
     const endlessSpeed=isInfinite()?1+Math.min(.75,Math.max(0,round-20)*.012):1;
-    const baseSpeed=(54+roundSpeed*3.35+(index%5)*2.2)*map.speedMultiplier*diff.speed*endlessSpeed;
+    const baseSpeed=(54+roundSpeed*3.35+(index%5)*2.2)*map.speedMultiplier*diff.speed*endlessSpeed*(scenario?.weekKey ? .90 : 1);
     const colors=['#ff7180','#f3bf67','#70caea','#4bd6a0','#c9adff'];
     const color=colors[index%colors.length];
 
@@ -6073,7 +6525,9 @@ function initPersonalTd(){
     setMsg($T`🧪 Alvos de treino: ${trainingTargets[kind]}.`);updateStats();
   }
   function startWave(){
+    if(!modeUnlocked(state.mode))return;
     if(isTraining()){startTrainingTargets();return;}
+    if(scenario&&state.waveActive){setMsg($t('Aguarde o fim da rodada atual.'));return;}
     if(state.connectionPaused||lan?.recovering){setMsg('Aguarde a equipe reconectar para continuar.');return;}
     if(requestLanAction('startWave')){setMsg($t('🐾 Rodada solicitada ao anfitrião.'));return;}
     const map=currentMap(),diff=currentDifficulty(),totalRounds=matchRounds(),endless=isInfinite();
@@ -6088,10 +6542,11 @@ function initPersonalTd(){
       for(const round of leaksByRound.keys())if(!pendingRounds.has(round))leaksByRound.delete(round);
     }
     state.wave++;state.waveActive=true;notifyMatchTutorialAction('waveStarted');
-    const final=!endless&&state.wave===totalRounds,raidBossRound=isBossEvent()&&(state.wave===20||state.wave===40||state.wave===60),count=waveEnemyCount(state.wave);
+    const final=!endless&&state.wave===totalRounds,raidBossRound=isBossEvent()&&eventRules().bossRounds.includes(state.wave),count=waveEnemyCount(state.wave);
     const newcomers=Array.from({length:count},(_,i)=>{
       const e=makeEnemy(state.wave,i);
       e.path=pickEnemyPath(state.wave,i);
+      const at=mapWaveRule(state.wave,i).at;if(Number.isFinite(at))e.at=at;
       return e;
     });
     let boss=null,miniBoss=null;
@@ -6107,14 +6562,14 @@ function initPersonalTd(){
     }
     state.spawn.push(...newcomers);
     state.pendingClearCash+=Math.round((24+state.wave*5)*diff.waveReward*earlyWaveEconomyMultiplier(state.wave));
-    state.pendingWaveXp+=Math.round((7+state.wave*.85)*diff.xpMultiplier);
+    if(!scenario)state.pendingWaveXp+=Math.round((7+state.wave*.85)*diff.xpMultiplier);
     const armored=newcomers.filter(e=>e.armored).length,camo=newcomers.filter(e=>e.camo).length;
     const fast=newcomers.filter(e=>e.kind==='fast').length,regen=newcomers.filter(e=>e.kind==='regen').length;
     const specialCounts=Object.fromEntries(Object.keys(SPECIAL_ENEMY_INFO).map(k=>[k,newcomers.filter(e=>e.kind===k).length]));
     const extra=[fast?$T`${fast} rápido(s)`:'',regen?$T`${regen} regenerador(es)`:'',...Object.entries(specialCounts).filter(([,n])=>n).map(([k,n])=>`${SPECIAL_ENEMY_INFO[k].icon} ${n} ${SPECIAL_ENEMY_INFO[k].name}`)].filter(Boolean).join(' • ');
     const roundLabel=endless?`${state.wave}/∞`:`${state.wave}/${totalRounds}`;
     const milestone=endless&&state.wave%10===0?$T` 🪙 MARCO: conclua a rodada ${state.wave} para receber +${infiniteMilestoneReward(state.wave)} moedas permanentes.`:'';
-    const bossNotice=raidBossRound
+    const bossNotice=final&&scenario?' '+$t(scenario.weekKey?'Dirigível na última rodada.':'Mini Dirigível na última rodada.'):raidBossRound
       ?' '+(boss.raidBoss==='eclipse'?'🌑':'🦈')+' INVASÃO '+boss.encounter+'/3! '+boss.name+' chegou com '+boss.hp.toFixed(0)+' HP. '+(boss.raidBoss==='eclipse'?'Retire a categoria marcada da aura após o aviso de 3s!':'Rompa os quatro escudos especializados.')
       :final?$T` RODADA FINAL! 👑 ${boss.name} chegou com ${boss.hp.toFixed(0)} HP — 75× a vida do inimigo regular mais resistente e anda a 55% da velocidade-base!`:'';
     sfx((final||raidBossRound)?'boss':'wave');setMsg($T`${overlapping?$t('🚀 Rodada chamada antecipadamente! '):' '}${roundLabel}: ${count} alvos • ${armored} blindado(s) • ${camo} camo${extra?' • '+extra:''}.${miniBoss?$T` MINI BOSS! 👹 ${miniBoss.name} com ${miniBoss.hp.toFixed(0)} HP — 30× o inimigo mais resistente até aqui.`:''}${bossNotice}${milestone}`);
@@ -6123,16 +6578,39 @@ function initPersonalTd(){
 
   function towerCount(typeId,ownerId=localWalletId()){return state.towers.reduce((sum,t)=>sum+(t.type===typeId&&(!t.owner||t.owner===ownerId)?1:0),0);}
 
+  function availableMysteryCats(){
+    return Object.entries(types).filter(([id,cat])=>
+      (state.unitPlacedThisMatch||id!=='mister'&&cat.damage>0)&&towerCount(id)<matchTowerLimit(id)
+    ).map(([id])=>id);
+  }
+
   function placeTower(x,y){
-    const typeId=state.selected,type=types[typeId];if(!type)return false;
-    if(requestLanAction('placeTower',{towerType:typeId,x,y})){cancelPlacement(true);setMsg($T`🐾 Posicionamento de ${type.name} enviado ao anfitrião.`);return true;}
-    if(!isTowerUnlocked(typeId)){setMsg($T`${type.name} libera no nível ${type.unlockLevel}.`);return false;}
-    const placed=typeId==='litter'?state.towers.filter(t=>t.type==='litter').length:towerCount(typeId),price=towerPrice(typeId,state.map),limit=type.limit||TOWER_LIMIT_PER_TYPE;
-    if(placed>=limit){setMsg($T`🐾 Limite atingido: no máximo ${limit} ${type.name} por mapa.`);renderUnlocks();return false;}
-    if(state.money<price){setMsg($T`Faltam 🐟 ${price-Math.floor(state.money)} salmões para ${type.name} neste tier de mapa.`);return false;}
+    let typeId=state.selected;
+    const mystery=typeId==='__mystery__';
+    if(mystery!==isRandom()||!mystery&&!Object.hasOwn(types,typeId))return false;
+    if(!mystery){
+      const type=types[typeId];
+      if(requestLanAction('placeTower',{towerType:typeId,x,y})){cancelPlacement(true);setMsg($T`🐾 Posicionamento de ${type.name} enviado ao anfitrião.`);return true;}
+      if(!allowedMatchTower(typeId)){setMsg(scenario?$t('Gatinho fora da equipe desta missão.'):$T`${type.name} libera no nível ${type.unlockLevel}.`);return false;}
+      if(scenarioTeamFull()){setMsg($t('Limite de gatinhos em campo atingido.'));return false;}
+      const placed=typeId==='litter'?state.towers.filter(t=>t.type==='litter').length:towerCount(typeId);
+      if(placed>=matchTowerLimit(typeId)){setMsg($T`🐾 Limite atingido: no máximo ${matchTowerLimit(typeId)} ${type.name} por mapa.`);renderUnlocks();return false;}
+    }
+    const price=mystery?MYSTERY_BOX_COST:towerPrice(typeId,state.map);
+    if(state.money<price){
+      const name=mystery?$t('Caixinha Misteriosa'):types[typeId].name;
+      setMsg($T`Faltam 🐟 ${price-Math.floor(state.money)} salmões para ${name}.`);return false;
+    }
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>W||y<0||y>H)return false;
     if(distPath(x,y)<43){setMsg($t('Muito perto da estrada. Escolha outro ponto para confirmar.'));return false;}
     if(obstacleAt(x,y,24)){setMsg($t('🌳 Esse obstáculo ocupa o espaço e também bloquearia a visão. Escolha outro ponto.'));return false;}
     if(state.towers.some(t=>Math.hypot(t.x-x,t.y-y)<46)||(state.hero&&Math.hypot(state.hero.x-x,state.hero.y-y)<52)){setMsg($t('Muito perto de outra unidade. Escolha outro ponto.'));return false;}
+    if(mystery){
+      const pool=availableMysteryCats();
+      if(!pool.length){setMsg($t('Todos os gatinhos elegíveis atingiram o limite.'));return false;}
+      typeId=pool[Math.floor(Math.random()*pool.length)];
+    }
+    const type=types[typeId],limit=matchTowerLimit(typeId);
     state.money-=price;
     const pathTower=['dart','sniper','frost','vine','burst','ninja','laser','wizard','electric','celestial','litter'].includes(typeId);
     const tower={id:state.nextTowerId++,x,y,type:typeId,owner:localWalletId(),elevated:Boolean(perchAt(x,y)),cool:0,level:1,angle:0,paths:pathTower?[0,0,0]:undefined,dartMainPath:null,dartLastPath:null,sniperMainPath:null,sniperLastPath:null,planeTimer:0,planeLastWave:state.wave,
@@ -6140,12 +6618,18 @@ function initPersonalTd(){
     state.towers.push(tower);state.masterySession[typeId].used=true;state.unitPlacedThisMatch=true;
     const count=towerCount(typeId);
     state.selectedTower=null;state.selectedHero=false;cancelPlacement(true);
-    setMsg($T`✓ ${type.name} posicionado. ${count}/${type.limit||TOWER_LIMIT_PER_TYPE} deste tipo. Para colocar outro, selecione o gatinho novamente na barra.`);
+    if(mystery){
+      state.pulses.push({x,y,range:46,life:.48,maxLife:.48,color:'#f0c77b'});
+      spawnFloatText(x,y-38,'✦ '+type.name,'#ffe6a3');
+      setMsg($t('Caixinha revelada')+' · '+type.name+' · '+count+'/'+limit);
+      if(captureCheckpoint())saveProfile(false);
+    }else setMsg($T`✓ ${type.name} posicionado. ${count}/${limit} deste tipo. Para colocar outro, selecione o gatinho novamente na barra.`);
     notifyMatchTutorialAction('towerPlaced');
     renderUnlocks();updateStats();announceNewSynergies();return true;
   }
 
   function placeHero(x,y){
+    if(scenario||isRandom())return false;
     if(requestLanAction('placeHero',{x,y})){cancelPlacement(true);setMsg($t('🐾 Posicionamento do herói enviado ao anfitrião.'));return true;}
     if(state.hero){setMsg($t('🦸 Só é permitido 1 Herói Gatinho por partida.'));return false;}
     const id=profile.selectedHero||'king',h=HEROES[id]||HEROES.king,price=heroPrice(id,state.map);
@@ -6379,7 +6863,7 @@ function initPersonalTd(){
 
   function recordMastery(type,field,amount=1){const s=state.masterySession[type];if(s)s[field]=(s[field]||0)+Math.max(0,Number(amount)||0);}
   function activateMasteryAbility(){
-    const t=selectedTower();if(!t||masteryState(t.type).level<50)return;
+    const t=selectedTower();if(!t||matchMasteryLevel(t.type)<50)return;
     if(t.eclipseStunned){setMsg('🌑 Gatinho atordoado pela aura. Reposicione para usar a habilidade.');return;}
     if((t.masteryAbilityCd||0)>0){setMsg($T`⭐ ${MASTERY_ABILITIES[t.type].name} recarrega em ${Math.ceil(t.masteryAbilityCd)}s.`);return;}
     const st=towerStats(t),ab=MASTERY_ABILITIES[t.type],alive=state.enemies.filter(e=>!e.dead);if(!alive.length&&t.type!=='salmon'&&t.type!=='mister'&&t.type!=='litter'){setMsg($t('Não há inimigos no mapa para usar essa habilidade.'));return;}
@@ -6470,7 +6954,7 @@ function initPersonalTd(){
   // trazendo isso para algo em torno de 20-55 partidas por gatinho.
   const MASTERY_PACE=1.6;
   function masteryMatchRewards(){
-    if(state.masteryXpGranted)return[];state.masteryXpGranted=true;const results=[];
+    if(scenario||state.masteryXpGranted)return[];state.masteryXpGranted=true;const results=[];
     const diffMult={easy:.85,normal:1,hard:1.25}[state.difficulty]||1;const catMult={beginner:.9,medium:1,hardmaps:1.15,impossible:1.3}[mapCategoryForMap(state.map).id]||1;
     const waveFactor=Math.max(0,state.lastClearedWave||state.wave||0)*2;
     for(const [id,ss] of Object.entries(state.masterySession)){if(!ss.used)continue;
@@ -6707,7 +7191,7 @@ function initPersonalTd(){
           const hit=damageEnemy(targetNow,direct,b.sourceStats);
           if(hit){
             spawnFloatText(p.x,p.y-34,`💣 -${Math.round(direct)}`,'#ffd36b');
-            state.pulses.push({x:p.x,y:p.y,range:82,life:.48,maxLife:.48,color:'#ffb347'});
+            state.pulses.push({x:p.x,y:p.y,range:82,life:.42,maxLife:.42,color:'#ffb347',kind:'blast'});
             state.enemies.forEach(e=>{
               if(e.dead||e.id===targetNow.id)return;
               const ep=pointAt(e.d,e.path);
@@ -6715,7 +7199,7 @@ function initPersonalTd(){
             });
           }
         }else{
-          state.pulses.push({x:b.targetX,y:b.targetY,range:70,life:.4,maxLife:.4,color:'#ffb347'});
+          state.pulses.push({x:b.targetX,y:b.targetY,range:70,life:.4,maxLife:.4,color:'#ffb347',kind:'blast'});
         }
       }else if(dist>0){b.x+=dx/dist*step;b.y+=dy/dist*step;}
     });
@@ -6927,10 +7411,10 @@ function initPersonalTd(){
         sfx('boss');
         playMusicTheme(state.map);
         const earned=Math.max(1,Math.round(enemy.reward*(source.popRewardMultiplier||1)));addWallet(rewardOwner,earned);
-        const cans=enemy.eventBoss?([0,3,5,8][enemy.encounter]||3)*(state.eventVariant==='insane'?3:1):enemy.miniBoss?0:1;
+        const cans=enemy.eventBoss?(eventRules().cans[enemy.encounter-1]||0):enemy.miniBoss?0:1;
         const bonusCoins=Math.round(20*currentDifficulty().coinMultiplier);
         const reward={key:'boss-'+enemy.id,cans,bossKill:Boolean(enemy.eventBoss&&enemy.raidBoss!=='eclipse'),eclipseKill:enemy.raidBoss==='eclipse'};
-        if(isTraining()){
+        if(isTraining()||scenario){
           spawnFloatText(p.x,p.y-18,`👑 +🐟 ${earned}`,'#ffd36b');
         }else if(canCheckpoint()&&state.waveActive){
           state.pendingBossRewards.push({...reward,coins:bonusCoins});
@@ -7021,27 +7505,45 @@ function initPersonalTd(){
     return awards;
   }
 
+  function isObjectiveCampaign(){return state.mode==='campaign'&&!scenario&&state.matchPlayers===1&&!roomBusy();}
+  function objectiveStats(){return Fieldwork.mapObjectiveStats(state.towers,state.soldTowers,state.hero);}
   function completeMap(){
     if(state.rewardGranted)return;
     state.rewardGranted=true;state.completed=true;state.waveActive=false;
+    if(scenario){
+      const coins=Fieldwork.awardScenario(profile,scenario);
+      if(scenario===Fieldwork.intro)endMatchTutorial();
+      saveProfile();updateStats();showResult(true,{coins});
+      return;
+    }
     clearCheckpoint();
-    countMission('win');
-    if(new Set(state.towers.map(t=>EventRules.categoryOf(t.type))).size>=2)countMission('mixedWin');
+    const random=isRandom();
+    if(!random){
+      countMission('win');
+      if(new Set(state.towers.map(t=>EventRules.categoryOf(t.type))).size>=2)countMission('mixedWin');
+    }
     settleMissionCounts();
     const map=currentMap(),diff=currentDifficulty(),data=profile.maps[state.map];
-    const newStar=!data.cleared[state.difficulty];
-    data.cleared[state.difficulty]=true;data.wins=(data.wins||0)+1;
-    recordProgressReward({key:'map-clear',cans:0,mapClear:state.map,difficulty:state.difficulty},false);
+    const newStar=!random&&!data.cleared[state.difficulty];
+    if(!random){
+      data.cleared[state.difficulty]=true;data.wins=(data.wins||0)+1;
+      recordProgressReward({key:'map-clear',cans:0,mapClear:state.map,difficulty:state.difficulty,firstClearXp:Fieldwork.firstVictoryXp(state.difficulty)},false);
+    }
     const coinReward=Math.round(map.clearCoins*diff.coinMultiplier)+(newStar?35:0);
-    const xpReward=diff.clearXp;
+    const firstClearBonusXp=newStar?Fieldwork.firstVictoryXp(state.difficulty):0;
+    const xpReward=diff.clearXp+firstClearBonusXp;
     profile.coins+=coinReward;
+    const objectiveAwards=Fieldwork.awardMapObjectives(profile,{map:state.map,difficulty:state.difficulty,
+      rounds:mapRounds(state.map,state.difficulty),priceMultiplier:towerPriceMultiplier(state.map),stats:objectiveStats(),
+      eligible:isObjectiveCampaign()&&state.objectivesVersion===1,victory:true});
+    const objectiveCoins=objectiveAwards.reduce((sum,o)=>sum+o.coins,0);
     const levels=grantXp(xpReward);
     const secretUnlocks=discoverSecretUnlocks();
     saveProfile();
     const levelText=levels.length?$T` • 🎖️ Subiu para o nível ${profile.level}!`:'';
-    setMsg($T`🏆 ${map.name} • ${diff.name} concluído! ${newStar?$t('⭐ Nova estrela! '):''}+🪙 ${coinReward} • +${xpReward} XP${levelText}`);
+    setMsg($T`🏆 ${map.name} • ${diff.name} concluído! ${newStar?$t('⭐ Nova estrela! '):''}+🪙 ${coinReward+objectiveCoins} • +${xpReward} XP${levelText}`);
     updateStats();
-    showResult(true,{coins:coinReward,xp:xpReward});
+    showResult(true,{coins:coinReward+objectiveCoins,xp:xpReward,objectiveAwards,firstClearBonusXp});
     if(secretUnlocks.length)setTimeout(()=>queueSecretReveals(secretUnlocks),450);
   }
 
@@ -7049,12 +7551,14 @@ function initPersonalTd(){
     if(state.rewardGranted)return;
     state.rewardGranted=true;state.completed=true;state.waveActive=false;
     clearCheckpoint();settleMissionCounts();
-    const eclipse=state.eventBossId==='eclipse';
-    recordProgressReward({key:'event-clear',cans:0,eventWin:!eclipse&&state.eventVariant==='normal',insaneWin:!eclipse&&state.eventVariant==='insane',eclipseWin:eclipse,eclipseInsaneWin:eclipse&&state.eventVariant==='insane',eclipsePureWin:eclipse&&state.bossHealing<=1e-6},false);
-    const diff=currentDifficulty(),coinReward=Math.round(180*diff.coinMultiplier),xpReward=Math.round(260*diff.xpMultiplier);
+    const eclipse=state.eventBossId==='eclipse',short=state.eventVariant==='easy',format=eventRules();
+    recordProgressReward({key:'event-clear',cans:0,eventEasyWin:short&&!eclipse,eclipseEasyWin:short&&eclipse,
+      eventWin:!short&&!eclipse&&state.eventVariant==='normal',insaneWin:!eclipse&&state.eventVariant==='insane',
+      eclipseWin:!short&&eclipse,eclipseInsaneWin:eclipse&&state.eventVariant==='insane',eclipsePureWin:!short&&eclipse&&state.bossHealing<=1e-6},false);
+    const diff=currentDifficulty(),coinReward=Math.round(format.clearCoins*diff.coinMultiplier),xpReward=Math.round(format.clearXp*diff.xpMultiplier);
     profile.coins+=coinReward;const levels=grantXp(xpReward);saveProfile();
     const levelText=levels.length?$T` • 🎖️ Subiu para o nível ${profile.level}!`:'';
-    setMsg('👑 Evento concluído! Três invasões de '+EventRules.bosses[state.eventBossId].name+' vencidas. +🪙 '+coinReward+' • +'+xpReward+' XP'+levelText);
+    setMsg('👑 '+$t('EVENTO CONCLUÍDO')+' · '+$t(format.name)+' · '+format.bossRounds.length+'/'+format.bossRounds.length+' · +🪙 '+coinReward+' • +'+xpReward+' XP'+levelText);
     updateStats();showResult(true,{coins:coinReward,xp:xpReward,bossHunt:true});
   }
 
@@ -7076,6 +7580,9 @@ function initPersonalTd(){
     const route=entry.routes[path]??={lives:0,enemies:{}};
     const type=enemy.eventBoss?enemy.raidBoss:enemy.miniBoss?'miniBoss':enemy.kind==='boss'?'campaignBoss':enemy.kind;
     const key=enemy.elite?type+':elite':type;
+    const tier=enemy.kind==='boss'?null:tierIndex(enemy.hp);
+    const totalKey=key+':'+tier,total=state.leakTotals[totalKey]??={type,elite:Boolean(enemy.elite),tier,lives:0,count:0};
+    total.lives+=livesLost;total.count++;
     route.enemies[key]=(route.enemies[key]||0)+1;
     route.lives+=livesLost;
     entry.lives+=livesLost;
@@ -7083,9 +7590,21 @@ function initPersonalTd(){
     if(!worst||entry.lives>worst.lives||(entry.lives===worst.lives&&entry.round<worst.round))state.worstLeak=entry;
   }
 
+  function renderLeakLeaders(){
+    const leaders=Fieldwork.leakLeaders(state.leakTotals).filter(row=>Object.hasOwn(BALLOON_GUIDE,row.type));
+    if(!leaders.length)return '';
+    const esc=EventRules.escape;
+    return '<section class="leak-leader-report"><h4>'+$t(leaders.length===1?'Balão que mais tirou vidas':'Balões que mais tiraram vidas')+'</h4>'+
+      (state.leakReportComplete?'':'<p>'+$t('Desde a retomada deste save.')+'</p>')+
+      (leaders.length>1?'<p>'+$t('Empate na maior perda de vidas.')+'</p>':'')+'<ul>'+leaders.map(row=>{
+        const name=row.type==='campaignBoss'?(BOSS_NAMES[state.map]||BALLOON_GUIDE[row.type].name):BALLOON_GUIDE[row.type].name;
+        const tier=Number.isInteger(row.tier)&&TIERS[row.tier]?TIERS[row.tier].name:'';
+        return '<li><b>'+esc(name)+(tier?' · '+esc(tier):'')+(row.elite?' · '+esc(BALLOON_GUIDE.elite.name):'')+'</b><span>'+$t('Vidas retiradas')+': <strong>'+row.lives+'</strong> · '+$t('Quantidade que escapou')+': '+row.count+'</span></li>';
+      }).join('')+'</ul></section>';
+  }
   function renderDefeatReport(){
     const worst=state.worstLeak;
-    if(!worst?.routes||!Number.isInteger(worst.round)||!Number.isInteger(worst.lives))return '';
+    if(!worst?.routes||!Number.isInteger(worst.round)||!Number.isInteger(worst.lives))return renderLeakLeaders();
     const map=currentMap(),escape=EventRules.escape;
     const routeLabels=map===maps.church?['Saída à direita','Saída embaixo']
       :map.paths?.length>1?['Rota superior','Rota inferior']:['Rota única'];
@@ -7101,18 +7620,21 @@ function initPersonalTd(){
       }).filter(Boolean);
       return '<li><strong>'+$t(label)+' · '+formatLost(route.lives)+'</strong><span>'+enemies.join(' · ')+'</span></li>';
     }).join('');
-    return '<section class="defeat-report" aria-labelledby="defeat-report-title">'
+    return renderLeakLeaders()+'<section class="defeat-report" aria-labelledby="defeat-report-title">'
       +'<h4 id="defeat-report-title">'+$t('Rodada com mais vidas perdidas')+'</h4>'
       +'<p><strong>'+$t('Rodada')+' '+worst.round+' · '+formatLost(worst.lives)+'</strong></p>'
       +'<p>'+$t('Inimigos que escaparam')+'</p><ul>'+routes+'</ul></section>';
   }
 
-  function renderMatchReport(victory){
+  function renderMatchReport(victory,objectiveAwards=[]){
     const root=$('#result-details');if(!root)return;
     const report=EventRules.report([...state.towers,...state.soldTowers],state.hero,state.bossHealing),esc=EventRules.escape;
     const number=n=>Math.round(n).toLocaleString('pt-BR'),owner=id=>id==='host'?'Anfitrião':('Jogador '+id.replace('p',''));
     const table=(rows,unit=false)=>'<div class="report-scroll"><table><thead><tr><th>'+(unit?'Gatinho / jogador':'Jogador')+'</th><th>Dano</th><th>🐟 Produção</th><th>Cura alimentada</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(unit?(row.type.startsWith('hero:')?'Herói '+(HEROES[row.type.slice(5)]?.name||row.type):(types[row.type]?.name||row.type))+' · '+owner(row.owner)+(row.sold?' (vendido)':''):owner(row.owner))+'</td><td>'+number(row.damage)+'</td><td>'+number(row.income)+'</td><td>'+number(row.healing)+'</td></tr>').join('')+'</tbody></table></div>';
     root.innerHTML=(victory?'':renderDefeatReport())+'<h4>Resumo da equipe</h4><p>🌑 Vida recuperada pelo boss: '+number(report.bossHealing)+' HP. Dano inclui escudos; produção conta fazendas e habilidades, não salmões por estouros.</p>'+(report.rows.length?table(report.players)+'<h4>Contribuição de cada gatinho</h4>'+table(report.rows,true):'<p>Nenhum gatinho foi colocado nesta partida.</p>');
+    if(isObjectiveCampaign()&&state.objectivesVersion===1)root.insertAdjacentHTML('afterbegin',
+      '<section class="map-objectives result-objectives"><h4>'+$t('Objetivos opcionais do mapa')+'</h4>'+
+      mapObjectiveMarkup(state.map,state.difficulty,{stats:objectiveStats(),victory,earned:objectiveAwards})+'</section>');
   }
 
   function update(dt,now){
@@ -7280,7 +7802,7 @@ function initPersonalTd(){
           if(st.burn)applyBurn(enemy,st.burn,st);
           if(st.markBonus)applyTargetMark(enemy,st);
           const ep=pointAt(enemy.d,enemy.path);
-          state.pulses.push({x:ep.x,y:ep.y,range:enemy.kind==='boss'?42:28,life:.42,maxLife:.42,color:st.color});
+          state.pulses.push({x:ep.x,y:ep.y,range:enemy.kind==='boss'?42:28,life:.42,maxLife:.42,color:st.color,kind:'vine'});
           spawnFloatText(ep.x,ep.y-24,$t(enemy.kind==='boss'?'🌿 lento':'🌿 preso'),st.color);
         }
         return;
@@ -7301,7 +7823,7 @@ function initPersonalTd(){
             if(chilled&&synergyActive('frozenCircuit')&&(enemy.frozenCircuitCd||0)<=0){
               enemy.frozenCircuitCd=.8;
               state.enemies.forEach(other=>{if(other.dead||other===enemy)return;const op=pointAt(other.d,other.path);if(Math.hypot(op.x-ep.x,op.y-ep.y)<=56)damageEnemy(other,hitDamage*.30,st);});
-              state.pulses.push({x:ep.x,y:ep.y,range:56,life:.28,maxLife:.28,color:'#aeeaff'});
+              state.pulses.push({x:ep.x,y:ep.y,range:56,life:.32,maxLife:.32,color:'#aeeaff',kind:'frost'});
               spawnFloatText(ep.x,ep.y-34,'❄️⚡','#c9f3ff');
             }
           }
@@ -7335,7 +7857,7 @@ function initPersonalTd(){
           if(hit&&!enemy.armored&&st.deepFreezeOnSlowed&&wasSlowed)applySlow(enemy,Math.max(1,st.slow||0),.15);
           if(hit)applyTargetMark(enemy,st);
         }
-        state.pulses.push({x:t.x,y:t.y,range:st.range,life:.34,maxLife:.34,color:st.color});
+        state.pulses.push({x:t.x,y:t.y,range:st.range,life:.38,maxLife:.38,color:st.color,kind:'frost'});
         return;
       }
 
@@ -7413,12 +7935,12 @@ function initPersonalTd(){
           if(hit&&s.sourceType==='dart'&&synergyActive('improvisedArtillery')&&(target.powderTimer||0)>0){
             target.powderTimer=0;const dp=pointAt(target.d,target.path);
             state.enemies.forEach(other=>{if(other.dead||other===target)return;const op=pointAt(other.d,other.path);if(Math.hypot(op.x-dp.x,op.y-dp.y)<=58)damageEnemy(other,impactDamage*.40,source);});
-            state.pulses.push({x:dp.x,y:dp.y,range:58,life:.30,maxLife:.30,color:'#ffb16d'});spawnFloatText(dp.x,dp.y-34,$t('🐱💥 ESTILHAÇOS'),'#ffd19b');
+            state.pulses.push({x:dp.x,y:dp.y,range:58,life:.32,maxLife:.32,color:'#ffb16d',kind:'blast'});spawnFloatText(dp.x,dp.y-34,$t('🐱💥 ESTILHAÇOS'),'#ffd19b');
           }
           if(hit&&s.sourceType==='wizard'&&synergyActive('enchantedForest')&&(target.rootTimer||0)>0&&(target.arcaneBloomCd||0)<=0){
             target.arcaneBloomCd=1.05;const wp=pointAt(target.d,target.path);
             state.enemies.forEach(other=>{if(other.dead)return;const op=pointAt(other.d,other.path);if(Math.hypot(op.x-wp.x,op.y-wp.y)<=68)damageEnemy(other,impactDamage*.55,source);});
-            state.pulses.push({x:wp.x,y:wp.y,range:68,life:.36,maxLife:.36,color:'#bca8ff'});spawnFloatText(wp.x,wp.y-34,$t('🌿✨ FLOR ARCANA'),'#e1d7ff');
+            state.pulses.push({x:wp.x,y:wp.y,range:68,life:.36,maxLife:.36,color:'#bca8ff',kind:'rune'});spawnFloatText(wp.x,wp.y-34,$t('🌿✨ FLOR ARCANA'),'#e1d7ff');
           }
           if(hit&&s.sourceType==='laser'&&synergyActive('plasmaCatalyst')&&(target.alchemyStage||0)>0){
             target.plasmaCatalystHits=(target.plasmaCatalystHits||0)+1;
@@ -7448,7 +7970,7 @@ function initPersonalTd(){
           if(hit&&s.sourceType==='chronomancer'){
             if(!target.temporalMark)target.temporalMark={timer:source.temporalDelay||3.2,snapshotD:target.d};if(!target.armored)applySlow(target,Math.max(1,source.slow||1.3),source.slowFactor||.72);const cp=pointAt(target.d,target.path);spawnFloatText(cp.x,cp.y-24,$t('⏳ MARCADO'),'#9de7ff');
           }
-          if(hit&&s.sourceType==='demonking'){const dp=pointAt(target.d,target.path);state.pulses.push({x:dp.x,y:dp.y,range:Math.max(48,s.splash||78),life:.38,maxLife:.38,color:'#7d2dc2'});spawnFloatText(dp.x,dp.y-32,$t('🔥🌑 FOGO SOMBRIO'),'#d48cff');}
+          if(hit&&s.sourceType==='demonking'){const dp=pointAt(target.d,target.path);state.pulses.push({x:dp.x,y:dp.y,range:Math.max(48,s.splash||78),life:.38,maxLife:.38,color:'#b466e4',kind:'shadow'});spawnFloatText(dp.x,dp.y-32,$t('🔥🌑 FOGO SOMBRIO'),'#d48cff');}
           if(hit&&s.sourceType==='celestial'){
             const cp=pointAt(target.d,target.path);
             if(s.celestialReveal&&target.camo){target.revealed=true;spawnFloatText(cp.x,cp.y-28,$t('👁 REVELADO'),'#8fdcff');}
@@ -7477,6 +7999,7 @@ function initPersonalTd(){
           }
           if(hit&&s.splash){
             const center=pointAt(target.d,target.path);
+            if(s.sourceType==='burst')state.pulses.push({...center,range:s.splash,life:.33,maxLife:.33,color:attackArt.burst.color,kind:'blast'});
             state.enemies.forEach(e=>{
               if(e===target||e.dead)return;
               const a=pointAt(e.d,e.path);
@@ -7525,13 +8048,13 @@ function initPersonalTd(){
         const milestoneText=milestoneAwards.length?$T` • 🪙 +${milestoneAwards.reduce((sum,x)=>sum+x.coins,0)} moedas permanentes`:'';
         const farmText=farmAwards.length?$T` • 🎣 +🐟 ${farmAwards.reduce((sum,x)=>sum+x.cash,0)} dos Pescadores`:'';
         const missionText=missionCoins?$T` • 📋 +${missionCoins} moedas de missões`:'';
-        setMsg($T`${isInfinite()?'∞ ':''}Campo limpo após a rodada ${state.wave}. +🐟 ${settled.cash} • +${settled.xp} XP${farmText}${milestoneText}${levelText}${missionText} Você pode chamar a próxima.`);
+        setMsg(scenario?$T`✓ Rodada ${state.wave}/${scenario.rounds} • +🐟 ${settled.cash}`:$T`${isInfinite()?'∞ ':''}Campo limpo após a rodada ${state.wave}. +🐟 ${settled.cash} • +${settled.xp} XP${farmText}${milestoneText}${levelText}${missionText} Você pode chamar a próxima.`);
       }
     }
     if(state.lives<=0&&!state.defeatShown){
       clearCheckpoint();settleCheckpointProgress();settleMissionCounts();saveProfile();
       state.defeatShown=true;playMusicTheme(state.map);setMsg(isInfinite()?$T`∞ Fim do Infinito. Você concluiu ${state.lastClearedWave} rodadas.`:$t('Fim de jogo. Reinicie o mapa e tente outra estratégia.'));showResult(false);
-      if(!state.unitPlacedThisMatch&&!profile.secretUnlocks?.mister){if(!profile.secretUnlocks)profile.secretUnlocks={};profile.secretUnlocks.mister=true;saveProfile();renderUnlocks();setTimeout(()=>queueSecretReveals(['mister']),600);}
+      if(!scenario&&!isRandom()&&!state.unitPlacedThisMatch&&!profile.secretUnlocks?.mister){if(!profile.secretUnlocks)profile.secretUnlocks={};profile.secretUnlocks.mister=true;saveProfile();renderUnlocks();setTimeout(()=>queueSecretReveals(['mister']),600);}
     }
     updateStats();
   }
@@ -7707,7 +8230,7 @@ function drawLitterBoxTower(t,st,selected,tier){
 function drawTower(t){
     const st=towerStats(t),dartTier=t.type==='dart'?Math.max(0,...dartPaths(t)):null,sniperTier=t.type==='sniper'?Math.max(0,...sniperPaths(t)):null,frostTier=t.type==='frost'?Math.max(0,...frostPaths(t)):null,vineTier=t.type==='vine'?Math.max(0,...vinePaths(t)):null,burstTier=t.type==='burst'?Math.max(0,...burstPaths(t)):null,ninjaTier=t.type==='ninja'?Math.max(0,...ninjaPaths(t)):null,laserTier=t.type==='laser'?Math.max(0,...laserPaths(t)):null,wizardTier=t.type==='wizard'?Math.max(0,...wizardPaths(t)):null,electricTier=t.type==='electric'?Math.max(0,...electricPaths(t)):null,celestialTier=t.type==='celestial'?Math.max(0,...celestialPaths(t)):null,litterTier=t.type==='litter'?Math.max(0,...litterPaths(t)):null,pathTier=t.type==='dart'?dartTier:t.type==='sniper'?sniperTier:t.type==='frost'?frostTier:t.type==='vine'?vineTier:t.type==='burst'?burstTier:t.type==='ninja'?ninjaTier:t.type==='laser'?laserTier:t.type==='wizard'?wizardTier:t.type==='electric'?electricTier:t.type==='celestial'?celestialTier:t.type==='litter'?litterTier:null,lv=pathTier!==null?Math.max(1,pathTier):t.level||1,selected=t.id===state.selectedTower;
     if(t.type==='litter'){drawLitterBoxTower(t,st,selected,Math.max(1,litterTier||0));return;}
-    const mastered=masteryState(t.type).level>=50;
+    const mastered=matchMasteryLevel(t.type)>=50;
     const elvenWizardSkin=t.type==='wizard'&&profile.equippedSkins?.wizard==='elvenMage';
     const r=17+Math.max(0,lv-1)*1.8,accent=elvenWizardSkin?'#65e1dc':(mastered?'#f4d36b':(st.accent||st.color));
     if(t.elevated){ctx.fillStyle='#ffd36b2e';ctx.beginPath();ctx.ellipse(t.x,t.y+15,r+9,8,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffe39aaa';ctx.lineWidth=1.5;ctx.stroke();}
@@ -7891,14 +8414,6 @@ function drawRock(x,y,s=1){
   ctx.restore();
 }
 
-function drawLamp(x,y,h=56){
-  ctx.save();
-  const glow=ctx.createRadialGradient(x,y-h,2,x,y-h,34);glow.addColorStop(0,'#ffe7a999');glow.addColorStop(1,'#ffe7a900');ctx.fillStyle=glow;ctx.fillRect(x-36,y-h-36,72,72);
-  ctx.strokeStyle='#707985';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-h);ctx.stroke();
-  ctx.fillStyle='#f8d67d';ctx.beginPath();ctx.arc(x,y-h,4.5,0,Math.PI*2);ctx.fill();
-  ctx.restore();
-}
-
 function drawBlockingObstacle(o,artColors){
   ctx.save();
   ctx.fillStyle='#00000040';ctx.beginPath();ctx.ellipse(o.x,o.y+o.r*.55,o.r*.82,o.r*.28,0,0,Math.PI*2);ctx.fill();
@@ -7951,71 +8466,18 @@ function drawIllustratedPillar({x,y,r}){
 
 function drawMap(){
   const map=currentMap();
-  if(!isBossEvent()&&MAP_ART.has(state.map)){
+  if(!isBossEvent()){
     drawIllustratedMap(map);
     return;
   }
   const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,map.sky[0]);sky.addColorStop(1,map.sky[1]);ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 
-  // Luz principal / céu
-  if(isBossEvent()){
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.38,W,H*.62);
-    const moon=ctx.createRadialGradient(850,72,4,850,72,105);moon.addColorStop(0,'#a8fff4aa');moon.addColorStop(.25,'#55c7c244');moon.addColorStop(1,'#55c7c200');ctx.fillStyle=moon;ctx.fillRect(730,-35,245,230);
-    ctx.fillStyle='#c9fff0';ctx.beginPath();ctx.arc(850,72,23,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle='#55c7c233';ctx.lineWidth=2;for(let y=250;y<H;y+=44){ctx.beginPath();for(let x=-30;x<W+40;x+=55){ctx.quadraticCurveTo(x+14,y-8,x+28,y);ctx.quadraticCurveTo(x+42,y+8,x+56,y);}ctx.stroke();}
-    ctx.fillStyle='#12303a';for(let i=0;i<8;i++){const x=i*160-40,h=38+(i%3)*22;ctx.beginPath();ctx.moveTo(x,240);ctx.lineTo(x+70,240-h);ctx.lineTo(x+145,240);ctx.closePath();ctx.fill();}
-    ctx.fillStyle='#87f4ea55';ctx.font='900 54px Segoe UI Emoji';ctx.textAlign='center';ctx.fillText('⚓',W/2,565);
-  }else if(state.map==='grove'){
-    const moon=ctx.createRadialGradient(760,82,4,760,82,95);moon.addColorStop(0,'#fff1bddd');moon.addColorStop(.23,'#f3d98766');moon.addColorStop(1,'#f3d98700');ctx.fillStyle=moon;ctx.fillRect(650,-20,220,220);
-    ctx.fillStyle='#e9e2ba';ctx.beginPath();ctx.arc(760,82,24,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.46,W,H*.54);
-    for(let i=0;i<10;i++){const x=(i*109+24)%W,y=270+((i*67)%210);drawTree(x,y,.72+(i%3)*.12);}
-    for(let i=0;i<18;i++){const x=(i*71+55)%W,y=245+((i*47)%245);ctx.fillStyle=i%2?'#d9ff9a99':'#ffe69a88';ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fill();}
-    // flores / cogumelos
-    for(let i=0;i<10;i++){const x=(i*89+35)%W,y=315+((i*61)%180);ctx.fillStyle=i%2?'#ffb5d1':'#a9d8ff';ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fill();}
-  }else if(state.map==='ridge'){
-    const moon=ctx.createRadialGradient(795,74,2,795,74,80);moon.addColorStop(0,'#dbe3ff99');moon.addColorStop(1,'#dbe3ff00');ctx.fillStyle=moon;ctx.fillRect(710,-10,180,180);
-    ctx.fillStyle='#dce1f1aa';ctx.beginPath();ctx.arc(795,74,20,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#25253a';
-    for(let i=0;i<7;i++){const x=i*165-55,h=85+(i%3)*38;ctx.beginPath();ctx.moveTo(x,H*.47);ctx.lineTo(x+85,H*.47-h);ctx.lineTo(x+180,H*.47);ctx.closePath();ctx.fill();}
-    ctx.fillStyle='#303349';
-    for(let i=0;i<6;i++){const x=i*185-70,h=55+(i%2)*28;ctx.beginPath();ctx.moveTo(x,H*.47);ctx.lineTo(x+90,H*.47-h);ctx.lineTo(x+190,H*.47);ctx.closePath();ctx.fill();}
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.47,W,H*.53);
-    for(let i=0;i<11;i++){const x=(i*79+19)%W,y=278+((i*53)%220);drawPine(x,y,.62+(i%4)*.09);}
-    for(let i=0;i<4;i++)drawRock((i*123+40)%W,320+((i*43)%165),.7+(i%3)*.12);
-    const mist=ctx.createLinearGradient(0,260,0,430);mist.addColorStop(0,'#c8d4e000');mist.addColorStop(.45,'#b9c8d112');mist.addColorStop(1,'#b9c8d100');ctx.fillStyle=mist;ctx.fillRect(0,220,W,230);
-  }else if(state.map==='toll'){
-    const moon=ctx.createRadialGradient(810,70,2,810,70,70);moon.addColorStop(0,'#b9c8ff77');moon.addColorStop(1,'#b9c8ff00');ctx.fillStyle=moon;ctx.fillRect(735,-5,160,160);
-    ctx.fillStyle='#bdc8e6aa';ctx.beginPath();ctx.arc(810,70,18,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#15192a';
-    for(let i=0;i<19;i++){
-      const x=i*55-10,y=70+(i%4)*17,h=92+(i%5)*16;ctx.fillRect(x,y,42,h);
-      ctx.fillStyle='#f3bf6730';
-      for(let wy=y+15;wy<y+h-8;wy+=18)for(let wx=x+7;wx<x+35;wx+=12)if(((wx+wy+i)%3)!==0)ctx.fillRect(wx,wy,4,6);
-      ctx.fillStyle='#15192a';
-    }
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.49,W,H*.51);
-    // Cabine do pedágio no miolo da praça ao redor da qual a rota faz a volta.
-    ctx.fillStyle='#737984';ctx.fillRect(347,270,7,68);ctx.fillStyle='#a87aff';ctx.fillRect(312,266,76,9);
-    ctx.fillStyle='#f3f3fa';ctx.font='800 10px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText($t('PEDÁGIO'),350,258);
-    drawLamp(360,110,62);drawLamp(560,415,62);drawLamp(150,235,62);drawLamp(740,490,62);
-  }else if(state.map==='meadow'){
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.40,W,H*.60);
-    const sun=ctx.createRadialGradient(835,75,4,835,75,100);sun.addColorStop(0,'#fff4b999');sun.addColorStop(1,'#fff4b900');ctx.fillStyle=sun;ctx.fillRect(720,-30,230,220);
-    for(let i=0;i<12;i++)drawTree((i*97+35)%W,300+((i*61)%250),.50+(i%3)*.08);
-    ctx.fillStyle='#ffd98a';for(let i=0;i<28;i++){ctx.globalAlpha=.4;ctx.beginPath();ctx.arc((i*83+17)%W,285+((i*47)%285),1.5,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
-  }else if(state.map==='creek'){
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.38,W,H*.62);
-    ctx.strokeStyle='#3e8ea8aa';ctx.lineWidth=26;ctx.beginPath();ctx.moveTo(0,520);ctx.bezierCurveTo(250,420,380,560,560,470);ctx.bezierCurveTo(740,380,860,510,W,430);ctx.stroke();
-    ctx.strokeStyle='#79c9d9aa';ctx.lineWidth=3;ctx.stroke();
-    for(let i=0;i<9;i++)drawTree((i*127+40)%W,270+((i*73)%250),.52+(i%3)*.08);
-  }else if(state.map==='garden'){
-    ctx.fillStyle=map.ground;ctx.fillRect(0,H*.40,W,H*.60);
-    for(let i=0;i<8;i++){const x=(i*145+45)%W,y=295+((i*83)%245);drawTree(x,y,.48+(i%2)*.08);drawLamp(x+28,y+15,40);}
-    ctx.fillStyle='#ffb8dc';for(let i=0;i<18;i++){ctx.globalAlpha=.35;ctx.beginPath();ctx.arc((i*61+20)%W,300+((i*39)%260),2,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
-  }else{
-    ctx.fillStyle=map.ground;ctx.fillRect(0,0,W,H);
-  }
+  ctx.fillStyle=map.ground;ctx.fillRect(0,H*.38,W,H*.62);
+  const moon=ctx.createRadialGradient(850,72,4,850,72,105);moon.addColorStop(0,'#a8fff4aa');moon.addColorStop(.25,'#55c7c244');moon.addColorStop(1,'#55c7c200');ctx.fillStyle=moon;ctx.fillRect(730,-35,245,230);
+  ctx.fillStyle='#c9fff0';ctx.beginPath();ctx.arc(850,72,23,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#55c7c233';ctx.lineWidth=2;for(let y=250;y<H;y+=44){ctx.beginPath();for(let x=-30;x<W+40;x+=55){ctx.quadraticCurveTo(x+14,y-8,x+28,y);ctx.quadraticCurveTo(x+42,y+8,x+56,y);}ctx.stroke();}
+  ctx.fillStyle='#12303a';for(let i=0;i<8;i++){const x=i*160-40,h=38+(i%3)*22;ctx.beginPath();ctx.moveTo(x,240);ctx.lineTo(x+70,240-h);ctx.lineTo(x+145,240);ctx.closePath();ctx.fill();}
+  ctx.fillStyle='#87f4ea55';ctx.font='900 54px Segoe UI Emoji';ctx.textAlign='center';ctx.fillText('⚓',W/2,565);
 
   // Estrada com sombra, acostamento, asfalto e faixa central — desenhada para CADA
   // rota do mapa (mapas de uma rota só têm `pathsList.length===1`, sem mudança visual).
@@ -8029,7 +8491,7 @@ function drawMap(){
 
   // Pequenos marcadores luminosos.
   totalsList.forEach((pathLen,pathIndex)=>{
-    for(let d=45;d<pathLen;d+=115){const p=pointAt(d,pathIndex);ctx.fillStyle=state.map==='toll'?'#f3bf67aa':state.map==='canyon'?'#ffb36bcc':'#b7e7d2aa';ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();}
+    for(let d=45;d<pathLen;d+=115){const p=pointAt(d,pathIndex);ctx.fillStyle='#b7e7d2aa';ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();}
   });
 
   // Obstáculos grandes: estes bloqueiam de verdade a linha de visão dos gatinhos.
@@ -8040,6 +8502,9 @@ function drawMap(){
 }
 
 const paintedRoads={
+  grove:['#483d28','#856e4d','#e8cf96'], meadow:['#5c5137','#ad9369','#ffe5aa'],
+  creek:['#3b5149','#71877d','#d7e9cc'], ridge:['#323a4d','#707c8d','#e4e9ef'],
+  garden:['#443449','#80627b','#f3cfab'], toll:['#282739','#515467','#f4c77f'],
   harbor:['#344752','#637381','#c6d1bc'], canyon:['#613d36','#a16f58','#f5cd92'],
   ruins:['#353f30','#666c54','#d9e1a7'], factory:['#222c35','#5a6569','#f3c37d'],
   fork:['#3b2d50','#685478','#dfbfed'], storm:['#223547','#455d72','#abdeeb'],
@@ -8204,7 +8669,7 @@ function drawEnemy(e){
       ctx.fillStyle=tc.color;ctx.strokeStyle=e.slowTimer>0?'#c6f6ff':e.elite?'#ffd36b':tc.ring;ctx.lineWidth=e.elite?3:2;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=tc.color;ctx.beginPath();ctx.moveTo(-4,r-1);ctx.lineTo(4,r-1);ctx.lineTo(0,r+7);ctx.closePath();ctx.fill();if(e.justUnarmored>performance.now()/1000){ctx.strokeStyle='#ffdd87';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r+6,0,Math.PI*2);ctx.stroke();}
     }
     if(e.elite&&!e.armored&&!isBoss){ctx.fillStyle='#ffffffbb';ctx.beginPath();ctx.arc(-4,-4,3,0,Math.PI*2);ctx.fill();}
-    if((e.hitFlash||0)>0){ctx.save();ctx.globalAlpha=Math.min(.65,e.hitFlash*7);ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(0,0,r+2,0,Math.PI*2);ctx.fill();ctx.restore();}
+    if((e.hitFlash||0)>0&&!reducedMotion.matches){ctx.save();ctx.globalAlpha=Math.min(.26,e.hitFlash*4);ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.restore();}
     if((e.divineShield||0)>0){ctx.strokeStyle='#fff2a8';ctx.lineWidth=3;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(0,0,r+8,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.font='11px Segoe UI Emoji,Segoe UI Symbol';ctx.textAlign='center';ctx.fillText('🛡️',0,-r-10);}
     if((e.rootTimer||0)>0||(e.vineSlowTimer||0)>0){
       ctx.strokeStyle='#69d17dcc';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,4,r+5,-.2,Math.PI*1.35);ctx.stroke();
@@ -8216,17 +8681,255 @@ function drawEnemy(e){
     const hpHalf=isBoss?52:r;const hpY=isBoss?p.y-43:p.y-r-9;ctx.fillStyle='#0009';ctx.fillRect(p.x-hpHalf,hpY,hpHalf*2,5);ctx.fillStyle=e.hp/e.maxHp>.35?'#4bd6a0':'#ff7180';ctx.fillRect(p.x-hpHalf,hpY,Math.max(0,hpHalf*2*(e.hp/e.maxHp)),5);
   }
 
+  function fxRing(radius){
+    ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);
+  }
+
+  function fxDiamond(width,height){
+    ctx.beginPath();ctx.moveTo(width,0);ctx.lineTo(0,height);ctx.lineTo(-width,0);ctx.lineTo(0,-height);ctx.closePath();
+  }
+
+  function drawAttackPulse(p,quiet){
+    const alpha=Math.max(0,p.life/p.maxLife),progress=1-alpha;
+    const radius=p.range*(p.kind?(quiet?.92:1-.75*alpha*alpha):.25+.75*progress);
+    ctx.save();ctx.translate(p.x,p.y);ctx.strokeStyle=p.color;ctx.fillStyle=p.color;
+    ctx.lineWidth=1.5+2*alpha;ctx.globalAlpha=alpha*(quiet?.46:.72);
+    fxRing(radius);ctx.stroke();
+    ctx.globalAlpha=alpha*.07;ctx.fill();
+    if(!quiet&&p.kind){
+      ctx.globalAlpha=alpha*.35;ctx.lineWidth=1.4;
+      if(p.kind==='blast'||p.kind==='shadow'){fxRing(radius*.68);ctx.stroke();}
+      const segments=p.kind==='vine'?4:6;
+      for(let i=0;i<segments;i++){
+        ctx.rotate(Math.PI*2/segments);
+        ctx.save();
+        ctx.translate(radius,0);
+        if(p.kind==='frost'||p.kind==='rune'){
+          fxDiamond(p.kind==='frost'?5:3,2.5);ctx.fill();
+        }else if(p.kind==='vine'){
+          ctx.beginPath();ctx.ellipse(-2,0,5,2.6,.53,0,Math.PI*2);ctx.fill();
+        }else{
+          ctx.beginPath();ctx.moveTo(-4,-2);ctx.lineTo(3+progress*5,1);ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawMuzzle(f){
+    const alpha=Math.max(0,f.life/f.maxLife),len=f.kind==='sniper'?22:f.kind==='burst'?16:11;
+    ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.globalAlpha=alpha*.72;
+    ctx.fillStyle=f.color;
+    if(f.shape==='rune'||f.shape==='star'){
+      fxDiamond(6*alpha+3,5*alpha+2);ctx.fill();
+    }else{
+      ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(len*.3,-4*alpha);
+      ctx.lineTo(len,0);ctx.lineTo(len*.3,4*alpha);ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawImpact(f,quiet){
+    const alpha=Math.max(0,f.life/f.maxLife),progress=1-alpha;
+    const radius=(f.big?12:9)+(quiet?.4:progress)*(f.shape==='blast'?24:f.big?16:11);
+    const particles=quiet?3:f.big?6:4;
+    ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.seed);
+    ctx.globalAlpha=alpha*(quiet?.62:.86);
+    ctx.lineWidth=1+alpha;ctx.lineCap='round';ctx.strokeStyle=f.color;ctx.fillStyle=f.color;
+    switch(f.shape){
+      case 'blast':
+      case 'vial':
+        fxRing(radius);ctx.stroke();
+        break;
+      case 'clock':
+        ctx.setLineDash([2,3]);fxRing(radius);ctx.stroke();ctx.setLineDash([]);
+        break;
+      case 'rune':
+      case 'star':
+        fxDiamond(radius*.9,radius*.9);ctx.stroke();
+        break;
+      case 'slash':
+        ctx.beginPath();ctx.arc(1,-2,radius,-1.25,.72);ctx.stroke();
+        break;
+    }
+    for(let i=0;i<particles;i++){
+      ctx.rotate(Math.PI*2/particles);
+      if(f.shape==='ice'||f.shape==='star'||f.shape==='rune'){
+        ctx.save();ctx.translate(radius,0);
+        fxDiamond(4.7*alpha+1,2.3*alpha+1);ctx.fill();
+        if(f.shape==='ice'){
+          ctx.beginPath();ctx.moveTo(-4,-4);ctx.lineTo(0,0);ctx.lineTo(-4,4);ctx.stroke();
+        }
+        ctx.restore();
+      }else{
+        ctx.beginPath();ctx.moveTo(radius*.66,0);
+        if(f.shape==='spark')ctx.lineTo(radius*.82,-3);
+        if(f.shape==='flame'||f.shape==='leaf')ctx.quadraticCurveTo(radius*.85,-6,radius+4,-2);
+        else ctx.lineTo(radius+3,0);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawShot(s,time,quiet){
+    const type=s.type,color=s.color||'#f3c48a',r=4+Math.min(2,Math.max(0,(s.level||1)-1));
+    const angle=Math.atan2(s.ty-s.y,s.tx-s.x);
+    ctx.save();ctx.translate(s.x,s.y);ctx.rotate(angle);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.fillStyle=color;ctx.strokeStyle=color;
+
+    const beam=type==='laser'||type==='sniper',flame=type==='fireSpear'||type==='demonking';
+    if(beam||!quiet){
+      const length=beam?(type==='laser'?25:30):flame?17:11;
+      ctx.beginPath();ctx.moveTo(-length,0);ctx.lineTo(beam?6:1,0);
+      ctx.strokeStyle='#121627';ctx.globalAlpha=.68;ctx.lineWidth=beam?7:4;ctx.stroke();
+      ctx.strokeStyle=color;ctx.globalAlpha=beam?.95:.54;ctx.lineWidth=beam?4.6:2.2;ctx.stroke();
+      if(beam){
+        ctx.strokeStyle='#fff4e9';ctx.globalAlpha=.95;ctx.lineWidth=1.5;ctx.stroke();
+        ctx.fillStyle='#fff8ef';ctx.beginPath();ctx.arc(5,0,2.2,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;ctx.strokeStyle=color;
+    }
+
+    if(beam){
+      ctx.restore();return;
+    }
+    ctx.strokeStyle='#182034';ctx.lineWidth=1.4;
+    switch(type){
+      case 'dart':
+      case 'arrow':
+      case 'spear':
+      case 'fireSpear':{
+        const size=type==='dart'?8:12;
+        ctx.beginPath();ctx.moveTo(size,0);ctx.lineTo(0,-3.8);ctx.lineTo(-size,-2.7);
+        ctx.lineTo(-size+3,0);ctx.lineTo(-size,2.7);ctx.lineTo(0,3.8);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle=flame?'#fff2ad':'#fff1d4';ctx.fillRect(-3,-.75,size,1.5);
+        break;
+      }
+      case 'burst':
+        ctx.fillStyle='#333247';ctx.strokeStyle='#ffc581';ctx.lineWidth=1.7;
+        fxRing(r+1);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#ffdf9b';ctx.fillRect(-r-3,-1.5,4,3);
+        ctx.fillStyle='#ff9c53';ctx.fillRect(-r-5,-.9,2,1.8);
+        break;
+      case 'ninja':
+      case 'boomerang':
+        if(!quiet)ctx.rotate(time/(type==='ninja'?75:100));
+        if(type==='ninja'){
+          ctx.beginPath();
+          for(let i=0;i<8;i++){
+            const a=i*Math.PI/4,length=i%2?2.4:r+3;
+            ctx.lineTo(Math.cos(a)*length,Math.sin(a)*length);
+          }
+          ctx.closePath();ctx.fill();ctx.stroke();
+        }else{
+          ctx.beginPath();ctx.moveTo(-7,-4);ctx.quadraticCurveTo(-1,3,7,-4);
+          ctx.quadraticCurveTo(3,7,0,7);ctx.quadraticCurveTo(-3,7,-7,-4);
+          ctx.fill();ctx.stroke();
+        }
+        break;
+      case 'wizard':
+        ctx.rotate(quiet?Math.PI/4:time/145);
+        ctx.strokeStyle=color;ctx.strokeRect(-r-2,-r-2,2*r+4,2*r+4);
+        fxDiamond(r+1,r+1);ctx.fill();
+        ctx.fillStyle='#f6eaff';fxDiamond(2.5,3);ctx.fill();
+        break;
+      case 'magic':
+        ctx.beginPath();ctx.arc(0,0,r+2,-1.2,1.2);
+        ctx.quadraticCurveTo(1.5,0,(r+2)*Math.cos(1.2),-(r+2)*Math.sin(1.2));
+        ctx.closePath();ctx.fill();ctx.stroke();
+        break;
+      case 'alchemist':
+        ctx.rotate(Math.PI/3);
+        ctx.beginPath();ctx.moveTo(-2,-6);ctx.lineTo(2,-6);ctx.lineTo(2,-2);ctx.lineTo(5,4);
+        ctx.quadraticCurveTo(5,6,3,6);ctx.lineTo(-3,6);ctx.quadraticCurveTo(-5,6,-5,4);
+        ctx.lineTo(-2,-2);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='#fff1c4';ctx.fillRect(-2.5,-5.8,5,1.8);
+        break;
+      case 'chronomancer':
+        ctx.rotate(-angle);ctx.fillStyle='#173f49';ctx.strokeStyle=color;
+        fxRing(r+2);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(0,-3.5);ctx.lineTo(0,0);ctx.lineTo(3,1.5);ctx.stroke();
+        break;
+      case 'celestialDrone':
+        ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-3,-5);ctx.lineTo(-6,-3);
+        ctx.lineTo(-4,0);ctx.lineTo(-6,3);ctx.lineTo(-3,5);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='#e1faff';fxDiamond(3,1.8);ctx.fill();
+        break;
+      case 'demonking':
+        ctx.beginPath();ctx.moveTo(-12,-4);ctx.quadraticCurveTo(-2,-2,0,-5);
+        ctx.quadraticCurveTo(8,-6,8,0);ctx.quadraticCurveTo(6,6,-1,5);
+        ctx.quadraticCurveTo(-7,4,-12,-4);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#eed5ff';fxDiamond(3.5,2);ctx.fill();
+        break;
+      default:
+        fxRing(r);ctx.fill();ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawAttackTrace(trace,quiet){
+    if(trace.points.length<2)return;
+    const alpha=Math.max(0,trace.life/trace.maxLife),color=trace.color||'#ffe66d';
+    const bolt=trace.kind==='electric',curved=trace.kind==='boomerang';
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(trace.points[0].x,trace.points[0].y);
+    for(let i=1;i<trace.points.length;i++){
+      const a=trace.points[i-1],b=trace.points[i],dx=b.x-a.x,dy=b.y-a.y;
+      const span=Math.hypot(dx,dy)||1;
+      if(bolt&&!quiet){
+        const twist=Math.min(13,span*.16)*(i%2?1:-1);
+        const ox=dy/span*twist,oy=-dx/span*twist;
+        ctx.lineTo(a.x+dx*.33+ox,a.y+dy*.33+oy);
+        ctx.lineTo(a.x+dx*.65-ox*.62,a.y+dy*.65-oy*.62);
+        ctx.lineTo(b.x,b.y);
+      }else if(curved&&!quiet){
+        ctx.quadraticCurveTo((a.x+b.x)/2+dy*.16,(a.y+b.y)/2-dx*.16,b.x,b.y);
+      }else ctx.lineTo(b.x,b.y);
+    }
+    ctx.globalAlpha=alpha*.57;ctx.strokeStyle='#151a2f';ctx.lineWidth=bolt?8:5;ctx.stroke();
+    ctx.globalAlpha=alpha*.82;ctx.strokeStyle=color;ctx.lineWidth=bolt?4.8:3;ctx.stroke();
+    ctx.globalAlpha=alpha*.90;ctx.strokeStyle='#fff6df';ctx.lineWidth=bolt?1.5:1;ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawObserverPlane(plane){
+    ctx.save();ctx.translate(plane.x,plane.y);
+    ctx.beginPath();ctx.moveTo(22,0);ctx.quadraticCurveTo(18,-4,8,-4);
+    ctx.lineTo(-5,-18);ctx.lineTo(-11,-17);ctx.lineTo(-6,-4);ctx.lineTo(-15,-3);
+    ctx.lineTo(-21,-8);ctx.lineTo(-23,-6);ctx.lineTo(-20,0);ctx.lineTo(-23,6);
+    ctx.lineTo(-21,8);ctx.lineTo(-15,3);ctx.lineTo(-6,4);ctx.lineTo(-11,17);
+    ctx.lineTo(-5,18);ctx.lineTo(8,4);ctx.quadraticCurveTo(18,4,22,0);ctx.closePath();
+    ctx.fillStyle='#596e7c';ctx.strokeStyle='#182337';ctx.lineWidth=2;ctx.fill();ctx.stroke();
+    ctx.fillStyle='#aef1fa';ctx.beginPath();ctx.ellipse(10,0,4,2.1,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#e6bf7e';ctx.fillRect(-10,-16,4,3);ctx.fillRect(-10,13,4,3);
+    ctx.restore();
+  }
+
+  function drawObserverBomb(bomb){
+    ctx.save();ctx.translate(bomb.x,bomb.y);ctx.rotate(Math.atan2(bomb.targetY-bomb.y,bomb.targetX-bomb.x));
+    ctx.fillStyle='#343849';ctx.strokeStyle='#ffc37c';ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,7.5,4.7,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffb75f';ctx.fillRect(-9,-3.5,3,7);
+    ctx.restore();
+  }
+
 function draw(){
+  const time=performance.now(),quiet=reducedMotion.matches||state.impactFx.length>32||state.shots.length>48;
   ctx.clearRect(0,0,W,H);
   ctx.save();
-  if(state.screenShake>0){const sh=state.screenShake;ctx.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);}
+  if(state.screenShake>0&&!quiet){const sh=state.screenShake;ctx.translate(Math.sin(time*.08)*sh,Math.cos(time*.09)*sh);}
   drawMap();
   for(const boss of state.enemies){if(boss.dead||boss.raidBoss!=='eclipse')continue;const p=pointAt(boss.d,boss.path),c=EventRules.classes[EventRules.phaseClass(boss.bossPhase)],warning=(boss.auraWarning||0)>0;ctx.save();ctx.fillStyle=c.color+'16';ctx.strokeStyle=c.color;ctx.lineWidth=3;ctx.setLineDash(warning?[10,8]:[]);ctx.beginPath();ctx.arc(p.x,p.y,boss.auraRadius||150,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.setLineDash([]);ctx.font='bold 12px Segoe UI,Arial';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(c.icon+' '+c.name+(warning?' · '+Math.ceil(boss.auraWarning)+'s':' · '+(boss.auraCount||0)+' gatos'),p.x,p.y-(boss.auraRadius||150)+18);ctx.restore();}
   drawParticles();
+  state.pulses.forEach(p=>drawAttackPulse(p,quiet));
 
   state.towers.forEach(drawTower);
   for(const unit of state.towers){if(!unit.eclipseStunned)continue;ctx.save();ctx.strokeStyle='#dda6ff';ctx.fillStyle='#c38cff22';ctx.lineWidth=3;ctx.beginPath();ctx.arc(unit.x,unit.y,29,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe6ff';ctx.font='bold 11px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText('🌑 ATORDOADO',unit.x,unit.y-36);ctx.restore();}
   if(state.hero)drawHero(state.hero);
+  if(!quiet)state.muzzleFx.forEach(drawMuzzle);
   state.enemies.forEach(e=>{if(!e.dead)drawEnemy(e);});
   drawShadowBloons();
   state.enemies.forEach(e=>{
@@ -8255,22 +8958,59 @@ function draw(){
   });
 
   state.impactFx.forEach(f=>{
-    const a=Math.max(0,f.life/f.maxLife),progress=1-a;ctx.save();ctx.translate(f.x,f.y);ctx.globalAlpha=a;
-    ctx.strokeStyle=f.color;ctx.lineWidth=f.big?2.6:1.7;ctx.shadowColor=f.color;ctx.shadowBlur=f.big?10:5;
-    ctx.beginPath();ctx.arc(0,0,(f.big?5:3)+progress*(f.big?20:12),0,Math.PI*2);ctx.stroke();
-    ctx.fillStyle=f.color;
-    for(let i=0;i<f.shards;i++){const ang=f.seed+i*Math.PI*2/f.shards,dist=5+progress*(f.big?18:11);ctx.beginPath();ctx.arc(Math.cos(ang)*dist,Math.sin(ang)*dist,f.big?1.8:1.2,0,Math.PI*2);ctx.fill();}
+    const alpha=Math.max(0,f.life/f.maxLife),progress=1-alpha;
+    const radius=(f.big?6:3)+progress*(f.shape==='blast'?29:f.big?19:12);
+    ctx.save();ctx.translate(f.x,f.y);ctx.globalAlpha=alpha;
+    ctx.strokeStyle=f.color;ctx.lineWidth=(f.big?3:2)*alpha+.5;
+    if(f.shape==='blast'){
+      ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle='#ffe6b7';ctx.beginPath();ctx.arc(0,0,radius*.68,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.rotate(f.seed);
+    for(let i=0;i<f.shards;i++){
+      ctx.rotate(2*Math.PI/f.shards);
+      ctx.beginPath();
+      if(f.shape==='ice'){
+        ctx.moveTo(radius-6,0);ctx.lineTo(radius,-2.5);ctx.lineTo(radius+5,0);ctx.lineTo(radius,2.5);ctx.closePath();
+        ctx.fillStyle='#e9fbff';ctx.fill();
+      }else{
+        ctx.moveTo(radius*.62,0);
+        if(f.shape==='spark')ctx.lineTo(radius*.83,-3);
+        ctx.lineTo(radius+3,0);ctx.stroke();
+      }
+    }
+    if(!reducedMotion.matches&&progress<.36){
+      ctx.globalAlpha=alpha*.78;ctx.fillStyle='#fff5d9';ctx.beginPath();ctx.arc(0,0,f.big?4:2,0,2*Math.PI);ctx.fill();
+    }
     ctx.restore();
   });
 
   state.shots.forEach(s=>{
     const rr=4+Math.min(3,(s.level||1)-1);
     ctx.save();ctx.translate(s.x,s.y);ctx.fillStyle=s.color||'#fff';ctx.strokeStyle=s.color||'#fff';
-    if(s.type==='laser'){ctx.shadowColor=s.color;ctx.shadowBlur=8;ctx.fillRect(-7,-1.5,14,3);}
+    if(s.type==='laser'||s.type==='sniper'){
+      const len=s.type==='laser'?18:26;
+      ctx.rotate(Math.atan2(s.ty-s.y,s.tx-s.x));ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(-len,0);ctx.lineTo(5,0);
+      ctx.lineWidth=s.type==='laser'?5:3;ctx.stroke();
+      ctx.strokeStyle='#fff4df';ctx.lineWidth=1.4;ctx.stroke();
+    }else if(s.type==='dart'||s.type==='celestialDrone'){
+      ctx.rotate(Math.atan2(s.ty-s.y,s.tx-s.x));
+      ctx.beginPath();ctx.moveTo(-9,-3);ctx.lineTo(8,0);ctx.lineTo(-9,3);ctx.lineTo(-5,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#f8f3dc';ctx.fillRect(-4,-.7,8,1.4);
+    }else if(s.type==='burst'){
+      ctx.rotate(Math.atan2(s.ty-s.y,s.tx-s.x));
+      ctx.fillStyle='#ffb45c';ctx.beginPath();ctx.moveTo(-13,-2);ctx.lineTo(0,-3);ctx.lineTo(0,3);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#362b34';ctx.strokeStyle='#ffc381';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(0,0,rr+1,0,2*Math.PI);ctx.fill();ctx.stroke();
+    }else if(s.type==='wizard'){
+      ctx.rotate(performance.now()/130);ctx.lineWidth=1.4;
+      ctx.strokeRect(-rr-1,-rr-1,2*rr+2,2*rr+2);
+      ctx.rotate(Math.PI/4);ctx.fillRect(-rr*.6,-rr*.6,rr*1.2,rr*1.2);
+    }
     else if(s.type==='arrow'){ctx.rotate(Math.atan2(s.ty-s.y,s.tx-s.x));ctx.strokeStyle='#c88f4b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(8,0);ctx.stroke();ctx.fillStyle='#f3bf67';ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(3,-3);ctx.lineTo(3,3);ctx.closePath();ctx.fill();}
     else if(s.type==='spear'||s.type==='fireSpear'){ctx.rotate(Math.atan2(s.ty-s.y,s.tx-s.x));ctx.strokeStyle=s.type==='fireSpear'?'#ff8b63':'#d4c29b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(10,0);ctx.stroke();ctx.fillStyle=s.type==='fireSpear'?'#ffb35f':'#d9dee5';ctx.beginPath();ctx.moveTo(13,0);ctx.lineTo(5,-4);ctx.lineTo(5,4);ctx.closePath();ctx.fill();if(s.type==='fireSpear'){ctx.shadowColor='#ff6a3d';ctx.shadowBlur=10;ctx.fillStyle='#ff6a3d';ctx.beginPath();ctx.arc(-8,0,3,0,Math.PI*2);ctx.fill();}}
     else if(s.type==='ninja'){ctx.rotate(performance.now()/90);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r2=i%2?2:rr+2;ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);}ctx.closePath();ctx.fill();}
-    else if(s.type==='sniper'){ctx.shadowColor=s.color;ctx.shadowBlur=7;ctx.fillRect(-9,-1,18,2);}
     else if(s.type==='boomerang'){ctx.rotate(performance.now()/105);ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.arc(0,0,7,-2.4,-.35);ctx.stroke();ctx.beginPath();ctx.arc(0,0,7,.35,2.4);ctx.stroke();}
     else if(s.type==='alchemist'){ctx.shadowColor=s.color;ctx.shadowBlur=7;ctx.beginPath();ctx.arc(0,2,5,0,Math.PI*2);ctx.fill();ctx.fillRect(-2,-6,4,6);ctx.shadowBlur=0;}
     else if(s.type==='chronomancer'){ctx.shadowColor=s.color;ctx.shadowBlur=8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,6,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-4);ctx.moveTo(0,0);ctx.lineTo(3,0);ctx.stroke();}
@@ -8317,16 +9057,23 @@ function draw(){
   ctx.save();ctx.textAlign='left';ctx.font='800 11px Segoe UI,Arial';ctx.fillStyle='#071019bb';ctx.fillRect(12,12,136,30);ctx.fillStyle='#dceef6';ctx.fillText($T`⏩ Velocidade ${state.gameSpeed}×`,22,31);ctx.restore();
 
   state.towers.forEach(t=>{if(t.type==='mister'&&t.misterQuit)drawMisterBubble(t);});
-  if(state.completed){
+  if(state.completed&&scenario){
+    ctx.fillStyle='#05050bd4';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#f3bf67';ctx.font='900 38px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText($t(scenario.name),W/2,H/2-12);
+    ctx.fillStyle='#dceef6';ctx.font='800 20px Segoe UI,Arial';ctx.fillText($T`✓ ${scenario.rounds} rodadas`,W/2,H/2+25);
+  }else if(state.completed){
     const stars=mapStars(state.map),diff=currentDifficulty();
     ctx.fillStyle='#05050bd4';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#f3bf67';ctx.font='900 38px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText($t('🏆 MAPA CONCLUÍDO'),W/2,H/2-58);
     ctx.fillStyle='#f6f4ff';ctx.font='800 20px Segoe UI,Arial';ctx.fillText(`${currentMap().name} • ${diff.name}`,W/2,H/2-20);
-    ctx.fillStyle='#f3bf67';ctx.font='900 28px Segoe UI,Arial';ctx.fillText('★'.repeat(stars)+'☆'.repeat(3-stars),W/2,H/2+20);
-    ctx.fillStyle='#c9d8df';ctx.font='600 13px Segoe UI,Arial';ctx.fillText($T`${stars}/3 dificuldades concluídas neste mapa`,W/2,H/2+50);
+    if(!isRandom()){
+      ctx.fillStyle='#f3bf67';ctx.font='900 28px Segoe UI,Arial';ctx.fillText('★'.repeat(stars)+'☆'.repeat(3-stars),W/2,H/2+20);
+      ctx.fillStyle='#c9d8df';ctx.font='600 13px Segoe UI,Arial';ctx.fillText($T`${stars}/3 dificuldades concluídas neste mapa`,W/2,H/2+50);
+    }
+    ctx.fillStyle='#c9d8df';ctx.font='600 13px Segoe UI,Arial';
     ctx.fillText($T`Conta: nível ${profile.level} • ${profile.xp}/${requiredXp(profile.level)} XP`,W/2,H/2+72);
   }else if(state.lives<=0){
-    ctx.fillStyle='#05050bd4';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f6f4ff';ctx.font='900 34px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText($t('Fim de jogo'),W/2,H/2-8);ctx.font='600 15px Segoe UI,Arial';ctx.fillText($t('Reinicie e reposicione seus gatinhos.'),W/2,H/2+25);
+    ctx.fillStyle='#05050bd4';ctx.fillRect(0,0,W,H);ctx.fillStyle='#f6f4ff';ctx.font='900 34px Segoe UI,Arial';ctx.textAlign='center';ctx.fillText($t('Fim de jogo'),W/2,H/2-8);ctx.font='600 15px Segoe UI,Arial';ctx.fillText($t('Veja o resultado da partida.'),W/2,H/2+25);
   }
 }
 
@@ -8342,6 +9089,7 @@ function loop(ts){
 canvas.addEventListener('click',e=>{
   const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*W/rect.width,y=(e.clientY-rect.top)*H/rect.height;
   if(state.repositionTower){moveRepositionedTower(x,y);return;}
+  if(state.selected==='__mystery__'){placeTower(x,y);return;}
   const hitHero=heroAt(x,y);
   if(hitHero){
     if(lan?.connected&&hitHero.owner&&hitHero.owner!==localWalletId()){cancelPlacement(true);state.selectedTower=null;state.selectedHero=false;setMsg($t('🦸 Este herói pertence a outro jogador.'));return;}
@@ -8386,14 +9134,14 @@ function restartMatch(){
 }
 if($('#menu-restart'))$('#menu-restart').onclick=()=>{
   if(canCheckpoint()&&!confirmReplacement(state.mode))return;
-  sfx('ui');closePauseMenu(false);runMapLoading(state.map,state.difficulty,restartMatch,state.mode);
+  sfx('ui');closePauseMenu(false);runMapLoading(state.map,state.difficulty,restartMatch,state.mode,scenario);
 };
 function returnToMatchLobby(navigate=true,destination){
   const captured=captureCheckpoint();
   if((captured||destination==='hub'&&canCheckpoint())&&!saveProfile(false)&&destination==='hub'){
     showSaveIoStatus($t('O navegador não conseguiu guardar a partida.'),true);return;
   }
-  const screen=destination||(isTraining()?'training':isBossEvent()?'event':'play');
+  const screen=destination||(scenario?(scenario.weekKey?'missions':'hub'):isTraining()?'training':isBossEvent()?'event':'play');
   if(lanHost()){lan.send('return-lobby',{screen});lan.setAccepting(true);}
   else if(lanGuest())lan.disconnect();
   closePauseMenu(false);hideGameModal('#result-screen');state.paused=true;
@@ -8440,7 +9188,7 @@ if($('#menu-music'))$('#menu-music').oninput=e=>{
   if(profile.settings.musicVolume<=0)stopMusic();
   else if(!musicState)startMusic();else updateMusicVolume();
 };
-if($('#result-retry'))$('#result-retry').onclick=()=>{sfx('ui');hideGameModal('#result-screen');runMapLoading(state.map,state.difficulty,restartMatch,state.mode);};
+if($('#result-retry'))$('#result-retry').onclick=()=>{sfx('ui');hideGameModal('#result-screen');runMapLoading(state.map,state.difficulty,restartMatch,state.mode,scenario);};
 if($('#result-lobby'))$('#result-lobby').onclick=()=>{sfx('ui');returnToMatchLobby();};
 if($('#result-next'))$('#result-next').onclick=e=>{
   const mapId=e.currentTarget.dataset.nextMap,diffId=e.currentTarget.dataset.nextDifficulty;
@@ -8484,6 +9232,7 @@ $$('[data-speed]').forEach(btn=>btn.onclick=()=>{
 });
 
 if($('#td-hero-deploy'))$('#td-hero-deploy').onclick=()=>{
+  if(scenario||isRandom())return;
   if(state.hero){setMsg($T`🦸 ${HEROES[state.hero.type].name} já está em campo. O limite é 1 herói por partida.`);return;}
   if(state.selected==='__hero__'){cancelPlacement();return;}
   armHeroPlacement();const h=currentHeroDef();setMsg($T`📍 ${h.icon} ${h.name} pronto para posicionar por 🐟 ${heroPrice(profile.selectedHero,state.map)}. Limite: 1 Herói Gatinho por partida.`);
@@ -8492,11 +9241,19 @@ if($('#td-hero-skill'))$('#td-hero-skill').onclick=e=>{e.stopPropagation();activ
 if($('#td-hero-ultimate'))$('#td-hero-ultimate').onclick=e=>{e.stopPropagation();activateHeroUltimate();};
 if($('#td-hero-buy-level'))$('#td-hero-buy-level').onclick=e=>{e.stopPropagation();buyHeroLevel();};
 
+$('#td-mystery-box').onclick=()=>{
+  if(!isRandom())return;
+  if(state.selected==='__mystery__'){cancelPlacement();return;}
+  armPlacement('__mystery__');
+  setMsg($t('Escolha um ponto do mapa para revelar o gatinho.'));
+};
 $$('.td-tower-picker [data-td-tower]').forEach(btn=>btn.onclick=()=>{
+  if(isRandom())return;
   const id=btn.dataset.tdTower,t=types[id];
   if(state.repositionTower)cancelReposition(true);
-  if(!isTowerUnlocked(id)){setMsg($T`${t.name} libera no nível ${t.unlockLevel}.`);return;}
-  const limit=t.limit||TOWER_LIMIT_PER_TYPE,placed=id==='litter'?state.towers.filter(tower=>tower.type==='litter').length:towerCount(id);if(placed>=limit){setMsg($T`🐾 ${t.name}: limite de ${limit} unidade${limit===1?'':'s'} atingido.`);return;}
+  if(!allowedMatchTower(id)){setMsg(scenario?$t('Gatinho fora da equipe desta missão.'):$T`${t.name} libera no nível ${t.unlockLevel}.`);return;}
+  if(scenarioTeamFull()){setMsg($t('Limite de gatinhos em campo atingido.'));return;}
+  const limit=matchTowerLimit(id),placed=id==='litter'?state.towers.filter(tower=>tower.type==='litter').length:towerCount(id);if(placed>=limit){setMsg($T`🐾 ${t.name}: limite de ${limit} unidade${limit===1?'':'s'} atingido.`);return;}
   if(state.selected===id){cancelPlacement();return;}
   armPlacement(id);notifyMatchTutorialAction('towerSelected');
   let warning='';
@@ -8512,11 +9269,14 @@ if($('#play-enter'))$('#play-enter').onclick=()=>{
   const enterBtn=$('#play-enter');
   if(enterBtn&&enterBtn.dataset.loading==='1')return;
   const mapId=lobbySelection.map,diffId=lobbySelection.difficulty,modeId=lobbySelection.mode;
+  if(!teamModeUnlocked(modeId)){renderMapLobby();return;}
+  if(modeId==='random'&&roomBusy())return;
   if(!confirmReplacement(modeId))return;
   if(enterBtn){enterBtn.dataset.loading='1';enterBtn.disabled=true;enterBtn.textContent=$t('🐾 Preparando mapa...');}
   sfx('ui');
   runMapLoading(mapId,diffId,()=>{
-    loadSelection(mapId,diffId,modeId);
+    if(modeId==='random'&&roomBusy()){delete enterBtn.dataset.loading;renderMapLobby();return;}
+    if(!loadSelection(mapId,diffId,modeId)){delete enterBtn.dataset.loading;renderMapLobby();return;}
     setScreen('game');
     if(captureCheckpoint())saveProfile();
     if(lanHost()){lan.setAccepting(false);lan.send('start',{map:mapId,difficulty:diffId,mode:modeId});broadcastLanSnapshot(true);}
@@ -8526,20 +9286,21 @@ if($('#play-enter'))$('#play-enter').onclick=()=>{
     if(gameScreen)gameScreen.scrollTop=0;
     if(document.scrollingElement)document.scrollingElement.scrollTop=0;
     if(enterBtn){delete enterBtn.dataset.loading;enterBtn.disabled=false;}
-    maybeStartMatchTutorial();
+    if(!isRandom())maybeStartMatchTutorial();
   },modeId);
 };
 
 function startEvent(){
+  if(!teamModeUnlocked('boss-event')){renderEventLobby();return;}
   const button=$('#event-start');if(lan?.isGuest||lan?.recovering||['creating','joining'].includes(lan?.status)||button?.dataset.loading==='1')return;
   if(lan?.isHost&&!lan.connected)lan.disconnect();
   if(!confirmReplacement('boss-event'))return;
   if(button)button.dataset.loading='1';renderEventLobby();
-  const mapId='grove',diffId='normal',modeId='boss-event';
-  runMapLoading(mapId,diffId,()=>{loadSelection(mapId,diffId,modeId,eventVariant,eventBossId);setScreen('game');if(captureCheckpoint())saveProfile();if(lanHost()){lan.setAccepting(false);lan.send('start',{map:mapId,difficulty:diffId,mode:modeId,variant:state.eventVariant,boss:state.eventBossId});broadcastLanSnapshot(true);}if(button)delete button.dataset.loading;},modeId);
+  const mapId='grove',diffId=eventVariant==='easy'?'easy':'normal',modeId='boss-event';
+  runMapLoading(mapId,diffId,()=>{if(!loadSelection(mapId,diffId,modeId,eventVariant,eventBossId)){if(button)delete button.dataset.loading;renderEventLobby();return;}setScreen('game');if(captureCheckpoint())saveProfile();if(lanHost()){lan.setAccepting(false);lan.send('start',{map:mapId,difficulty:diffId,mode:modeId,variant:state.eventVariant,boss:state.eventBossId});broadcastLanSnapshot(true);}if(button)delete button.dataset.loading;},modeId);
 }
 
-personalTd={reset,startWave,startEvent,renderTrainingLobby,leaveMatch:returnToMatchLobby,upgradeTower,upgradeDartPath,upgradeSniperPath,renderHotbar,loadSelection,towerCount:(id)=>state.towers.filter(t=>t.type===id).length,placementType:()=>state.selected,mapId:()=>state.map,towerPrice:(id)=>towerPrice(id,state.map),eventBossState:()=>{const e=[...state.enemies,...state.spawn].find(enemy=>enemy.eventBoss&&!enemy.dead);return e?{name:e.name,round:e.round,encounter:e.encounter,phase:e.bossPhase,hp:e.hp,maxHp:e.maxHp,shieldHp:e.bossShieldHp,shieldMax:e.bossShieldMax,requirement:e.raidBoss==='eclipse'?EventRules.classes[EventRules.phaseClass(e.bossPhase)].name:bossShieldRequirement(e.bossPhase||1).label,auraCount:e.auraCount||0,auraWarning:e.auraWarning||0,healed:e.healedTotal||0}:null;}};
+personalTd={reset,startWave,startEvent,startScenario,isRandom,canDrawMysteryBox:()=>availableMysteryCats().length>0,scenarioRules:()=>scenario,scenarioTeamFull,scenarioTeamStatus,renderTrainingLobby,leaveMatch:returnToMatchLobby,upgradeTower,upgradeDartPath,upgradeSniperPath,renderHotbar,loadSelection,towerCount:(id)=>state.towers.filter(t=>t.type===id).length,placementType:()=>state.selected,mapId:()=>state.map,towerPrice:(id)=>towerPrice(id,state.map),eventBossState:()=>{const e=[...state.enemies,...state.spawn].find(enemy=>enemy.eventBoss&&!enemy.dead);return e?{name:e.name,round:e.round,encounter:e.encounter,phase:e.bossPhase,hp:e.hp,maxHp:e.maxHp,shieldHp:e.bossShieldHp,shieldMax:e.bossShieldMax,requirement:e.raidBoss==='eclipse'?EventRules.classes[EventRules.phaseClass(e.bossPhase)].name:bossShieldRequirement(e.bossPhase||1).label,auraCount:e.auraCount||0,auraWarning:e.auraWarning||0,healed:e.healedTotal||0}:null;}};
 
 configurePath();reset();requestAnimationFrame(loop);
 }
@@ -8554,7 +9315,12 @@ initLanLobby();
 initEventLobby();
 setInterval(()=>{
   if(document.body.dataset.screen==='event')renderEventLobby();
-  if(document.body.dataset.screen==='missions'&&$('#daily-missions').dataset.day!==Fieldwork.period().dayKey)renderMissions();
+  const screen=document.body.dataset.screen;
+  if(['hub','play','missions'].includes(screen)){
+    const calendar=Fieldwork.period();
+    if(screen==='missions'&&$('#daily-missions').dataset.day!==calendar.dayKey)renderMissions();
+    else if($(`[data-scenarios="${screen}"]`).dataset.week!==calendar.weekKey)renderScenarioCards(screen,calendar);
+  }
 },30000);
 renderProfileUi();
 initPersonalTd();

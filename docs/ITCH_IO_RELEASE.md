@@ -1,71 +1,54 @@
-# Publicação da beta no itch.io
+# Catoons TD v0.37.0 no itch.io
 
-## Arquivo para upload
+## Configuração da página
 
-Use `CatoonsTD_v0.29.3_ITCH_HTML5.zip`, gerado por `scripts/package_itch.ps1`. O ZIP contém `index.html` na raiz e somente os arquivos necessários para a versão web.
+| Campo | Valor |
+|---|---|
+| Título | Catoons TD |
+| Tipo | HTML |
+| Classificação | Video game |
+| Status | In development |
+| Upload do jogo | `CatoonsTD_v0.37.0_ITCH_HTML5.zip`, marcado para rodar no navegador |
+| Exibição | Click to launch in fullscreen |
+| Celular | Mobile friendly após testar a página no aparelho, de preferência deitado |
+| Preço | $0 or Donate, com **US$ 5** como sugestão de apoio |
+| Idiomas | Português (Brasil), English |
+| Tags | Tower Defense, Strategy, Cats, HTML5, 2D |
+| Generative AI Disclosure | Informe o uso de IA generativa nas artes e a assistência de IA no código |
 
-## Configuração recomendada
+O arquivo `CatoonsTD_v0.37.0_ITCH_PAGE_KIT.zip` contém a capa, as capturas e este texto. Use a capa em **Cover image** e adicione as capturas na ordem dos nomes.
 
-- **Título:** Catoons TD
-- **Tipo:** HTML
-- **Status de lançamento:** Em desenvolvimento
-- **Preço:** Gratuito / aceitar doações somente se desejar
-- **Executar no navegador:** Sim
-- **Modo de exibição:** Clique para abrir em tela cheia
-- **Tela cheia:** Ativada
-- **Mobile friendly:** Sim
-- **Classificação:** Video game
-- **Idiomas:** Português (Brasil) e English
-- **Tags:** Tower Defense, Strategy, Cats, HTML5, Singleplayer, 2D
-
-Não marque Windows, macOS ou Linux no upload HTML5. Essas plataformas devem ser marcadas apenas em arquivos executáveis testados diretamente nelas.
+[Guia de upload HTML5](https://itch.io/docs/creators/html5) · [Regras sobre declaração de IA](https://itch.io/docs/creators/quality-guidelines#ai-disclosure) · [Configuração de pagamentos](https://itch.io/docs/creators/payments)
 
 ## Texto curto
 
-Tower Defense de gatinhos com 14 mapas, heróis, upgrades, maestria, secretos, sinergias e modo infinito.
+Tower defense de gatinhos para jogar no navegador. Monte sua defesa, evolua a equipe e encare um desafio novo toda segunda.
 
-## Descrição sugerida
+## Descrição para copiar
 
-**Catoons TD** é um Tower Defense em beta público focado em progressão, composição de equipes e leitura de combate.
+**Escolha seus gatinhos, proteja as rotas e derrube o dirigível.** Catoons TD é um tower defense gratuito que roda no navegador.
 
-Defenda 14 mapas distribuídos em quatro tiers, evolua seus gatinhos por caminhos de upgrade, combine sinergias e leve heróis do nível 1 ao 10 durante cada partida. Há campanha, modo infinito, poderes consumíveis, maestria até o nível 50 e unidades secretas para descobrir.
+Comece pela **Primeira Patrulha**. São sete rodadas no Bosque dos Gatinhos para montar a defesa, testar upgrades e enfrentar o Mini Dirigível.
 
-### Destaques
+- **14 mapas ilustrados**, cada um com três dificuldades, além do modo Infinito.
+- **17 gatinhos e unidades**, quatro heróis e caminhos de upgrade para experimentar combinações.
+- **Desafio semanal** com 12 rodadas e equipe limitada. A primeira vitória da semana rende 100 moedas.
+- **Chefes diários** a partir do nível 15: uma invasão na rodada 30 no Fácil ou três em 20/40/60 no Difícil, com 50%/75%/100% da vida-base.
+- **Português e inglês**. No celular, jogue deitado para ter mais espaço para o mapa.
 
-- 14 mapas e 3 dificuldades por mapa;
-- 16 gatinhos, incluindo unidades secretas;
-- 4 heróis com habilidades e ultimates;
-- 8 sinergias e 5 inimigos especiais;
-- campanha e modo infinito;
-- interface em português e inglês;
-- progresso local com exportação e importação de save.
+**Como jogar.** Escolha um gatinho e toque ou clique no mapa para colocá-lo. Selecione um gatinho em campo para abrir os upgrades. Use o botão de rodada para chamar os balões. No teclado, Esc fecha o painel ativo ou abre o menu da partida.
 
-### Controles
+**Progresso do beta.** Sem login, o save fica no navegador. O login opcional com Google permite sincronizar o perfil em dispositivos e domínios autorizados. Use **Configurações → Exportar save** para guardar uma cópia ou transferir o progresso. Encontrou um bug? Conte o mapa, o aparelho e o que aconteceu. [Enviar feedback](https://github.com/LuanHCP/CatoonsTD/issues)
 
-- Mouse: navegar, posicionar gatinhos e usar habilidades;
-- Espaço: iniciar a próxima rodada;
-- 1 / 2 / 3: velocidade;
-- Esc: menu/pausa;
-- F8: painel de diagnóstico do beta.
+**Apoie o desenvolvimento.** Se gostou da partida e quiser ajudar nas próximas atualizações, você pode contribuir pelo itch.io.
 
-### Aviso da beta
+## English summary
 
-O progresso fica salvo somente neste navegador. Exporte uma cópia em **Configurações → Exportar save**, principalmente antes de limpar dados do navegador ou trocar de computador.
+**Play Catoons TD for free in your browser.** Start with **First Patrol**, a seven-round introduction that ends with a Mini Blimp. Then explore 14 illustrated maps, build teams from 17 units, and take on a 12-round weekly challenge with a limited roster. Play in Portuguese or English. On mobile, landscape gives you more room for the map. Progress is saved in your browser and can be exported in Settings.
 
-Encontrou um bug? Use o botão de feedback dentro do jogo ou abra uma issue em: https://github.com/LuanHCP/CatoonsTD/issues
+## Antes de mudar a visibilidade para Public
 
-## Imagens
-
-- Capa: `release/itch/CatoonsTD-cover-630x500.jpg`
-- Capturas recomendadas: lobby, gameplay, heróis, mapa de duas rotas e upgrades.
-
-## Verificação antes de tornar público
-
-- [ ] Fazer upload do ZIP e aguardar o processamento.
-- [ ] Abrir a página em janela anônima.
-- [ ] Confirmar que o jogo inicia e o áudio é liberado após o primeiro clique.
-- [ ] Entrar numa fase, posicionar uma unidade e iniciar uma rodada.
-- [ ] Abrir upgrades, menu, tela cheia e voltar ao lobby.
-- [ ] Recarregar a página e confirmar que o progresso local continua.
-- [ ] Conferir capa, 3–5 capturas, descrição, idiomas e tags.
-- [ ] Publicar primeiro como restrito/rascunho e enviar o link para 2–5 testadores.
+1. Abra a prévia do rascunho e entre como visitante. Comece a Primeira Patrulha, coloque um gatinho, abra um upgrade e inicie uma rodada.
+2. No celular deitado, confira a arte dos mapas, o toque e a saída da tela cheia. No navegador de teste, recarregue a página e confira se o progresso foi guardado.
+3. Confira se o Desafio Semanal está visível em **Missões** e se o botão de apoio aparece na página após configurar os pagamentos.
+4. Publique quando essa verificação no próprio itch.io estiver concluída.
