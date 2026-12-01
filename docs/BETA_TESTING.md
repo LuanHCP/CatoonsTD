@@ -1,8 +1,20 @@
 # Checklist de Beta / Playtest
 
-## Objetivo — v0.39.0
+## Objetivo — v0.40.0
 
 Validar se os sistemas atuais funcionam juntos antes de adicionar novas mecânicas grandes.
+
+## Roguelike e relíquias — v0.40.0
+
+- [ ] Completar as quatro etapas no Normal e na Extrema com equipes diferentes. Verificar dificuldade das duas rotas e dos guardiões; as sondagens automatizadas não substituem este playtest.
+- [ ] Confirmar preço de 200, até seis gatos, upgrades apenas por cartas e limites de T4/T5. Escolhas preservadas após recarregar; regeneração não cria cartas extras.
+- [ ] Sair no meio do mapa e entre etapas; retomar vidas, salmões, reserva e upgrades. Reiniciar após vitória/derrota deve voltar ao Bosque com uma expedição nova.
+- [ ] Extrema libera a relíquia de cada etapa, Normal não. Recarregar e vencer novamente não duplica a recompensa da mesma partida. Conferir perfil local e sincronização Google.
+- [ ] Equipar até duas antes da campanha; trocar no lobby não altera o checkpoint existente. Fortuna dobra renda uma vez, incluindo fazenda, mercador e Festival, sem dobrar vendas.
+- [ ] Conferir Lança em 1×/2×/3×, recarga só em combate, pausa e Domínio contra chefe, regeneração e novas entradas. Gatos continuam atacando durante o Domínio.
+- [ ] Confirmar/cancelar Sacrifício com gatos e herói, saldo sem reembolso, dano inteiro a cada inimigo e histórico de gastos preservado sem contar como venda.
+- [ ] Notebook, celular deitado/retrato, zoom 125%/150%: escolher/aplicar carta, salvar/sair, avançar mapa e confirmar/cancelar sacrifício. Botões do rodapé sempre acessíveis.
+- [ ] Campanha cooperativa: anfitrião escolhe/ativa, convidados veem estado compartilhado. Testar reconexão e sacrifício de equipe com 2–4 aparelhos reais.
 
 ## Revisão visual — v0.39.0
 
@@ -201,7 +213,7 @@ Validações automatizadas executadas em 23/10/2026:
 Ainda exige playtest humano: balanceamento de uma partida completa sem atalhos de teste, desempenho em celulares físicos e reconexão entre computadores distintos por LAN/VPN. A integração automatizada não demonstra que uma composição real vence o Insano.
 
 ```text
-Versão: v0.39.0
+Versão: v0.40.0
 Idioma:
 Mapa:
 Tier:

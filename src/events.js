@@ -39,7 +39,7 @@
     return{targets:affected,healed};
   }
   function report(units,hero,bossHealing=0){
-    const rows=units.map(u=>({type:u.type,owner:u.owner||'host',id:u.id,damage:Math.max(0,u.damageDealt||0),income:Math.max(0,u.incomeGenerated||0),healing:Math.max(0,u.bossHealingFed||0),sold:Boolean(u.sold)}));
+    const rows=units.map(u=>({type:u.type,owner:u.owner||'host',id:u.id,damage:Math.max(0,u.damageDealt||0),income:Math.max(0,u.incomeGenerated||0),healing:Math.max(0,u.bossHealingFed||0),sold:Boolean(u.sold),sacrificed:Boolean(u.sacrificed)}));
     if(hero)rows.push({type:'hero:'+hero.type,owner:hero.owner||'host',id:'hero',damage:hero.damageDealt||0,income:hero.incomeGenerated||0,healing:0});
     const players={};for(const row of rows){const p=players[row.owner]||(players[row.owner]={owner:row.owner,damage:0,income:0,healing:0});p.damage+=row.damage;p.income+=row.income;p.healing+=row.healing;}
     return{rows:rows.sort((a,b)=>b.damage-a.damage),players:Object.values(players),bossHealing};

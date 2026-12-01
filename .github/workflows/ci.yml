@@ -24,6 +24,7 @@ jobs:
       - name: Check event, profile and recovery rules
         run: |
           node --check src/events.js
+          node --check src/rogue.js
           node --check src/visuals.js
           node --check src/fieldwork.js
           node --check src/cloud-save.js
@@ -36,6 +37,7 @@ jobs:
           node tools/test-cloud-save.mjs
           node tools/test-market.mjs
           node tools/test-visuals.mjs
+          node tools/test-rogue.mjs
 
       - name: Validate release structure and HTML5 assets
         run: node scripts/validate-release.mjs

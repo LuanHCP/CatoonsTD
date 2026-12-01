@@ -2,6 +2,8 @@
 const EventRules=window.CatoonsEvents;
 const Fieldwork=window.CatoonsFieldwork;
 const Visuals=window.CatoonsVisuals;
+const Rogue=window.CatoonsRogue;
+let rogueVariant='normal';
 let collectionClass='all',matchClass='all';
 // ===== i18n (v0.29.0) =====
 // Idioma: escolha salva > idioma do navegador (pt* = português) > inglês.
@@ -15,6 +17,39 @@ const I18N_LANG=(()=>{
   return /^pt/i.test(nav)?'pt':'en';
 })();
 const I18N_EN={
+  "Roguelike e relíquias":"Roguelike and relics",
+  "EXPEDIÇÃO SOLO":"SOLO EXPEDITION","Travessia das Relíquias":"Relic Expedition",
+  "Quatro mapas. Uma reserva de vidas. Gatinhos aleatórios e aprimoramentos conquistados por cartas.":"Four maps. One shared life pool. Random kittens and upgrades earned through cards.",
+  "Dificuldade da expedição":"Expedition difficulty","Aprenda a montar sua equipe":"Learn to build your team","Conquiste as quatro relíquias":"Earn all four relics",
+  "Seis rodadas por etapa. Os gatos e upgrades seguem na viagem; reposicione-os gratuitamente no próximo mapa. Até seis gatos na equipe.":"Six rounds per stage. Cats and upgrades travel with you; redeploy them for free on the next map. Up to six cats per team.",
+  "Novos sorteios custam 200 salmões. Cartas evoluem uma unidade e oferecem até três escolhas válidas. T4 libera na terceira etapa; T5, na quarta.":"New draws cost 200 salmon. Each card upgrades one unit with up to three legal choices. T4 unlocks at stage three; T5 at stage four.",
+  "Maestria normalizada, sem heróis, poderes da mochila ou relíquias durante a expedição. As relíquias conquistadas são usadas na campanha.":"Mastery is normalized. No heroes, backpack powers or relics during the expedition. Earned relics are used in campaign.",
+  "Iniciar expedição":"Start expedition","Continuar expedição salva":"Resume saved expedition","Relíquias da campanha":"Campaign relics",
+  "Conquiste cada etapa na Extrema. Equipe até duas antes da partida. No cooperativo, o anfitrião escolhe pela equipe.":"Clear each stage on Extreme. Equip up to two before a match. In co-op, the host chooses for the team.",
+  "Relíquias":"Relics","Ver relíquias e roguelike":"View relics and roguelike","Relíquias da equipe":"Team relics","equipadas":"equipped","Conquistada":"Earned","Vença na Extrema":"Win on Extreme","✓ Equipada":"✓ Equipped","Equipar na campanha":"Equip for campaign",
+  "Conquiste relíquias na expedição Extrema.":"Earn relics in the Extreme expedition.","Saia da sala cooperativa para jogar a expedição solo.":"Leave the co-op room to play the solo expedition.",
+  "Extrema: mais balões e velocidade. Cada etapa vencida conquista uma relíquia permanente.":"Extreme: more balloons and speed. Each cleared stage earns a permanent relic.",
+  "Normal: aprenda as cartas e a travessia. Relíquias são conquistadas na Extrema.":"Normal: learn the cards and the expedition. Relics are earned on Extreme.",
+  "Quatro mapas, cartas e relíquias para a campanha.":"Four maps, cards and relics for campaign.","EQUIPE DA EXPEDIÇÃO":"EXPEDITION TEAM",
+  "Evolução de unidade":"Unit evolution","Aumenta um nível deste gatinho sem gastar salmões.":"Raises this kitten by one level without spending salmon.",
+  "Olhar de Cerco":"Siege Sight","Este gatinho passa a enxergar camuflados e romper blindagens.":"This kitten can detect camo and break armor.",
+  "ESCOLHA SEU CAMINHO":"CHOOSE YOUR PATH","Cartas de aprimoramento":"Upgrade cards","Escolha uma melhoria para uma unidade. As outras opções são descartadas.":"Choose one upgrade for one unit. The other options are discarded.",
+  "cartas disponíveis":"cards available","Posicione seus gatos. Se todos já atingiram o limite da etapa, as cartas ficam guardadas para o próximo mapa.":"Place your cats. If all have reached this stage's limit, cards are saved for the next map.",
+  "Estoure balões para conquistar a próxima carta.":"Pop balloons to earn the next card.","Aplicar carta":"Apply card","ETAPA CONCLUÍDA":"STAGE CLEARED",
+  "Sua equipe e aprimoramentos seguem na viagem. Reposicione os gatos sem custo.":"Your team and upgrades travel with you. Redeploy your cats for free.",
+  "Relíquia conquistada para a campanha!":"Campaign relic earned!","Conquiste esta relíquia vencendo a etapa na Extrema.":"Earn this relic by clearing the stage on Extreme.",
+  "Seguir para o próximo mapa":"Continue to next map","Reposicione sua equipe da reserva antes de iniciar.":"Redeploy your reserve team before starting.","Escolha um local livre, fora do caminho.":"Choose a free spot away from the road.",
+  "RESERVA · GRÁTIS":"RESERVE · FREE","Sortear novo gatinho · 200 salmões":"Draw a new kitten · 200 salmon","camadas":"layers","cartas":"cards","Cartas":"Cards",
+  "Fortuna do Rei":"King's Fortune","Lança do Herói":"Hero's Spear","Domínio Temporal":"Temporal Domain","Sacrifício Mútuo":"Mutual Sacrifice",
+  "Dobra os salmões dos balões, fazendas e bônus da próxima rodada. Dois usos por partida. Vendas e transferências mantêm o valor.":"Doubles salmon from balloons, farms and the next round's clear bonus. Two uses per match. Sales and transfers keep their value.",
+  "Dobra o dano por 10 segundos de jogo. Recarga de 180 segundos de combate.":"Doubles damage for 10 game seconds. Recharges in 180 combat seconds.",
+  "Paralisa balões e chefes por 15 segundos de jogo. Os gatos continuam atacando. Um uso por partida.":"Freezes balloons and bosses for 15 game seconds. Cats keep attacking. One use per match.",
+  "Consome todos os gatos e o herói, sem devolver compras ou upgrades. Cada inimigo presente recebe 10× o DPS atual da equipe. Um uso por partida.":"Consumes all cats and the hero without refunding purchases or upgrades. Each enemy present receives 10× the team's current DPS. One use per match.",
+  "Fortuna preparada para a próxima rodada.":"Fortune is ready for the next round.","Todos os gatos e o herói serão consumidos sem reembolso.":"All cats and the hero will be consumed without a refund.",
+  "Dano para cada inimigo presente":"Damage to each enemy present","Isso afeta a equipe inteira.":"This affects the entire team.","O anfitrião ativa as relíquias.":"The host activates relics.",
+  "SACRIFÍCIO MÚTUO":"MUTUAL SACRIFICE","Consumir a equipe?":"Consume the team?","Sacrificar e liberar dano":"Sacrifice and unleash damage","Salvar e sair":"Save and exit",
+  "Sorteie seus gatos e use cartas para evoluir. Vidas e equipe seguem pelos quatro mapas.":"Draw your cats and use cards to upgrade. Lives and team carry across all four maps.",
+  "Evolua pelas cartas":"Upgrade through cards","Guardião da Travessia":"Expedition Guardian","Relíquias conquistadas permanecem na sua coleção.":"Earned relics remain in your collection.",
   "Coleção":"Collection","Mais":"More","Mais opções":"More options","SUA EQUIPE":"YOUR TEAM","EXPLORAR":"EXPLORE","PREFERÊNCIAS":"PREFERENCES",
   "Efeitos visuais":"Visual effects","Leves":"Light","Equilibrados":"Balanced","Intensos":"Intense",
   "Altera partículas e números de dano. Os ataques mantêm o mesmo alcance e dano.":"Changes particles and damage labels. Attack range and damage stay the same.",
@@ -308,8 +343,8 @@ const I18N_EN={
   "s • bosses: lentidão": "s • boss slow",
   "Não causa dano por padrão: prende inimigos comuns e desacelera bosses sem pará-los. Combine com torres de dano.": "Deals no damage by default: roots regular enemies and slows bosses without stopping them. Combine with damage towers.",
   "O último escudo aceita todos os ataques. O Cipó desacelera bosses sem prendê-los.": "The last shield accepts every attack. Vine Cat slows bosses without rooting them.",
-  "NAVEGADOR • v0.39.0 BETA": "BROWSER • v0.39.0 BETA",
-  "🧪 Beta v0.39.0": "🧪 Beta v0.39.0",
+  "NAVEGADOR • v0.40.0 BETA": "BROWSER • v0.40.0 BETA",
+  "🧪 Beta v0.40.0": "🧪 Beta v0.40.0",
   "FICHA DE UPGRADES": "UPGRADE SHEET",
   "CAMINHO": "PATH",
   "EVOLUÇÃO": "PROGRESSION",
@@ -2468,7 +2503,7 @@ const DEFAULT_PROFILE = {
   infiniteBest:Object.fromEntries(Object.keys(maps).map(id=>[id,{easy:0,normal:0,hard:0}]))
 };
 
-const CHECKPOINT_MODES=['campaign','boss-event','random'];
+const CHECKPOINT_MODES=['campaign','boss-event','random','rogue'];
 const EVENT_RULES_VERSION=1;
 const MODE_LEVEL_REQUIREMENTS={infinite:10,'boss-event':15};
 let roomPlayerLevels={},reportedModeLevel=null;
@@ -2491,20 +2526,24 @@ function renderRoomLevelBadges(){
 }
 const MYSTERY_BOX_COST=200;
 const MYSTERY_START_MONEY=380;
-const LOBBY_SCREENS=['hub','play','event','profile','cosmetics','cats','heroes','powers','tutorial','missions','training'];
-const CHECKPOINT_FIELDS=['map','difficulty','mode','eventVariant','eventBossId','matchId','wave','lastClearedWave','lastFarmPaidWave','lives','gameSpeed','nextTowerId','nextEnemyId','hero','towers','soldTowers','bossHealing','progressAwards','effects','masterySession','unitPlacedThisMatch','shadowBloons','airstrikes','bombs','worstLeak','objectivesVersion','eventRulesVersion','leakTotals','leakReportComplete','marketDeals'];
+const LOBBY_SCREENS=['hub','play','event','profile','cosmetics','cats','heroes','powers','tutorial','missions','training','rogue'];
+const CHECKPOINT_FIELDS=['map','difficulty','mode','eventVariant','eventBossId','matchId','wave','lastClearedWave','lastFarmPaidWave','lives','gameSpeed','nextTowerId','nextEnemyId','hero','towers','soldTowers','bossHealing','progressAwards','effects','masterySession','unitPlacedThisMatch','shadowBloons','airstrikes','bombs','worstLeak','objectivesVersion','eventRulesVersion','leakTotals','leakReportComplete','marketDeals','rogue','relics'];
 function normalizeCheckpoints(saved){
   const slots={};
   for(const mode of CHECKPOINT_MODES){
     const slot=saved?.[mode];
     if(slot?.schema!==1||slot.mode!==mode||!Object.hasOwn(maps,slot.map)||!Object.hasOwn(difficulties,slot.difficulty))continue;
-    const rounds=mode==='boss-event'?EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).rounds:mapRounds(slot.map,slot.difficulty);
-    if(typeof slot.matchId!=='string'||!slot.matchId||!Number.isInteger(slot.wave)||slot.wave<0||slot.wave>=rounds)continue;
+    const run=mode==='rogue'?Rogue.normalizeRun(slot.rogue,Object.keys(types)):null;
+    if(mode==='rogue'&&(!run||Rogue.maps[run.stage]!==slot.map||run.reserve.length+(slot.towers?.length||0)>6))continue;
+    if(mode==='rogue'&&(Boolean(slot.wave===6)!==run.awaiting||slot.difficulty!==(run.variant==='extreme'?'hard':'normal')||slot.hero))continue;
+    const rounds=mode==='rogue'?6:mode==='boss-event'?EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).rounds:mapRounds(slot.map,slot.difficulty);
+    if(typeof slot.matchId!=='string'||!slot.matchId||!Number.isInteger(slot.wave)||slot.wave<0||slot.wave>=rounds&&!(run?.awaiting&&slot.wave===6))continue;
     if(!Number.isFinite(slot.money)||slot.money<0||!Number.isFinite(slot.lives)||slot.lives<=0||!Number.isFinite(slot.savedAt))continue;
     if(mode==='boss-event'&&(!Object.hasOwn(EventRules.bosses,slot.eventBossId)||!['easy','normal','insane'].includes(slot.eventVariant)))continue;
     if(!Array.isArray(slot.towers)||!Array.isArray(slot.soldTowers)||!Array.isArray(slot.progressAwards)||!slot.masterySession||!slot.effects)continue;
     if(slot.towers.some(t=>!t||!Object.hasOwn(types,t.type)||!Number.isFinite(t.x)||!Number.isFinite(t.y)))continue;
-    if(slot.soldTowers.some(t=>!t||!Object.hasOwn(types,t.type))||slot.hero&&!Object.hasOwn(HEROES,slot.hero.type))continue;
+    if(mode==='rogue'&&new Set([...slot.towers,...run.reserve].map(t=>t.id)).size!==slot.towers.length+run.reserve.length)continue;
+    if(slot.soldTowers.some(t=>!t||!Object.hasOwn(types,t.type)&&!(t.sacrificed&&Object.hasOwn(HEROES,t.type?.replace('hero:',''))))||slot.hero&&!Object.hasOwn(HEROES,slot.hero.type))continue;
     slots[mode]={schema:1,money:slot.money,savedAt:slot.savedAt,...Object.fromEntries(CHECKPOINT_FIELDS.filter(key=>Object.hasOwn(slot,key)).map(key=>[key,slot[key]]))};
   }
   return slots;
@@ -2512,6 +2551,7 @@ function normalizeCheckpoints(saved){
 function cloneDefaultProfile(){
   const p=JSON.parse(JSON.stringify(DEFAULT_PROFILE));window.CatoonsIdentity.normalize(p);
   p.missions=Fieldwork.normalize();p.scenarios=Fieldwork.normalizeScenarios();p.discoveries=[];p.checkpoints={};
+  p.rogue=Rogue.normalizeProfile();
   return p;
 }
 function requiredXp(level){ return Math.round(100*Math.pow(1.30,Math.max(0,level-1))); }
@@ -2519,6 +2559,7 @@ function requiredXp(level){ return Math.round(100*Math.pow(1.30,Math.max(0,level
 function normalizeProfile(saved){
   const p=cloneDefaultProfile();
   if(!saved||typeof saved!=='object') return p;
+  p.rogue=Rogue.normalizeProfile(saved.rogue);
   p.coins=Number.isFinite(Number(saved.coins))?Math.max(0,Math.floor(Number(saved.coins))):p.coins;
   p.level=Math.max(1,Math.floor(Number(saved.level)||1));
   p.xp=Math.max(0,Math.floor(Number(saved.xp)||0));
@@ -3009,6 +3050,7 @@ function setScreen(id,pushHistory=true){
   }
   if(id==='play') renderMapLobby();
   if(id==='hub') renderHub();
+  if(id==='rogue')renderRogueLobby();
   if(id==='event') renderEventLobby();
   if(id==='profile'||id==='cosmetics')window.CatoonsIdentity.render(profile);
   if(id==='cats') renderCatCollection();
@@ -3050,13 +3092,28 @@ function renderHub(){
   }
 }
 
+function renderRelicLoadout(){
+  const data=profile.rogue;
+  $('#campaign-relics').hidden=lobbySelection.mode!=='campaign';
+  $('#campaign-relics-title').textContent=$t('Relíquias')+' · '+data.equipped.length+'/2';
+  $('#campaign-relic-options').innerHTML=Rogue.relics.filter(r=>data.owned.includes(r.id)).map(r=>'<button type="button" data-relic-equip="'+r.id+'" aria-pressed="'+data.equipped.includes(r.id)+'" '+(!data.equipped.includes(r.id)&&data.equipped.length>=2?'disabled':'')+' title="'+EventRules.escape($t(r.description))+'">'+Visuals.icon(r.icon)+$t(r.name)+'</button>').join('')||'<p class="objective-help">'+$t('Conquiste relíquias na expedição Extrema.')+'</p>';
+}
+function renderRogueLobby(){
+  const data=profile.rogue;
+  $$('[data-rogue-variant]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rogueVariant===rogueVariant)));
+  $('#rogue-route').innerHTML=Rogue.maps.map((id,i)=>'<article><div class="map-preview preview-'+id+'">'+mapPreviewArt(id)+'</div><div><small>'+$t('Etapa')+' '+(i+1)+'/4 · 6 '+$t('rodadas')+'</small><b>'+maps[id].name+'</b><small>'+Visuals.icon(Rogue.relics[i].icon)+' '+$t(Rogue.relics[i].name)+'</small></div></article>').join('');
+  $('#relic-equipped-count').textContent=data.equipped.length+'/2 '+$t('equipadas');
+  $('#relic-collection').innerHTML=Rogue.relics.map((r,i)=>{const owned=data.owned.includes(r.id),equipped=data.equipped.includes(r.id);return '<article class="relic-card '+(equipped?'equipped':owned?'':'locked')+'"><span>'+Visuals.icon(r.icon)+'</span><h4>'+$t(r.name)+'</h4><p>'+$t(r.description)+'</p><small>'+(owned?$t('Conquistada'):$t('Vença na Extrema')+' · '+maps[Rogue.maps[i]].name)+'</small><button type="button" data-relic-equip="'+r.id+'" '+(!owned||!equipped&&data.equipped.length>=2?'disabled':'')+'>'+$t(equipped?'✓ Equipada':owned?'Equipar na campanha':'Bloqueada')+'</button></article>';}).join('');
+  $('#rogue-start').disabled=roomBusy();$('#rogue-resume').hidden=!profile.checkpoints.rogue;$('#rogue-resume').disabled=roomBusy();
+  $('#rogue-lobby-status').textContent=roomBusy()?$t('Saia da sala cooperativa para jogar a expedição solo.'):$t(rogueVariant==='extreme'?'Extrema: mais balões e velocidade. Cada etapa vencida conquista uma relíquia permanente.':'Normal: aprenda as cartas e a travessia. Relíquias são conquistadas na Extrema.');
+}
 function renderCheckpoints(){
   const root=$('#solo-checkpoints');if(!root)return;
   const slots=Object.values(profile.checkpoints);
   root.hidden=!slots.length;
   root.innerHTML=slots.map(slot=>{
     const raid=slot.mode==='boss-event',name=raid?EventRules.bosses[slot.eventBossId].name:maps[slot.map].name;
-    const detail=raid?($t(EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).name)+(slot.eventRulesVersion?'':' · '+$t('regras anteriores')))
+    const detail=slot.mode==='rogue'?'Roguelike · '+$t(slot.rogue.variant==='extreme'?'Extrema':'Normal')+' · '+$t('Etapa')+' '+(slot.rogue.stage+1)+'/4':raid?($t(EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).name)+(slot.eventRulesVersion?'':' · '+$t('regras anteriores')))
       :[slot.mode==='random'?$t('Caixinha Misteriosa'):'',difficulties[slot.difficulty].name].filter(Boolean).join(' · ');
     const locked=!modeUnlocked(slot.mode);
     return `<article class="checkpoint-card"><div><small>${$t('PARTIDA SOLO SALVA')}</small><h3>${name} · ${detail}</h3><span>${$T`Próxima rodada: ${slot.wave+1}`} · ❤ ${slot.lives} · 🐟 ${Math.floor(slot.money)}</span></div><button type="button" class="primary" data-checkpoint-mode="${slot.mode}" ${locked?'disabled':''}>${locked?'🔒 '+modeLevelLabel(slot.mode):$t('▶ Continuar partida')}</button></article>`;
@@ -3074,7 +3131,8 @@ function renderScenarioCards(screen,calendar=Fieldwork.period()){
       {title:'Caixinha Misteriosa',description:'Sorteie sua equipe com caixas de 200 salmões.',image:'garden',attribute:'data-select-mode="random"',style:'random',symbol:'?'},
       {title:'Boss diário',description:'Enfrente o chefe do dia, solo ou com amigos.',image:'harbor',attribute:'data-go-screen="event"',style:'boss',symbol:'♛',mode:'boss-event'},
       {title:'Desafio semanal',description:'Equipe limitada e recompensa semanal.',image:weekly.map,attribute:'data-scenario-action="details"',style:'weekly',symbol:'◷'},
-      {title:'Modo treino',description:'Experimente gatinhos e inimigos livremente.',image:'meadow',attribute:'data-go-screen="training"',style:'training',symbol:'⚙'}
+      {title:'Modo treino',description:'Experimente gatinhos e inimigos livremente.',image:'meadow',attribute:'data-go-screen="training"',style:'training',symbol:'⚙'},
+      {title:'Roguelike',description:'Quatro mapas, cartas e relíquias para a campanha.',image:'church',attribute:'data-go-screen="rogue"',style:'rogue',symbol:'◇'}
     ];
     root.innerHTML=(profile.scenarios.introWon?'':`
       <article class="hub-first-match">
@@ -3083,7 +3141,7 @@ function renderScenarioCards(screen,calendar=Fieldwork.period()){
       </article>`)+`
       <div class="hub-mode-grid">${modes.map(mode=>`
         <button type="button" class="hub-mode-card mode-${mode.style} ${mode.mode&&!modeUnlocked(mode.mode)?'mode-locked':''}" ${mode.attribute} ${mode.mode&&!modeUnlocked(mode.mode)?'disabled':''}>
-          <span class="hub-mode-art" aria-hidden="true"><img src="${mapArtUrl(mode.image)}" alt="" decoding="async"><i>${Visuals.icon(({campaign:'flag',infinite:'infinity',random:'mystery',boss:'crown',weekly:'clock',training:'target'})[mode.style])}</i></span>
+          <span class="hub-mode-art" aria-hidden="true"><img src="${mapArtUrl(mode.image)}" alt="" decoding="async"><i>${Visuals.icon(({campaign:'flag',infinite:'infinity',random:'mystery',boss:'crown',weekly:'clock',training:'target',rogue:'book'})[mode.style])}</i></span>
           <span class="hub-mode-copy"><b>${$t(mode.title)}</b><small>${$t(mode.description)}</small>${mode.mode&&!modeUnlocked(mode.mode)?`<strong class="mode-level-label">🔒 ${modeLevelLabel(mode.mode)} · ${profile.level}/${MODE_LEVEL_REQUIREMENTS[mode.mode]}</strong>`:''}</span>
           <span class="hub-mode-arrow" aria-hidden="true">${mode.mode&&!modeUnlocked(mode.mode)?'🔒':'→'}</span>
         </button>`).join('')}</div>`;
@@ -3155,6 +3213,7 @@ function mapObjectiveMarkup(map,difficulty,{stats=null,victory=false,earned=[]}=
   return '<p class="objective-help">'+$t('Bônus da campanha solo, por mapa e dificuldade. Pode concluir em vitórias diferentes. Cada objetivo paga uma vez.')+'</p><ul class="objective-list">'+rows+'</ul><p class="objective-help">'+$t('Compras, upgrades e níveis comprados do herói contam. Vendas não devolvem orçamento.')+'</p>';
 }
 function renderMapLobby(){
+  renderRelicLoadout();
   renderRoomLevelBadges();
   renderScenarioCards('play');
   const infinite=lobbySelection.mode==='infinite',random=lobbySelection.mode==='random',busy=roomBusy();
@@ -3726,12 +3785,12 @@ function renderUnlocks(){
   const category=mapCategoryForMap(mapId),mult=towerPriceMultiplier(mapId);
   const sideLabel=$('#td-side-label');
   const rules=personalTd?.scenarioRules(),teamFull=rules&&personalTd.scenarioTeamFull();
-  const random=personalTd?.isRandom(),box=$('#td-mystery-box');
+  const random=personalTd?.isMystery?.()??personalTd?.isRandom(),box=$('#td-mystery-box');
   box.hidden=!random;
   if(random)box.disabled=!personalTd.canDrawMysteryBox();
   if(sideLabel){
     const pct=Math.round((mult-1)*100);
-    sideLabel.textContent=random?$t('Caixinha Misteriosa'):rules?personalTd.scenarioTeamStatus():$T`GATINHOS • MÁX 4 • ${category.name.toUpperCase()} ${pct===0?'NORMAL':`${pct>0?'+':''}${pct}%`}`;
+    sideLabel.textContent=rules?.rogue?$t('EQUIPE DA EXPEDIÇÃO')+' · '+personalTd.scenarioTeamStatus():random?$t('Caixinha Misteriosa'):rules?personalTd.scenarioTeamStatus():$T`GATINHOS • MÁX 4 • ${category.name.toUpperCase()} ${pct===0?'NORMAL':`${pct>0?'+':''}${pct}%`}`;
   }
   $$('.td-tower-picker [data-td-tower]').forEach(btn=>{
     const id=btn.dataset.tdTower,t=types[id],price=towerPrice(id,mapId);
@@ -3768,10 +3827,17 @@ function renderProfileUi(){
   if($('#header-xp-fill')) $('#header-xp-fill').style.width=`${pct}%`;
   renderHub();renderMapLobby();renderEventLobby();renderCatCollection();renderHeroCollection();renderPowerShop();renderUnlocks();
   if(personalTd) personalTd.renderHotbar();
+  renderRogueLobby();
   Visuals.hydrateCurrency();Visuals.mount();
 }
 
 function initNavigation(){
+  $('#rogue-start').onclick=()=>personalTd?.startRogue(rogueVariant);
+  $('#rogue-resume').onclick=()=>personalTd?.resumeRogue();
+  document.addEventListener('click',e=>{
+    const variant=e.target.closest('[data-rogue-variant]');if(variant){rogueVariant=variant.dataset.rogueVariant;renderRogueLobby();return;}
+    const equip=e.target.closest('[data-relic-equip]');if(equip&&!equip.disabled&&Rogue.equip(profile.rogue,equip.dataset.relicEquip)){sfx('ui');saveProfile();}
+  });
   const more=$('#nav-more'),summary=more.querySelector('summary');
   more.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false;});
   const positionMenu=()=>{if(!more.open)return;const r=summary.getBoundingClientRect(),scale=Number(getComputedStyle(document.documentElement).zoom)||1;more.style.setProperty('--nav-menu-top',Math.min(innerHeight-100,r.bottom+8)/scale+'px');more.style.setProperty('--nav-menu-right',Math.max(12,innerWidth-r.right)/scale+'px');};
@@ -4146,7 +4212,7 @@ function initPersonalTd(){
     map:'grove',difficulty:'easy',mode:'campaign',eventVariant:'normal',eventBossId:'spine',soldTowers:[],bossHealing:0,matchPlayers:1,matchId:'',progressAwards:[],connectionPaused:false,money:720,lives:25,wave:0,lastClearedWave:0,lastFarmPaidWave:0,selected:null,selectedTower:null,selectedHero:false,repositionTower:null,hero:null,
     nextTowerId:1,nextEnemyId:1,paused:false,menuOpen:false,defeatShown:false,gameSpeed:1,waveActive:false,completed:false,rewardGranted:false,
     enemies:[],towers:[],shots:[],spawn:[],shadowBloons:[],pulses:[],lightning:[],airstrikes:[],bombs:[],floatTexts:[],particles:[],impactFx:[],muzzleFx:[],particleTimer:0,screenShake:0,last:0,
-    pendingClearCash:0,pendingWaveXp:0,paidMilestones:new Set(),worstLeak:null,eventRulesVersion:EVENT_RULES_VERSION,leakTotals:{},leakReportComplete:true,marketDeals:[],
+    pendingClearCash:0,pendingWaveXp:0,paidMilestones:new Set(),worstLeak:null,eventRulesVersion:EVENT_RULES_VERSION,leakTotals:{},leakReportComplete:true,marketDeals:[],rogue:null,relics:Rogue.newRelics([]),
     masteryXpGranted:false,masterySession:Object.fromEntries(Object.keys(types).map(id=>[id,{used:false,damage:0,pops:0,income:0,actions:0}])),
     effects:{frenzy:0,focus:0,blizzard:0},powerUiClock:0,synergyAnnounced:{},
     playtest:{visible:false,frames:0,fps:0,lastFpsAt:performance.now(),lastPanelAt:0},
@@ -4154,6 +4220,7 @@ function initPersonalTd(){
   };
   const leaksByRound=new Map();
   let scenario=null,scenarioLoading=false;
+  let rogueCardApplying=false,rogueModalOpen=false,roguePauseBefore=false,rogueCardSelection='',rogueRenderKey='',relicRenderKey='',sacrificeOpen=false,sacrificePauseBefore=false;
   let marketOpen=false,marketPauseBefore=null,marketSelection='',marketRenderKey='',marketNotice='';
   let hudPaintAt=0,hudPaintKey='';
   function paintFrameStats(){
@@ -4185,7 +4252,7 @@ function initPersonalTd(){
       paused:state.paused,defeatShown:state.defeatShown,gameSpeed:state.gameSpeed,waveActive:state.waveActive,completed:state.completed,
       rewardGranted:state.rewardGranted,pendingClearCash:state.pendingClearCash,pendingWaveXp:state.pendingWaveXp,
       paidMilestones:[...state.paidMilestones],effects:state.effects,hero:state.hero,
-      worstLeak:state.defeatShown?state.worstLeak:null,eventRulesVersion:state.eventRulesVersion,marketDeals:state.marketDeals,
+      worstLeak:state.defeatShown?state.worstLeak:null,eventRulesVersion:state.eventRulesVersion,marketDeals:state.marketDeals,relics:state.relics,
       leakTotals:state.defeatShown?state.leakTotals:{},leakReportComplete:state.leakReportComplete,
       towers:state.towers,enemies:state.enemies,spawn:state.spawn,shadowBloons:state.shadowBloons,
       pulses:state.pulses.slice(-24),lightning:state.lightning.slice(-24),airstrikes:state.airstrikes.slice(-12),bombs:state.bombs.slice(-20),
@@ -4204,6 +4271,7 @@ function initPersonalTd(){
     const mapChanged=state.map!==next.map||state.mode!==next.mode;
     const localSelection={selected:state.selected,selectedTower:state.selectedTower,selectedHero:state.selectedHero,repositionTower:state.repositionTower};
     Object.assign(state,next);
+    state.relics=Rogue.normalizeRelics(next.relics);
     state.marketDeals=Fieldwork.normalizeMarketDeals(next.marketDeals,matchRounds());
     state.paidMilestones=new Set(next.paidMilestones||[]);
     state.shots=[];state.floatTexts=[];state.particles=[];state.impactFx=[];state.muzzleFx=[];
@@ -4260,6 +4328,7 @@ function initPersonalTd(){
   if(lan){
     let announcedReady=false;
     lan.onStatus(info=>{
+      if(document.body.dataset.screen==='rogue')renderRogueLobby();
       state.connectionPaused=Boolean(info.recovering);document.body.classList.toggle('connection-paused',state.connectionPaused&&document.body.dataset.screen==='game');renderConnectionRecovery();
       if(info.connected&&!announcedReady){announcedReady=true;lan.send('ready',{role:info.role,level:profile.level});}
       if(!info.connected){announcedReady=false;roomPlayerLevels={};reportedModeLevel=null;}
@@ -4293,12 +4362,12 @@ function initPersonalTd(){
     });
   }
   function rejectLockedLanMode(mode){
-    if(modeUnlocked(mode))return false;
+    if(mode!=='rogue'&&modeUnlocked(mode))return false;
     closeMarket(false,false);
     guestMatchLoading=false;queuedGuestSnapshot=null;
     lan?.disconnect();state.paused=true;hideGameModal('#pause-menu');hideGameModal('#result-screen');
-    if(mode!=='boss-event')lobbySelection.mode=mode;
-    setScreen(mode==='boss-event'?'event':'play');
+    if(mode!=='boss-event'&&mode!=='rogue')lobbySelection.mode=mode;
+    setScreen(mode==='rogue'?'rogue':mode==='boss-event'?'event':'play');
     return true;
   }
   function renderConnectionRecovery(){
@@ -4324,6 +4393,8 @@ function initPersonalTd(){
   function currentDifficulty(){return difficulties[state.difficulty];}
   function isInfinite(){return state.mode==='infinite';}
   function isRandom(){return state.mode==='random';}
+  function isRogue(){return state.mode==='rogue';}
+  function isMystery(){return isRandom()||isRogue();}
   function isBossEvent(){return state.mode==='boss-event';}
   function isTraining(){return state.mode==='training';}
   function startScenario(mode){
@@ -4364,7 +4435,7 @@ function initPersonalTd(){
     if(roomBusy()){alert($t('Saia da sala cooperativa para continuar a partida solo.'));return;}
     const slot=normalizeCheckpoints(profile.checkpoints)[mode];
     if(!slot)return;
-    loadSelection(slot.map,slot.difficulty,slot.mode,slot.eventVariant,slot.eventBossId);
+    loadSelection(slot.map,slot.difficulty,slot.mode,slot.eventVariant,slot.eventBossId,slot.mode==='rogue'?rogueRules(slot.rogue.variant,slot.rogue.stage):null);
     for(const key of CHECKPOINT_FIELDS)if(Object.hasOwn(slot,key))state[key]=structuredClone(slot[key]);
     for(const tower of state.towers)tower.elevated=Boolean(perchAt(tower.x,tower.y));
     state.money=slot.money;state.missionSettledWave=slot.wave;
@@ -4372,8 +4443,11 @@ function initPersonalTd(){
     state.eventRulesVersion=slot.eventRulesVersion??0;
     state.leakTotals=slot.leakTotals||{};state.leakReportComplete=slot.leakReportComplete===true;
     state.marketDeals=Fieldwork.normalizeMarketDeals(slot.marketDeals,matchRounds());
+    state.relics=Rogue.normalizeRelics(slot.relics);
+    if(isRogue()){state.rogue=Rogue.normalizeRun(slot.rogue,Object.keys(types));scenario=rogueRules(state.rogue.variant,state.rogue.stage);configurePath();}
     setScreen('game');renderUnlocks();renderHeroHud();renderEffects();updateStats();
     setMsg($T`💾 Partida retomada. Próxima rodada: ${state.wave+1}.`);
+    if(isRogue()&&state.rogue.awaiting)openRogueStage();
   }
   function countMission(id,amount=1){
     if(!scenario&&!isTraining()&&state.matchPlayers===1&&!roomBusy())state.missionCounts[id]=(state.missionCounts[id]||0)+amount;
@@ -4397,6 +4471,148 @@ function initPersonalTd(){
   function mapWaveRule(round,index){
     return !scenario&&!isBossEvent()&&!isTraining()&&!isInfinite()
       ?Fieldwork.mapWaveRule(state.map,round,index,matchRounds(),state.difficulty):{};
+  }
+  function rogueRules(variant,stage=0){return {rogue:true,variant,stage,name:$t('Travessia das Relíquias'),rounds:6,money:500,lives:30,limit:6,perType:4,roster:Object.keys(types)};}
+  function startRogue(variant='normal'){
+    if(roomBusy()||!confirmReplacement('rogue'))return;
+    const rules=rogueRules(variant);
+    runMapLoading('grove',variant==='extreme'?'hard':'normal',()=>{if(roomBusy())return;loadSelection('grove',variant==='extreme'?'hard':'normal','rogue','normal','spine',rules);setScreen('game');captureCheckpoint();saveProfile();},'rogue',rules);
+  }
+  function rogueCardCandidates(){
+    if(!isRogue())return [];
+    const choices=[];
+    for(const t of state.towers){
+      const paths=COLLECTION_TOWER_PATHS[t.type];
+      if(paths){for(let path=0;path<3;path++)if(Rogue.pathAllowed(t,path,state.rogue.stage)){
+        const tier=(t.paths?.[path]||0)+1,data=paths[path].tiers[tier-1];
+        choices.push({id:t.id+':path:'+path+':'+tier,unit:t.id,kind:'path',path,tier,name:data.name,text:data.description});
+      }}else if(t.type!=='mister'&&(t.level||1)<Rogue.maxLevel(state.rogue.stage))choices.push({id:t.id+':level:'+((t.level||1)+1),unit:t.id,kind:'level',tier:(t.level||1)+1,name:$t('Evolução de unidade'),text:$t('Aumenta um nível deste gatinho sem gastar salmões.')});
+      const stats=towerStats(t);
+      if(state.rogue.stage>=1&&!t.rogueAdapt&&stats.damage>0&&(!stats.detectsCamo||!stats.breaksArmor))choices.push({id:t.id+':adapt',unit:t.id,kind:'adapt',name:$t('Olhar de Cerco'),text:$t('Este gatinho passa a enxergar camuflados e romper blindagens.')});
+    }
+    return choices;
+  }
+  function ensureRogueDraft(){
+    const r=state.rogue,candidates=rogueCardCandidates();
+    if(!r?.pendingCards||!candidates.length)return [];
+    if(r.draft?.length&&r.draft.every(c=>candidates.some(valid=>valid.id===c.id))){r.draft=r.draft.map(c=>candidates.find(valid=>valid.id===c.id));return r.draft;}
+    const upgrades=candidates.filter(c=>c.kind!=='adapt');r.draft=Rogue.shuffle(r,upgrades).slice(0,3);
+    const continuations=upgrades.filter(c=>c.kind==='path'&&c.tier>1||c.kind==='level'&&c.tier>2),highest=Math.max(0,...continuations.map(c=>c.tier));
+    const continuation=Rogue.shuffle(r,continuations.filter(c=>c.tier===highest))[0];
+    if(continuation&&!r.draft.some(c=>c.id===continuation.id))r.draft=[continuation,...r.draft.slice(0,2)];
+    if(r.stage>=1&&state.towers.filter(t=>{const st=towerStats(t);return st.damage>0&&st.detectsCamo&&st.breaksArmor;}).length<(currentMap().paths?.length||1)){
+      const score=c=>{const st=towerStats(state.towers.find(t=>t.id===c.unit));return (st.damage||0)/Math.max(.1,st.rate||1)*(st.fullAoe?3:st.splash?2:1);};
+      const adapt=candidates.filter(c=>c.kind==='adapt').sort((a,b)=>score(b)-score(a))[0];if(adapt&&!r.draft.some(c=>c.id===adapt.id))r.draft=[adapt,...r.draft.slice(0,2)];
+    }
+    if(!r.draft.length)r.draft=Rogue.shuffle(r,candidates.filter(c=>c.kind==='adapt')).slice(0,3);
+    captureCheckpoint();saveProfile(false);return r.draft;
+  }
+  function openRogueDraft(){
+    if(!isRogue()||state.waveActive||state.enemies.length||state.spawn.length||state.completed||state.lives<=0)return;
+    if(state.rogue.awaiting){openRogueStage();return;}
+    const choices=ensureRogueDraft();rogueCardSelection='';
+    if(!rogueModalOpen){roguePauseBefore=state.paused;state.paused=true;rogueModalOpen=true;}
+    $('#rogue-modal-kicker').textContent=$t('ESCOLHA SEU CAMINHO');$('#rogue-modal-title').textContent=$t('Cartas de aprimoramento');
+    $('#rogue-modal-text').textContent=choices.length?$t('Escolha uma melhoria para uma unidade. As outras opções são descartadas.')+' · '+state.rogue.pendingCards+' '+$t('cartas disponíveis'):state.rogue.pendingCards?$t('Posicione seus gatos. Se todos já atingiram o limite da etapa, as cartas ficam guardadas para o próximo mapa.'):$t('Estoure balões para conquistar a próxima carta.');
+    $('#rogue-draft').innerHTML=choices.map(c=>{const t=state.towers.find(t=>t.id===c.unit);return '<button type="button" data-rogue-card="'+EventRules.escape(c.id)+'" aria-pressed="false">'+catPortrait(catSkinArt(t.type),types[t.type].icon)+'<small>'+types[t.type].name+(c.tier?' · '+(c.kind==='path'?'T':'Nv. ')+c.tier:'')+'</small><b>'+c.name+'</b><span>'+c.text+'</span></button>';}).join('');
+    $('#rogue-modal-close').hidden=false;$('#rogue-modal-action').textContent=$t('Aplicar carta');$('#rogue-modal-action').disabled=true;
+    showGameModal('#rogue-modal');$('#rogue-modal-close').focus();
+  }
+  function closeRogueModal(resume=true){
+    if(!rogueModalOpen)return false;hideGameModal('#rogue-modal');rogueModalOpen=false;if(resume)state.paused=roguePauseBefore;rogueCardSelection='';return true;
+  }
+  function applyRogueCard(id){
+    if(!isRogue()||!state.rogue.pendingCards||state.waveActive||state.enemies.length||state.spawn.length||state.rogue.awaiting)return false;
+    const card=state.rogue.draft?.find(c=>c.id===id),valid=rogueCardCandidates().find(c=>c.id===id);if(!card||!valid)return false;
+    const t=state.towers.find(t=>t.id===card.unit),before=JSON.stringify([t.paths,t.level,t.rogueAdapt]),selected=state.selectedTower;
+    rogueCardApplying=true;state.selectedTower=t.id;
+    try{
+      if(card.kind==='adapt')t.rogueAdapt=true;
+      else if(card.kind==='level')upgradeTower();
+      else({dart:upgradeDartPath,sniper:upgradeSniperPath,frost:upgradeFrostPath,vine:upgradeVinePath,burst:upgradeBurstPath,ninja:upgradeNinjaPath,laser:upgradeLaserPath,wizard:upgradeWizardPath,electric:upgradeElectricPath,celestial:upgradeCelestialPath,litter:upgradeLitterPath})[t.type](card.path);
+    }finally{rogueCardApplying=false;state.selectedTower=selected;}
+    if(before===JSON.stringify([t.paths,t.level,t.rogueAdapt]))return false;
+    state.rogue.pendingCards--;state.rogue.draft=null;captureCheckpoint();saveProfile();
+    if(state.rogue.pendingCards&&rogueCardCandidates().length)openRogueDraft();else closeRogueModal(true);
+    updateStats();updateUpgradePanel();return true;
+  }
+  function openRogueStage(){
+    if(!isRogue()||!state.rogue.awaiting)return;
+    if(!rogueModalOpen){roguePauseBefore=state.paused;rogueModalOpen=true;}state.paused=true;
+    const r=state.rogue,relic=Rogue.relics[r.stage];
+    $('#rogue-modal-kicker').textContent=$t('ETAPA CONCLUÍDA');$('#rogue-modal-title').textContent=maps[state.map].name+' ✓';
+    $('#rogue-modal-text').textContent=$t('Vidas')+': '+state.lives+' · '+$t('salmões')+': '+Math.floor(state.money)+' · '+$t('Próximo mapa')+': '+maps[Rogue.maps[r.stage+1]].name+'. '+$t('Sua equipe e aprimoramentos seguem na viagem. Reposicione os gatos sem custo.');
+    $('#rogue-draft').innerHTML='<article class="relic-card"><span>'+Visuals.icon(relic.icon)+'</span><h4>'+$t(relic.name)+'</h4><p>'+$t(relic.description)+'</p><small>'+$t(r.variant==='extreme'?'Relíquia conquistada para a campanha!':'Conquiste esta relíquia vencendo a etapa na Extrema.')+'</small></article>';
+    $('#rogue-modal-close').hidden=true;$('#rogue-modal-action').disabled=false;$('#rogue-modal-action').textContent=$t('Seguir para o próximo mapa');
+    showGameModal('#rogue-modal');$('#rogue-modal-action').focus();
+  }
+  function advanceRogueStage(){
+    if(!isRogue()||!state.rogue.awaiting||state.rogue.stage>=3)return false;
+    closeRogueModal(false);const r=state.rogue;r.reserve=structuredClone(state.towers);r.stage++;r.awaiting=false;r.pendingCards+=r.stage>=2?2:1;r.draft=null;
+    state.map=Rogue.maps[r.stage];scenario=rogueRules(r.variant,r.stage);state.wave=0;state.lastClearedWave=0;state.lastFarmPaidWave=0;state.missionSettledWave=0;
+    state.towers=[];state.enemies=[];state.spawn=[];state.shots=[];state.shadowBloons=[];state.airstrikes=[];state.bombs=[];state.pulses=[];state.lightning=[];state.floatTexts=[];state.impactFx=[];state.muzzleFx=[];
+    state.selected=null;state.selectedTower=null;state.repositionTower=null;state.paused=false;state.pendingClearCash=0;state.pendingWaveXp=0;
+    configurePath();playMusicTheme(state.map);captureCheckpoint();saveProfile();renderUnlocks();updateStats();setMsg($t('Reposicione sua equipe da reserva antes de iniciar.'));return true;
+  }
+  function completeRogueStage(){
+    const r=state.rogue;if(!r||r.awaiting||state.rewardGranted)return;
+    if(r.variant==='extreme')Rogue.unlock(profile.rogue,r.stage);
+    if(r.stage<3){r.awaiting=true;captureCheckpoint();saveProfile();updateStats();openRogueStage();return;}
+    state.rewardGranted=true;state.completed=true;clearCheckpoint();const reward=Rogue.finish(profile.rogue,state.matchId,r.variant);
+    if(reward){profile.coins+=reward.coins;grantXp(reward.xp);}saveProfile();updateStats();showResult(true,reward||{});
+  }
+  function placeRogueReserve(id,x,y){
+    if(!isRogue()||state.waveActive||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>W||y<0||y>H)return false;
+    const index=state.rogue.reserve.findIndex(t=>t.id===id);if(index<0)return false;
+    if(distPath(x,y)<43||obstacleAt(x,y,24)||state.towers.some(t=>Math.hypot(t.x-x,t.y-y)<46)){setMsg($t('Escolha um local livre, fora do caminho.'));return false;}
+    const unit=state.rogue.reserve.splice(index,1)[0];Object.assign(unit,{x,y,cool:0,elevated:Boolean(perchAt(x,y))});state.towers.push(unit);cancelPlacement(true);captureCheckpoint();saveProfile(false);renderUnlocks();updateStats();return true;
+  }
+  function renderRogueHud(){
+    const hud=$('#rogue-hud'),bench=$('#rogue-reserve');hud.hidden=bench.hidden=!isRogue();document.body.dataset.run=isRogue()?'rogue':'';if(!isRogue())return;
+    const r=state.rogue;$('#rogue-stage-label').textContent=$t('Etapa')+' '+(r.stage+1)+'/4 · '+$t(r.variant==='extreme'?'Extrema':'Normal');
+    $('#rogue-card-progress').textContent=Math.floor(r.layers)+'/'+Rogue.nextCard(r)+' '+$t('camadas')+' · '+r.pendingCards+' '+$t('cartas');
+    $('#rogue-open-cards').disabled=state.waveActive;$('#rogue-open-cards').textContent=$t('Cartas')+' '+r.pendingCards;
+    const key=JSON.stringify([r.reserve.map(t=>t.id),state.selected]);
+    if(key!==rogueRenderKey){rogueRenderKey=key;bench.innerHTML=r.reserve.length?'<small>'+$t('RESERVA · GRÁTIS')+'</small>'+r.reserve.map(t=>'<button type="button" data-rogue-reserve="'+t.id+'">'+catPortrait(catSkinArt(t.type),types[t.type].icon)+'<span>'+types[t.type].name+'</span></button>').join(''):'';}
+    const box=$('#td-mystery-box');box.disabled=state.towers.length+r.reserve.length>=6;box.title=$t('Sortear novo gatinho · 200 salmões');
+  }
+  function relicIncome(value,round){return Math.max(0,Math.round(value*(isRogue()?.75:Rogue.fortuneMultiplier(state.relics,round))));}
+  function relicDps(){const list=state.towers.map(t=>towerStats(t));if(state.hero)list.push(heroStats(state.hero));return Rogue.teamDps(list)*(effectActive('focus')?2:1)*(effectActive('frenzy')?2:1)*(state.relics.spear>0?2:1);}
+  function activateRelic(id,confirmed=false){
+    const r=state.relics;
+    if(state.mode!=='campaign'||scenario||lanGuest()||state.connectionPaused||lan?.recovering||state.completed||state.lives<=0||!r.ids.includes(id))return false;
+    if(id==='fortune'){
+      if(state.waveActive||state.enemies.length||state.spawn.length||r.fortuneWaves.length>=2||state.wave>=matchRounds()||r.fortuneWaves.includes(state.wave+1))return false;
+      r.fortuneWaves.push(state.wave+1);captureCheckpoint();saveProfile(false);setMsg($t('Fortuna preparada para a próxima rodada.'));
+    }else{
+      if(!state.waveActive||!state.enemies.some(e=>!e.dead)&&!state.spawn.length)return false;
+      if(id==='spear'){if(r.spearCooldown>0)return false;r.spear=10;r.spearCooldown=180;}
+      if(id==='domain'){if(r.domainUsed)return false;r.domainUsed=true;r.domain=15;}
+      if(id==='sacrifice'){
+        if(r.sacrificeUsed||!state.towers.length&&!state.hero||!state.enemies.some(e=>!e.dead))return false;
+        if(!confirmed){sacrificePauseBefore=state.paused;if(!lan?.connected)state.paused=true;sacrificeOpen=true;$('#relic-confirm-text').textContent=$t('Todos os gatos e o herói serão consumidos sem reembolso.')+' '+$t('Dano para cada inimigo presente')+': '+Math.round(relicDps()*10)+'. '+(lan?.connected?$t('Isso afeta a equipe inteira.'):'');showGameModal('#relic-confirm-modal');$('#relic-confirm-cancel').focus();return false;}
+        const amount=relicDps()*10;r.sacrificeUsed=true;
+        state.soldTowers.push(...state.towers.map(t=>({...t,sacrificed:true})));if(state.hero)state.soldTowers.push({...state.hero,type:'hero:'+state.hero.type,sacrificed:true});
+        state.towers=[];state.hero=null;state.shots=[];state.bombs=[];state.airstrikes=[];state.shadowBloons=[];state.selectedTower=null;state.selectedHero=false;
+        for(const enemy of [...state.enemies])if(!enemy.dead)damageEnemy(enemy,amount,{sourceType:'relic',breaksArmor:true,detectsCamo:true,universalPop:true});
+        state.pulses.push({x:W/2,y:H/2,range:Math.max(W,H),life:1,maxLife:1,color:'#e8bd8b'});canvas.classList.remove('relic-sacrifice-flash');void canvas.offsetWidth;canvas.classList.add('relic-sacrifice-flash');renderUnlocks();updateUpgradePanel();
+      }
+    }
+    sfx('ui');updateStats();broadcastLanSnapshot(true);return true;
+  }
+  function closeSacrifice(resume=true){if(!sacrificeOpen)return false;sacrificeOpen=false;hideGameModal('#relic-confirm-modal');if(resume&&!lan?.connected)state.paused=sacrificePauseBefore;return true;}
+  function renderRelics(){
+    const root=$('#td-relics'),r=state.relics;root.hidden=state.mode!=='campaign'||Boolean(scenario)||!r.ids.length;if(root.hidden)return;
+    const busy=state.waveActive&&(state.enemies.length+state.spawn.length>0),guest=lanGuest();
+    const key=JSON.stringify([r.ids,r.fortuneWaves,r.domainUsed,r.sacrificeUsed,Math.ceil(r.spear),Math.ceil(r.spearCooldown),Math.ceil(r.domain),busy,guest,state.wave,state.completed,state.connectionPaused,Boolean(state.towers.length||state.hero)]);if(key===relicRenderKey)return;relicRenderKey=key;
+    if(root.__loadout!==r.ids.join(',')){root.__loadout=r.ids.join(',');root.innerHTML=r.ids.map(id=>'<button type="button" data-activate-relic="'+id+'">'+Visuals.icon(Rogue.relics.find(r=>r.id===id).icon)+'<small></small></button>').join('');}
+    for(const id of r.ids){const def=Rogue.relics.find(r=>r.id===id);let disabled=guest||state.completed||state.lives<=0||state.connectionPaused,status='';
+      if(id==='fortune'){status=(2-r.fortuneWaves.length)+'/2';disabled=disabled||busy||r.fortuneWaves.length>=2||r.fortuneWaves.includes(state.wave+1)||state.wave>=matchRounds();if(r.fortuneWaves.includes(state.wave+1))status=$t('Pronta');}
+      if(id==='spear'){status=r.spear>0?Math.ceil(r.spear)+'s':r.spearCooldown>0?Math.ceil(r.spearCooldown)+'s':$t('Pronta');disabled=disabled||!busy||r.spearCooldown>0;}
+      if(id==='domain'){status=r.domain>0?Math.ceil(r.domain)+'s':r.domainUsed?'0/1':'1/1';disabled=disabled||!busy||r.domainUsed;}
+      if(id==='sacrifice'){status=r.sacrificeUsed?'0/1':'1/1';disabled=disabled||!busy||r.sacrificeUsed||!state.towers.length&&!state.hero;}
+      const button=root.querySelector('[data-activate-relic="'+id+'"]');button.disabled=Boolean(disabled);button.classList.toggle('active',Boolean(id==='spear'&&r.spear>0||id==='domain'&&r.domain>0));button.setAttribute('aria-label',$t(def.name)+' · '+status);button.title=$t(def.name)+': '+$t(def.description)+(guest?' · '+$t('O anfitrião ativa as relíquias.'):'');const small=button.querySelector('small');if(small.textContent!==status)small.textContent=status;
+    }
   }
   function marketReason(){
     return Fieldwork.marketAvailability({mode:state.mode,scenario:Boolean(scenario),wave:state.wave,rounds:matchRounds(),
@@ -4735,6 +4951,7 @@ function initPersonalTd(){
   }
   function openPauseMenu(){
     if(state.completed||state.lives<=0)return;
+    closeRogueModal(true);closeSacrifice(true);
     closeMarket(true,false);
     hideMatchTutorialOverlay();
     state.menuOpen=true;state.paused=true;syncVolumeUi();
@@ -4786,6 +5003,7 @@ function initPersonalTd(){
     return null;
   }
   function showResult(victory,details={}){
+    closeRogueModal(false);closeSacrifice(false);
     closeMarket(false,false);
     hideMatchTutorialOverlay();
     state.paused=true;state.menuOpen=false;hideGameModal('#pause-menu');
@@ -4816,6 +5034,13 @@ function initPersonalTd(){
     const earnedCans=state.progressAwards.reduce((sum,reward)=>sum+(reward.cans||0),0);
     if(earnedCans&&$('#result-summary'))$('#result-summary').insertAdjacentHTML('beforeend','<span>🥫 +'+earnedCans+' latas recebidas nesta partida</span>'+(raid&&victory?'<span>◈ '+(state.eventBossId==='eclipse'?'Conquistas do Eclipse liberadas':state.eventVariant==='insane'?'Lenda Abissal':state.eventVariant==='easy'?'Primeira Maré':'Guardião da Maré')+' · veja o Perfil</span>':''));
     renderMatchReport(victory,details.objectiveAwards||[]);
+    if(isRogue()){
+      $('#result-kicker').textContent=$t('EXPEDIÇÃO ROGUELIKE');
+      $('#result-text').textContent=$t(state.rogue.variant==='extreme'?'Extrema':'Normal')+' · '+$t('Etapa')+' '+(state.rogue.stage+1)+'/4 · '+maps[state.map].name;
+      $('#result-summary').innerHTML='<span>'+(victory?'4/4 '+$t('etapas concluídas'):$t('Rodada')+' '+state.wave+'/6')+'</span><span>'+state.rogue.cardsEarned+' '+$t('cartas conquistadas')+'</span><span>'+Visuals.icon('coin')+' +'+(details.coins||0)+'</span><span>XP +'+(details.xp||0)+'</span>';
+      if(state.rogue.variant==='extreme')$('#result-summary').insertAdjacentHTML('beforeend','<span>'+$t('Relíquias conquistadas permanecem na sua coleção.')+'</span>');
+      $('#result-next').hidden=true;
+    }
     const nextBtn=$('#result-next');if(nextBtn){nextBtn.hidden=!next;nextBtn.textContent=next?`${next.label} →`:$t('Próxima fase →');nextBtn.dataset.nextMap=next?next.map:'';nextBtn.dataset.nextDifficulty=next?next.difficulty:'';}
     if($('#result-retry'))$('#result-retry').textContent=victory?$t('↻ Jogar novamente'):$t('↻ Tentar novamente');
     showGameModal('#result-screen');
@@ -4886,6 +5111,7 @@ function initPersonalTd(){
   }
 
   function earlyWaveEconomyMultiplier(round=state.wave){
+    if(isRogue())return 1;
     return state.difficulty!=='easy'&&round>=1&&round<=5 ? .80 : 1;
   }
 
@@ -5621,6 +5847,7 @@ function initPersonalTd(){
     st.sourceTowerId=t.id;
     st.sourceType=t.type;
     if(t.type==='mister'){st.damage=t.misterQuit?0:1;st.range=5;st.rate=1;st.detectsCamo=false;st.breaksArmor=false;st.misterQuit=Boolean(t.misterQuit);}
+    if(isRogue()&&t.rogueAdapt){st.detectsCamo=true;st.breaksArmor=true;}
     return st;
   }
 
@@ -5634,6 +5861,7 @@ function initPersonalTd(){
     let range=st.globalRange?0:(support.range||0)+(observer.range||0)+(hero.range||0);
     let income=(support.salmon||0)+(hero.salmon||0);
     if(effectActive('focus')&&!st.farm&&!st.rootHold)damage+=1;
+    if(state.relics.spear>0&&!st.farm&&!st.rootHold)damage+=1;
     if(effectActive('frenzy')&&!st.farm&&!st.rootHold)attack+=1;
     if((t.masteryBuffTimer||0)>0&&t.type==='ninja')damage+=1;
     if((t.masteryBuffTimer||0)>0&&t.type==='laser')attack+=1;
@@ -5658,8 +5886,9 @@ function initPersonalTd(){
     ctx.restore();
   }
 
-  function upgradePrice(raw){return Math.max(1,Math.round((Number(raw)||0)*GLOBAL_UPGRADE_PRICE_MULTIPLIER));}
+  function upgradePrice(raw){return isRogue()?0:Math.max(1,Math.round((Number(raw)||0)*GLOBAL_UPGRADE_PRICE_MULTIPLIER));}
   function upgradeCost(t){
+    if(isRogue())return 0;
     const base=types[t.type];
     return upgradePrice(base.cost*(.82+(t.level||1)*.56));
   }
@@ -6000,6 +6229,10 @@ function initPersonalTd(){
   }
 
   function updateUpgradePanel(){
+    updateUpgradePanelBase();
+    if(isRogue()){const tree=$('#dart-upgrade-tree');for(const b of tree?.querySelectorAll('button')||[]){b.disabled=true;b.textContent=$t('Evolua pelas cartas');}const b=$('#td-upgrade');if(b){b.disabled=true;b.textContent=$t('Evolua pelas cartas');}}
+  }
+  function updateUpgradePanelBase(){
     const t=selectedTower(),name=$('#td-selected-name'),stats=$('#td-selected-stats'),perf=$('#td-selected-performance'),btn=$('#td-upgrade'),tree=$('#dart-upgrade-tree'),bar=$('#td-upgrade-bar'),dock=$('#td-side-dock'),actions=$('#td-tower-actions'),sellBtn=$('#td-sell'),moveBtn=$('#td-reposition'),abilityBtn=$('#td-mastery-ability');
     if(!name||!stats||!btn)return;
     if(!t){
@@ -6233,6 +6466,7 @@ function initPersonalTd(){
   }
   function baseWaveEnemyCount(round){
     const coopMultiplier=state.matchPlayers>1?2:1;
+    if(isRogue())return Math.round((10+round*5)*(currentMap().enemyDensity||1)*(state.rogue.variant==='extreme'?1.18:1));
     if(scenario)return scenario.weekKey?8+round*2:5+round*2;
     if(isBossEvent()){
       const bossRound=eventRules().bossRounds.includes(round);
@@ -6353,6 +6587,7 @@ function initPersonalTd(){
   }
 
   function updateStats(){
+    renderRogueHud();renderRelics();
     const map=currentMap(),diff=currentDifficulty(),totalRounds=matchRounds(),endless=isInfinite();
     renderHeroHud();renderSynergies();renderEventBossHud();renderBossPreparation();
     if($('#td-lives'))$('#td-lives').textContent=Math.max(0,state.lives);
@@ -6366,8 +6601,8 @@ function initPersonalTd(){
       :isBossEvent()?$T`${map.description} • 👑 Evento diário • ${eventRules().bossRounds.join(" / ")}`:$T`${map.description} • ${diff.name} • estrelas do mapa ${mapStars(state.map)}/3.`;
     if($('#td-exit'))$('#td-exit').title=$t('Abrir menu da partida')+(isObjectiveCampaign()?' · '+$t('Objetivos opcionais'):'');
     renderMarket();
-    if($('#game-map-title'))$('#game-map-title').textContent=scenario?$t(scenario.name):map.name;
-    if($('#game-difficulty-text'))$('#game-difficulty-text').textContent=isRandom()?$t('Caixinha Misteriosa')+' · '+diff.name:scenario?map.name+' · '+$t(scenario.weekKey?'Desafio semanal':'Primeira partida'):isTraining()?$t('🧪 Modo treino') :endless
+    if($('#game-map-title'))$('#game-map-title').textContent=isRogue()?map.name:scenario?$t(scenario.name):map.name;
+    if($('#game-difficulty-text'))$('#game-difficulty-text').textContent=isRogue()?'Roguelike · '+$t(state.rogue.variant==='extreme'?'Extrema':'Normal')+' · '+$t('Etapa')+' '+(state.rogue.stage+1)+'/4':isRandom()?$t('Caixinha Misteriosa')+' · '+diff.name:scenario?map.name+' · '+$t(scenario.weekKey?'Desafio semanal':'Primeira partida'):isTraining()?$t('🧪 Modo treino') :endless
       ?$T`∞ Modo Infinito • ${diff.name} • melhor: rodada ${infiniteBestFor(state.map,state.difficulty)}`
       :isBossEvent()?'👑 '+EventRules.bosses[state.eventBossId].title+' · '+$t(eventRules().name)+' · '+(state.matchPlayers>1?'Equipe LAN/VPN':'Solo'):$T`🏁 Campanha • ${diff.name} • ${profile.maps[state.map].cleared[state.difficulty]?$t('⭐ já concluída'):$t('☆ estrela ainda não conquistada')}`;
     const start=$('#td-start');
@@ -6408,6 +6643,10 @@ function initPersonalTd(){
   }
 
   function reset(){
+    closeRogueModal(false);closeSacrifice(false);rogueRenderKey='';relicRenderKey='';
+    if(scenario?.rogue){state.map=Rogue.maps[0];scenario=rogueRules(scenario.variant);}
+    state.rogue=scenario?.rogue?Rogue.newRun(scenario.variant):null;
+    state.relics=Rogue.newRelics(state.mode==='campaign'&&!scenario?profile.rogue.equipped:[]);
     closeMarket(false,false);state.marketDeals=[];
     hudPaintAt=0;hudPaintKey='';
     const map=currentMap(),diff=currentDifficulty();
@@ -6433,7 +6672,7 @@ function initPersonalTd(){
     $('#power-hotbar').closest('.power-hotbar-wrap').hidden=Boolean(scenario);
     $('.td-hero-slot').hidden=Boolean(scenario)||isRandom();
     $('#match-class-filters').hidden=Boolean(scenario)||isRandom();
-    setMsg(isRandom()?$t('A primeira caixa traz um gatinho de ataque. Gatinhos secretos podem sair durante a partida.'):scenario?(scenario.weekKey?$t('Heróis e poderes ficam fora desta missão.'):$t('Aprenda a posicionar e evoluir gatinhos. Derrube o Mini Dirigível na última rodada.')):isTraining()?$t('Monte sua defesa e selecione os alvos. Use o botão Chamar alvos para começar.'):isInfinite()
+    setMsg(isRogue()?$t('Sorteie seus gatos e use cartas para evoluir. Vidas e equipe seguem pelos quatro mapas.'):isRandom()?$t('A primeira caixa traz um gatinho de ataque. Gatinhos secretos podem sair durante a partida.'):scenario?(scenario.weekKey?$t('Heróis e poderes ficam fora desta missão.'):$t('Aprenda a posicionar e evoluir gatinhos. Derrube o Mini Dirigível na última rodada.')):isTraining()?$t('Monte sua defesa e selecione os alvos. Use o botão Chamar alvos para começar.'):isInfinite()
       ?$T`${map.name} • ∞ Infinito ${diff.name}. Não existe rodada final: a dificuldade sobe continuamente e cada 10 rodadas concluídas rende moedas permanentes.`
       :isBossEvent()
         ?EventRules.bosses[state.eventBossId].name+' · '+$t('Rodadas dos bosses')+': '+eventRules().bossRounds.join(' / ')+'. '+(state.eventBossId==='eclipse'?'Retire a categoria marcada da aura para impedir atordoamento e cura.':'Prepare dano para os quatro escudos.')
@@ -6444,6 +6683,8 @@ function initPersonalTd(){
   }
 
   function loadSelection(mapId,diffId,modeId='campaign',variant=eventVariant,bossId=eventBossId,rules=null){
+    if(modeId==='rogue'&&roomBusy())return false;
+    if(modeId==='rogue'&&!rules)rules=rogueRules(rogueVariant);
     if(!teamModeUnlocked(modeId))return false;
     scenario=rules;
     state.map=mapId in maps?mapId:'grove';
@@ -6486,6 +6727,7 @@ function initPersonalTd(){
   // O teto de cor depende da dificuldade — Fácil nunca manda Rosa/Preto, Difícil manda todas.
   // A rampa vai de 1 na rodada 1 até o teto na última rodada do mapa/dificuldade atual.
   function waveHp(wave,totalRounds=matchRounds()){
+    if(isRogue())return Number((1+(state.rogue.stage*6+wave-1)/23*(state.rogue.variant==='extreme'?3.5:2.5)).toFixed(2));
     if(isInfinite()){
       // No infinito todas as cores acabam aparecendo. Depois da camada Preta,
       // a vida continua crescendo por trás da cor visual para manter a escalada.
@@ -6524,6 +6766,15 @@ function initPersonalTd(){
   }
 
   function enemyKind(round,index){
+    if(isRogue()){
+      const stage=state.rogue.stage;
+      if(stage>=3&&index%10===4)return 'camoArmored';
+      if(stage>=2&&index%6===3)return 'armored';
+      if(stage>=2&&round>=4&&index%13===5)return 'healer';
+      if(stage>=1&&round>=2&&index%7===2)return 'camo';
+      if(stage>=1&&index%11===6)return 'regen';
+      return round>=2&&index%6===1?'fast':'normal';
+    }
     if(scenario===Fieldwork.intro){
       if(round>=5&&index%9===0)return 'armored';
       if(round>=3&&index%5===2)return 'fast';
@@ -6624,9 +6875,9 @@ function initPersonalTd(){
     // Sem multiplicador de mapa/dificuldade nem variação por índice: a cor da camada
     // (Vermelho..Preto) precisa significar sempre a mesma quantidade de tiros.
     const base=waveHp(round)*(elite?1.45:1);
-    const roundSpeed=isInfinite()?Math.min(round,45):round;
+    const roundSpeed=isRogue()?state.rogue.stage*2+round:isInfinite()?Math.min(round,45):round;
     const endlessSpeed=isInfinite()?1+Math.min(.75,Math.max(0,round-20)*.012):1;
-    const baseSpeed=(54+roundSpeed*3.35+(index%5)*2.2)*map.speedMultiplier*diff.speed*endlessSpeed*(scenario?.weekKey ? .90 : 1)*marketModifiers(round).speed;
+    const baseSpeed=(54+roundSpeed*3.35+(index%5)*2.2)*map.speedMultiplier*diff.speed*endlessSpeed*(scenario?.weekKey ? .90 : 1)*marketModifiers(round).speed*(isRogue()&&state.rogue.variant==='extreme'?1.08:1);
     const colors=['#ff7180','#f3bf67','#70caea','#4bd6a0','#c9adff'];
     const color=colors[index%colors.length];
 
@@ -6724,6 +6975,11 @@ function initPersonalTd(){
     setMsg($T`🧪 Alvos de treino: ${trainingTargets[kind]}.`);updateStats();
   }
   function startWave(){
+    if(isRogue()){
+      if(state.rogue.awaiting){openRogueStage();return;}
+      if(state.rogue.reserve.length){setMsg($t('Reposicione sua equipe da reserva antes de iniciar.'));return;}
+      if(state.rogue.pendingCards&&rogueCardCandidates().length){openRogueDraft();return;}
+    }
     if(!modeUnlocked(state.mode))return;
     if(isTraining()){startTrainingTargets();return;}
     if(scenario&&state.waveActive){setMsg($t('Aguarde o fim da rodada atual.'));return;}
@@ -6744,6 +7000,7 @@ function initPersonalTd(){
     const final=!endless&&state.wave===totalRounds,raidBossRound=isBossEvent()&&eventRules().bossRounds.includes(state.wave),count=waveEnemyCount(state.wave);
     const newcomers=Array.from({length:count},(_,i)=>{
       const e=makeEnemy(state.wave,i);
+      if(isRogue()){e.at=i*.23;e.rogueLayers=e.innerHp||e.maxHp;}
       e.path=pickEnemyPath(state.wave,i);
       const at=mapWaveRule(state.wave,i).at;if(Number.isFinite(at))e.at=at;
       return e;
@@ -6754,13 +7011,17 @@ function initPersonalTd(){
     }
     if(raidBossRound||final){
       boss=raidBossRound?makeDailyBoss(state.wave):makeBoss(state.wave);
+      if(isRogue()){
+        const stage=state.rogue.stage;boss.hp=boss.maxHp=[80,180,220,900][stage]*(state.rogue.variant==='extreme'?1.5:1);
+        boss.speed=38*(1+stage*.13)*(state.rogue.variant==='extreme'?1.08:1);boss.reward=120+stage*70;boss.name=$t('Guardião da Travessia')+' '+(stage+1);boss.bossScale=0;
+      }
       boss.path=0;
       boss.at=(newcomers.length?newcomers[newcomers.length-1].at:0)+2.6;
       newcomers.push(boss);
       playMusicTheme('bossFight');
     }
     state.spawn.push(...newcomers);
-    state.pendingClearCash+=Math.round((24+state.wave*5)*diff.waveReward*earlyWaveEconomyMultiplier(state.wave));
+    state.pendingClearCash+=relicIncome(Math.round((24+state.wave*5)*diff.waveReward*earlyWaveEconomyMultiplier(state.wave)),state.wave);
     if(!scenario)state.pendingWaveXp+=Math.round((7+state.wave*.85)*diff.xpMultiplier);
     const armored=newcomers.filter(e=>e.armored).length,camo=newcomers.filter(e=>e.camo).length;
     const fast=newcomers.filter(e=>e.kind==='fast').length,regen=newcomers.filter(e=>e.kind==='regen').length;
@@ -6768,7 +7029,7 @@ function initPersonalTd(){
     const extra=[fast?$T`${fast} rápido(s)`:'',regen?$T`${regen} regenerador(es)`:'',...Object.entries(specialCounts).filter(([,n])=>n).map(([k,n])=>`${SPECIAL_ENEMY_INFO[k].icon} ${n} ${SPECIAL_ENEMY_INFO[k].name}`)].filter(Boolean).join(' • ');
     const roundLabel=endless?`${state.wave}/∞`:`${state.wave}/${totalRounds}`;
     const milestone=endless&&state.wave%10===0?$T` 🪙 MARCO: conclua a rodada ${state.wave} para receber +${infiniteMilestoneReward(state.wave)} moedas permanentes.`:'';
-    const bossNotice=final&&scenario?' '+$t(scenario.weekKey?'Dirigível na última rodada.':'Mini Dirigível na última rodada.'):raidBossRound
+    const bossNotice=final&&isRogue()?' '+boss.name+' · '+boss.hp.toFixed(0)+' HP.':final&&scenario?' '+$t(scenario.weekKey?'Dirigível na última rodada.':'Mini Dirigível na última rodada.'):raidBossRound
       ?' '+(boss.raidBoss==='eclipse'?'🌑':'🦈')+' INVASÃO '+boss.encounter+'/3! '+boss.name+' chegou com '+boss.hp.toFixed(0)+' HP. '+(boss.raidBoss==='eclipse'?'Retire a categoria marcada da aura após o aviso de 3s!':'Rompa os quatro escudos especializados.')
       :final?$T` RODADA FINAL! 👑 ${boss.name} chegou com ${boss.hp.toFixed(0)} HP — 75× a vida do inimigo regular mais resistente e anda a 55% da velocidade-base!`:'';
     sfx((final||raidBossRound)?'boss':'wave');setMsg($T`${overlapping?$t('🚀 Rodada chamada antecipadamente! '):' '}${roundLabel}: ${count} alvos • ${armored} blindado(s) • ${camo} camo${extra?' • '+extra:''}.${miniBoss?$T` MINI BOSS! 👹 ${miniBoss.name} com ${miniBoss.hp.toFixed(0)} HP — 30× o inimigo mais resistente até aqui.`:''}${bossNotice}${milestone}`);
@@ -6778,15 +7039,23 @@ function initPersonalTd(){
   function towerCount(typeId,ownerId=localWalletId()){return state.towers.reduce((sum,t)=>sum+(t.type===typeId&&(!t.owner||t.owner===ownerId)?1:0),0);}
 
   function availableMysteryCats(){
+    if(isRogue()){
+      const party=[...state.towers,...state.rogue.reserve];if(party.length>=6)return [];
+      const attacks=id=>types[id].damage>0&&!types[id].farm&&!types[id].supportOnly&&id!=='mister';
+      const attackers=party.filter(t=>attacks(t.type)).length,supports=party.length-attackers;
+      return Object.keys(types).filter(id=>party.filter(t=>t.type===id).length<matchTowerLimit(id)&&(attackers>=2||attacks(id))&&(supports<1||attacks(id))&&(attackers>=3||!types[id].supportOnly));
+    }
     return Object.entries(types).filter(([id,cat])=>
       (state.unitPlacedThisMatch||id!=='mister'&&cat.damage>0)&&towerCount(id)<matchTowerLimit(id)
     ).map(([id])=>id);
   }
 
   function placeTower(x,y){
+    if(isRogue()&&state.selected?.startsWith('__reserve:'))return placeRogueReserve(Number(state.selected.split(':')[1]),x,y);
+    if(isRogue()&&state.towers.length+state.rogue.reserve.length>=6)return false;
     let typeId=state.selected;
     const mystery=typeId==='__mystery__';
-    if(mystery!==isRandom()||!mystery&&!Object.hasOwn(types,typeId))return false;
+    if(mystery!==isMystery()||!mystery&&!Object.hasOwn(types,typeId))return false;
     if(!mystery){
       const type=types[typeId];
       if(requestLanAction('placeTower',{towerType:typeId,x,y})){cancelPlacement(true);setMsg($T`🐾 Posicionamento de ${type.name} enviado ao anfitrião.`);return true;}
@@ -6807,7 +7076,7 @@ function initPersonalTd(){
     if(mystery){
       const pool=availableMysteryCats();
       if(!pool.length){setMsg($t('Todos os gatinhos elegíveis atingiram o limite.'));return false;}
-      typeId=pool[Math.floor(Math.random()*pool.length)];
+      typeId=pool[Math.floor((isRogue()?Rogue.random(state.rogue):Math.random())*pool.length)];
     }
     const type=types[typeId],limit=matchTowerLimit(typeId);
     state.money-=price;
@@ -6849,6 +7118,7 @@ function initPersonalTd(){
   function towerAt(x,y){return[...state.towers].reverse().find(t=>{const tier=t.type==='dart'?Math.max(0,...dartPaths(t)):t.type==='sniper'?Math.max(0,...sniperPaths(t)):t.type==='frost'?Math.max(0,...frostPaths(t)):t.type==='vine'?Math.max(0,...vinePaths(t)):t.type==='burst'?Math.max(0,...burstPaths(t)):t.type==='ninja'?Math.max(0,...ninjaPaths(t)):t.type==='laser'?Math.max(0,...laserPaths(t)):t.type==='wizard'?Math.max(0,...wizardPaths(t)):t.type==='electric'?Math.max(0,...electricPaths(t)):t.type==='celestial'?Math.max(0,...celestialPaths(t)):t.type==='litter'?Math.max(0,...litterPaths(t)):Math.max(0,(t.level||1)-1);return Math.hypot(t.x-x,t.y-y)<=24+tier*2;})||null;}
 
   function upgradeDartPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='dart'){setMsg($t('Selecione um Gatinho Dardo para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6867,6 +7137,7 @@ function initPersonalTd(){
   }
 
   function upgradeSniperPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='sniper'){setMsg($t('Selecione um Gato Sniper para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6886,6 +7157,7 @@ function initPersonalTd(){
   }
 
   function upgradeFrostPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='frost'){setMsg($t('Selecione um Gato Gelinho para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6903,6 +7175,7 @@ function initPersonalTd(){
   }
 
   function upgradeVinePath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='vine'){setMsg($t('Selecione um Gato Cipó para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6920,6 +7193,7 @@ function initPersonalTd(){
   }
 
   function upgradeBurstPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='burst'){setMsg($t('Selecione um Gato Bombinha para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6938,6 +7212,7 @@ function initPersonalTd(){
   }
 
   function upgradeNinjaPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='ninja'){setMsg($t('Selecione um Gato Ninja para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6956,6 +7231,7 @@ function initPersonalTd(){
   }
 
   function upgradeLaserPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='laser'){setMsg($t('Selecione um Gato Laser para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6974,6 +7250,7 @@ function initPersonalTd(){
   }
 
   function upgradeWizardPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='wizard'){setMsg($t('Selecione um Gato Mago para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -6992,6 +7269,7 @@ function initPersonalTd(){
   }
 
   function upgradeElectricPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='electric'){setMsg($t('Selecione um Gato Volts para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -7010,6 +7288,7 @@ function initPersonalTd(){
   }
 
   function upgradeCelestialPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t||t.type!=='celestial'){setMsg($t('Selecione um Gato Celestial para usar os caminhos de upgrade.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -7027,6 +7306,7 @@ function initPersonalTd(){
   }
 
   function upgradeLitterPath(pathIndex){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();if(!t||t.type!=='litter'){setMsg($t('Selecione a Caixinha de Areia para usar os caminhos de suporte.'));return;}
     if(requestLanAction('upgradePath',{towerId:t.id,path:pathIndex})){setMsg($t('🐾 Upgrade de suporte solicitado ao anfitrião.'));return;}
     if(pathIndex<0||pathIndex>=LITTER_PATHS.length)return;const p=litterPaths(t),current=p[pathIndex],lock=litterPathLockReason(t,pathIndex);
@@ -7038,6 +7318,7 @@ function initPersonalTd(){
   }
 
   function upgradeTower(){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
     const t=selectedTower();
     if(!t){setMsg($t('Clique primeiro em um gatinho já posicionado.'));return;}
     if(requestLanAction('upgrade',{towerId:t.id})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
@@ -7414,7 +7695,7 @@ function initPersonalTd(){
     enemy.justUnarmored=performance.now()/1000+.55;
     sfx('armorbreak');
     if(armorReward>0){
-      const earned=Math.max(1,Math.round(armorReward*rewardMultiplier));addWallet(ownerId,earned);
+      const earned=relicIncome(Math.max(1,Math.round(armorReward*rewardMultiplier)),enemy.round);addWallet(ownerId,earned);
       const p=pointAt(enemy.d,enemy.path);
       spawnFloatText(p.x,p.y-14,`🐟 +${earned}`,'#9fe0ff');
     }
@@ -7535,7 +7816,7 @@ function initPersonalTd(){
     const source=typeof sourceRef==='string'?types[sourceRef]:(sourceRef||{});
     if(enemy.camo&&!enemy.revealed&&!source.detectsCamo)return false;
 
-    let dealt=Math.max(0,Number(amount)||0);
+    let dealt=Math.max(0,Number(amount)||0)*(state.relics.spear>0&&source.sourceType!=='relic'?2:1);
     const sourceTower=Number.isFinite(source.sourceTowerId)?state.towers.find(t=>t.id===source.sourceTowerId)||(state.soldTowers||[]).find(t=>t.id===source.sourceTowerId):null;
     const sourceHero=source.isHeroSource?state.hero:null;
     const rewardOwner=sourceTower?.owner||sourceHero?.owner||'host';
@@ -7554,13 +7835,14 @@ function initPersonalTd(){
       return true;
     }
 
+    if(source.sourceType==='relic'&&(enemy.divineShield||0)>0){enemy.divineShield=0;enemy.angelSlowFactor=1;}
     if((enemy.divineShield||0)>0){
       enemy.divineShield=0;enemy.angelSlowFactor=1;
       const p=pointAt(enemy.d,enemy.path);spawnFloatText(p.x,p.y-28,$t('🛡 BLOQUEADO'),'#fff1a6');
       state.pulses.push({x:p.x,y:p.y,range:34,life:.34,maxLife:.34,color:'#f4efc7'});
       return false;
     }
-    if(enemy.kind==='jester'&&dealt>0){
+    if(enemy.kind==='jester'&&dealt>0&&source.sourceType!=='relic'){
       const cap=enemy.moneyPenaltyCap||500,penalty=Math.min(cap,Math.max(1,Math.ceil(dealt))),lost=Math.min(walletAmount(rewardOwner),penalty);
       addWallet(rewardOwner,-lost);
       const p=pointAt(enemy.d,enemy.path);spawnFloatText(p.x,p.y-32,`🃏 -🐟 ${lost}`,'#ff8fbf');
@@ -7569,6 +7851,10 @@ function initPersonalTd(){
 
     if(enemy.armored){
       if(!source.breaksArmor)return false;
+      if(source.sourceType==='relic'){
+        const armor=Math.max(0,enemy.armorHp||0);enemy.armorHp-=dealt;enemy.hp=Math.max(0,enemy.armorHp);
+        if(enemy.armorHp<=0){breakArmor(enemy,rewardOwner,1);if(dealt>armor)return damageEnemy(enemy,dealt-armor,sourceRef);}return true;
+      }
       const beforeArmor=Math.max(0,enemy.armorHp||0),actual=Math.min(beforeArmor,dealt);
       enemy.armorHp-=dealt;enemy.hp=Math.max(0,enemy.armorHp);
       if(sourceTower){sourceTower.damageDealt=(sourceTower.damageDealt||0)+actual;recordMastery(sourceTower.type,'damage',actual);}if(sourceHero)sourceHero.damageDealt=(sourceHero.damageDealt||0)+actual;
@@ -7599,6 +7885,7 @@ function initPersonalTd(){
       const feared=(enemy.fearTimer||0)>0,fearSource=enemy.fearSource;
       enemy.dead=true;
       if(enemy.kind!=='boss'){
+        if(isRogue())Rogue.credit(state.rogue,enemy.rogueLayers||enemy.maxHp||1);
         countMission('pops');
         if(enemy.camo||enemy.wasCamo)countMission('camo');
       }else if(!enemy.miniBoss)countMission('boss');
@@ -7609,7 +7896,7 @@ function initPersonalTd(){
       if(enemy.kind==='boss'){
         sfx('boss');
         playMusicTheme(state.map);
-        const earned=Math.max(1,Math.round(enemy.reward*(source.popRewardMultiplier||1)));addWallet(rewardOwner,earned);
+        const earned=relicIncome(Math.max(1,Math.round(enemy.reward*(source.popRewardMultiplier||1))),enemy.round);addWallet(rewardOwner,earned);
         const cans=enemy.eventBoss?(eventRules().cans[enemy.encounter-1]||0):enemy.miniBoss?0:1;
         const bonusCoins=Math.round(20*currentDifficulty().coinMultiplier);
         const reward={key:'boss-'+enemy.id,cans,bossKill:Boolean(enemy.eventBoss&&enemy.raidBoss!=='eclipse'),eclipseKill:enemy.raidBoss==='eclipse'};
@@ -7626,7 +7913,7 @@ function initPersonalTd(){
         }
       }else{
         sfx('pop');
-        const earned=Math.max(1,Math.round(enemy.reward*(source.popRewardMultiplier||1)));addWallet(rewardOwner,earned);
+        const earned=relicIncome(Math.max(1,Math.round(enemy.reward*(source.popRewardMultiplier||1))),enemy.round);addWallet(rewardOwner,earned);
         spawnFloatText(p.x,p.y-14,`🐟 +${earned}`,enemy.elite?'#ffd36b':'#ffe89a');
       }
     }
@@ -7650,23 +7937,23 @@ function initPersonalTd(){
       if(state.hero)grantHeroXp(38+next*4);
       const farms=state.towers.filter(t=>types[t.type]?.farm&&!t.eclipseStunned);
       let cash=0;const cashByOwner={};
-      const credit=(owner,amount)=>{const id=owner||'host';cash+=amount;cashByOwner[id]=(cashByOwner[id]||0)+amount;};
+      const credit=(owner,amount,scale=true)=>{if(scale)amount=relicIncome(amount,next);const id=owner||'host';cash+=amount;cashByOwner[id]=(cashByOwner[id]||0)+amount;return amount;};
       const merchantBoost=state.hero?.type==='merchant'&&(state.hero.farmBoostWaves||0)>0;
       for(const farm of farms){
         let income=towerStats(farm).farmIncome||0;
         if(merchantBoost)income=Math.round(income*2);
-        credit(farm.owner,income);
+        income=credit(farm.owner,income);
         farm.incomeGenerated=(farm.incomeGenerated||0)+income;recordMastery(farm.type,'income',income);
         spawnFloatText(farm.x,farm.y-28,`🎣 +🐟 ${income}`,'#ffcf8a');
       }
       if(state.hero?.type==='merchant'){
-        const hIncome=heroStats(state.hero).farmIncome||0;credit(state.hero.owner,hIncome);state.hero.incomeGenerated=(state.hero.incomeGenerated||0)+hIncome;
+        const hIncome=credit(state.hero.owner,heroStats(state.hero).farmIncome||0);state.hero.incomeGenerated=(state.hero.incomeGenerated||0)+hIncome;
         spawnFloatText(state.hero.x,state.hero.y-30,`🐟 +${hIncome}`,HEROES.merchant.color);
         if(merchantBoost)state.hero.farmBoostWaves=Math.max(0,(state.hero.farmBoostWaves||0)-1);
       }
       if(cash>0&&synergyActive('fishMarket')&&next%5===0){
         const festival=Math.max(1,Math.round(cash*.35));
-        const baseCash=Math.max(1,cash);for(const [owner,amount] of Object.entries({...cashByOwner}))credit(owner,Math.round(festival*(amount/baseCash)));
+        const baseCash=Math.max(1,cash);for(const [owner,amount] of Object.entries({...cashByOwner}))credit(owner,Math.round(festival*(amount/baseCash)),false);
         const fx=state.hero||farms[0];if(fx)spawnFloatText(fx.x,fx.y-52,`🎣🐟 FESTIVAL +${festival}`,'#ffe0a1');
         setMsg($T`🎣🐟 Mercado de Peixes: Festival do Salmão! +${festival} salmões de renda extra na rodada ${next}.`);
       }
@@ -7707,6 +7994,7 @@ function initPersonalTd(){
   function isObjectiveCampaign(){return state.mode==='campaign'&&!scenario&&state.matchPlayers===1&&!roomBusy();}
   function objectiveStats(){return Fieldwork.mapObjectiveStats(state.towers,state.soldTowers,state.hero);}
   function completeMap(){
+    if(isRogue()){completeRogueStage();return;}
     if(state.rewardGranted)return;
     state.rewardGranted=true;state.completed=true;state.waveActive=false;
     if(scenario){
@@ -7764,6 +8052,7 @@ function initPersonalTd(){
 
   function applyEclipseAuras(dt){
     for(const unit of state.towers)unit.eclipseStunned=false;
+    if(state.relics.domain>0)return;
     for(const boss of state.enemies){
       if(boss.dead||boss.raidBoss!=='eclipse')continue;
       const result=EventRules.aura(boss,state.towers,dt,pointAt);
@@ -7841,23 +8130,37 @@ function initPersonalTd(){
     }).join('')+'</section>');
   }
 
+  function tickEnemyBurn(e,dt){
+      if(e.burn&&e.burn.ticks>0&&!e.dead){
+        e.burn.timer-=dt;
+        while(e.burn&&e.burn.timer<=0&&e.burn.ticks>0&&!e.dead){
+          e.burn.timer+=e.burn.interval;e.burn.ticks--;
+          damageEnemy(e,e.burn.damage,e.burn.source);
+          if(!e.dead){const bp=pointAt(e.d,e.path);spawnFloatText(bp.x,bp.y-20,'🔥 -1','#ff8b63');}
+        }
+        if(e.burn&&e.burn.ticks<=0)e.burn=null;
+      }
+  }
+
   function update(dt,now){
     updateParticles(dt);
     if(state.paused||state.connectionPaused||state.lives<=0||state.completed)return;
+    const frozen=state.relics.domain>0;Rogue.tickRelics(state.relics,dt,state.waveActive);
 
     for(const id of['frenzy','focus','blizzard'])state.effects[id]=Math.max(0,state.effects[id]-dt);
     state.powerUiClock+=dt;
     if(state.powerUiClock>=.12){state.powerUiClock=0;renderHotbar();renderEffects();if(state.selectedTower)updateUpgradePanel();}
 
-    state.spawn.forEach(s=>s.at-=dt);
-    const ready=state.spawn.filter(s=>s.at<=0);
-    state.spawn=state.spawn.filter(s=>s.at>0);
+    state.spawn.forEach(s=>s.at-=frozen?0:dt);
+    const ready=frozen?[]:state.spawn.filter(s=>s.at<=0);
+    if(!frozen)state.spawn=state.spawn.filter(s=>s.at>0);
     ready.forEach(s=>state.enemies.push({...s,id:state.nextEnemyId++}));
     if(ready.length&&!isTraining()&&Fieldwork.discover(profile.discoveries,ready))saveProfile();
 
     updateCamoReveals();
 
     state.enemies.forEach(e=>{
+      if(frozen){tickEnemyBurn(e,dt);return;}
       e.slowTimer=Math.max(0,(e.slowTimer||0)-dt);
       if(e.slowTimer<=0)e.slowFactor=1;
       e.rootTimer=Math.max(0,(e.rootTimer||0)-dt);
@@ -7873,15 +8176,7 @@ function initPersonalTd(){
       e.alchemyStageTimer=Math.max(0,(e.alchemyStageTimer||0)-dt);
       if(e.alchemyStageTimer<=0&&e.alchemyStage){e.alchemyStage=0;e.plasmaCatalystHits=0;}
       if(e.eventBoss)e.blockedFxTimer=Math.max(0,(e.blockedFxTimer||0)-dt);
-      if(e.burn&&e.burn.ticks>0&&!e.dead){
-        e.burn.timer-=dt;
-        while(e.burn&&e.burn.timer<=0&&e.burn.ticks>0&&!e.dead){
-          e.burn.timer+=e.burn.interval;e.burn.ticks--;
-          damageEnemy(e,e.burn.damage,e.burn.source);
-          if(!e.dead){const bp=pointAt(e.d,e.path);spawnFloatText(bp.x,bp.y-20,'🔥 -1','#ff8b63');}
-        }
-        if(e.burn&&e.burn.ticks<=0)e.burn=null;
-      }
+      tickEnemyBurn(e,dt);
       if(e.temporalMark&&!e.dead){
         e.temporalMark.timer-=dt;
         if(e.temporalMark.timer<=0){
@@ -8249,6 +8544,7 @@ function initPersonalTd(){
       else{
         const missionCoins=settleMissionCounts();
         captureCheckpoint();saveProfile();
+        if(isRogue()&&state.rogue.pendingCards&&rogueCardCandidates().length)openRogueDraft();
         const levelText=settled.levels.length?$T` • 🎖️ Nível ${profile.level}!`:'';
         const milestoneText=milestoneAwards.length?$T` • 🪙 +${milestoneAwards.reduce((sum,x)=>sum+x.coins,0)} moedas permanentes`:'';
         const farmText=farmAwards.length?$T` • 🎣 +🐟 ${farmAwards.reduce((sum,x)=>sum+x.cash,0)} dos Pescadores`:'';
@@ -9255,6 +9551,9 @@ function draw(){
 
   ctx.restore(); // fim do tremor visual do mundo
 
+  if(state.relics.spear>0){ctx.save();ctx.strokeStyle='#edc278bb';ctx.lineWidth=4;ctx.strokeRect(3,3,W-6,H-6);ctx.restore();}
+  if(state.relics.domain>0){ctx.save();ctx.fillStyle='#90d7f411';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#a2def2cc';ctx.lineWidth=3;ctx.setLineDash([12,8]);ctx.strokeRect(7,7,W-14,H-14);ctx.restore();}
+
   if(effectActive('blizzard')){ctx.fillStyle='#b9ecff16';ctx.fillRect(0,0,W,H);}
   if(effectActive('frenzy')){ctx.strokeStyle='#ffd36b66';ctx.lineWidth=5;ctx.strokeRect(2.5,2.5,W-5,H-5);}
   if(effectActive('focus')){ctx.strokeStyle='#ff718066';ctx.lineWidth=3;ctx.strokeRect(8.5,8.5,W-17,H-17);}
@@ -9324,6 +9623,15 @@ canvas.addEventListener('click',e=>{
 });
 
 if($('#td-start'))$('#td-start').onclick=startWave;
+$('#rogue-open-cards').onclick=openRogueDraft;
+$('#rogue-reserve').onclick=e=>{const b=e.target.closest('[data-rogue-reserve]');if(b){state.selected='__reserve:'+b.dataset.rogueReserve;state.selectedTower=null;syncPlacementUi();renderRogueHud();}};
+$('#rogue-draft').onclick=e=>{const b=e.target.closest('[data-rogue-card]');if(!b||b.disabled)return;rogueCardSelection=b.dataset.rogueCard;$$('[data-rogue-card]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#rogue-modal-action').disabled=false;};
+$('#rogue-modal-action').onclick=()=>{if(state.rogue?.awaiting)advanceRogueStage();else applyRogueCard(rogueCardSelection);};
+$('#rogue-modal-close').onclick=()=>closeRogueModal(true);
+$('#rogue-modal-lobby').onclick=()=>returnToMatchLobby(true,'rogue');
+$('#td-relics').onclick=e=>{const b=e.target.closest('[data-activate-relic]');if(b&&!b.disabled)activateRelic(b.dataset.activateRelic);};
+$('#relic-confirm-cancel').onclick=()=>closeSacrifice(true);
+$('#relic-confirm-accept').onclick=()=>{closeSacrifice(true);activateRelic('sacrifice',true);};
 $('#td-market').onclick=()=>{sfx('ui');openMarket();};
 $('#market-close').onclick=$('#market-back').onclick=()=>{sfx('ui');closeMarket();};
 $('#market-modal').onclick=e=>{if(e.target===e.currentTarget)closeMarket();};
@@ -9351,12 +9659,13 @@ if($('#menu-restart'))$('#menu-restart').onclick=()=>{
   sfx('ui');closePauseMenu(false);runMapLoading(state.map,state.difficulty,restartMatch,state.mode,scenario);
 };
 function returnToMatchLobby(navigate=true,destination){
+  closeRogueModal(false);closeSacrifice(false);
   closeMarket(false,false);
   const captured=captureCheckpoint();
   if((captured||destination==='hub'&&canCheckpoint())&&!saveProfile(false)&&destination==='hub'){
     showSaveIoStatus($t('O navegador não conseguiu guardar a partida.'),true);return;
   }
-  const screen=destination||(scenario?(scenario.weekKey?'missions':'hub'):isTraining()?'training':isBossEvent()?'event':'play');
+  const screen=destination||(isRogue()?'rogue':scenario?(scenario.weekKey?'missions':'hub'):isTraining()?'training':isBossEvent()?'event':'play');
   if(lanHost()){lan.send('return-lobby',{screen});lan.setAccepting(true);}
   else if(lanGuest())lan.disconnect();
   closePauseMenu(false);hideGameModal('#result-screen');state.paused=true;
@@ -9411,6 +9720,13 @@ if($('#result-next'))$('#result-next').onclick=e=>{
   sfx('ui');hideGameModal('#result-screen');runMapLoading(mapId,diffId,()=>{loadSelection(mapId,diffId,'campaign');setScreen('game');if(captureCheckpoint())saveProfile();},'campaign');
 };
 window.addEventListener('keydown',e=>{
+  if(rogueModalOpen||sacrificeOpen){
+    if(e.key==='Escape'){e.preventDefault();if(sacrificeOpen)closeSacrifice(true);else if(!state.rogue?.awaiting)closeRogueModal(true);return;}
+    if(e.key==='Tab'){
+      const selector=sacrificeOpen?'#relic-confirm-modal':'#rogue-modal',buttons=$$(selector+' button:not(:disabled)').filter(b=>!b.hidden&&b.getClientRects().length),first=buttons[0],last=buttons[buttons.length-1];
+      if(e.shiftKey&&(!buttons.includes(document.activeElement)||document.activeElement===first)){e.preventDefault();last?.focus();}else if(!e.shiftKey&&(!buttons.includes(document.activeElement)||document.activeElement===last)){e.preventDefault();first?.focus();}
+    }return;
+  }
   if(marketOpen){
     if(e.key==='Escape'){e.preventDefault();closeMarket();return;}
     if(e.key==='Tab'){
@@ -9525,7 +9841,7 @@ function startEvent(){
   runMapLoading(mapId,diffId,()=>{if(!loadSelection(mapId,diffId,modeId,eventVariant,eventBossId)){if(button)delete button.dataset.loading;renderEventLobby();return;}setScreen('game');if(captureCheckpoint())saveProfile();if(lanHost()){lan.setAccepting(false);lan.send('start',{map:mapId,difficulty:diffId,mode:modeId,variant:state.eventVariant,boss:state.eventBossId});broadcastLanSnapshot(true);}if(button)delete button.dataset.loading;},modeId);
 }
 
-personalTd={reset,startWave,startEvent,startScenario,isRandom,canDrawMysteryBox:()=>availableMysteryCats().length>0,scenarioRules:()=>scenario,scenarioTeamFull,scenarioTeamStatus,renderTrainingLobby,leaveMatch:returnToMatchLobby,upgradeTower,upgradeDartPath,upgradeSniperPath,renderHotbar,loadSelection,towerCount:(id)=>state.towers.filter(t=>t.type===id).length,placementType:()=>state.selected,mapId:()=>state.map,towerPrice:(id)=>towerPrice(id,state.map),eventBossState:()=>{const e=[...state.enemies,...state.spawn].find(enemy=>enemy.eventBoss&&!enemy.dead);return e?{name:e.name,round:e.round,encounter:e.encounter,phase:e.bossPhase,hp:e.hp,maxHp:e.maxHp,shieldHp:e.bossShieldHp,shieldMax:e.bossShieldMax,requirement:e.raidBoss==='eclipse'?EventRules.classes[EventRules.phaseClass(e.bossPhase)].name:bossShieldRequirement(e.bossPhase||1).label,auraCount:e.auraCount||0,auraWarning:e.auraWarning||0,healed:e.healedTotal||0}:null;}};
+personalTd={reset,startRogue,resumeRogue:()=>resumeCheckpoint('rogue'),isMystery,startWave,startEvent,startScenario,isRandom,canDrawMysteryBox:()=>availableMysteryCats().length>0,scenarioRules:()=>scenario,scenarioTeamFull,scenarioTeamStatus,renderTrainingLobby,leaveMatch:returnToMatchLobby,upgradeTower,upgradeDartPath,upgradeSniperPath,renderHotbar,loadSelection,towerCount:(id)=>state.towers.filter(t=>t.type===id).length,placementType:()=>state.selected,mapId:()=>state.map,towerPrice:(id)=>towerPrice(id,state.map),eventBossState:()=>{const e=[...state.enemies,...state.spawn].find(enemy=>enemy.eventBoss&&!enemy.dead);return e?{name:e.name,round:e.round,encounter:e.encounter,phase:e.bossPhase,hp:e.hp,maxHp:e.maxHp,shieldHp:e.bossShieldHp,shieldMax:e.bossShieldMax,requirement:e.raidBoss==='eclipse'?EventRules.classes[EventRules.phaseClass(e.bossPhase)].name:bossShieldRequirement(e.bossPhase||1).label,auraCount:e.auraCount||0,auraWarning:e.auraWarning||0,healed:e.healedTotal||0}:null;}};
 
 configurePath();reset();requestAnimationFrame(loop);
 }

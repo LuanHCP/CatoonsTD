@@ -7,6 +7,8 @@ cd "$ROOT"
 echo "[1/5] JavaScript syntax"
 node --check src/game.js
 node --check src/events.js
+node --check src/rogue.js
+node tools/test-rogue.mjs
 node --check src/identity.js
 node --check src/multiplayer.js
 node tools/test-event-progression.mjs

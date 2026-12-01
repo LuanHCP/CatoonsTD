@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <meta name="theme-color" content="#081017">
   <title>Catoons TD</title>
-  <link rel="stylesheet" href="src/style.css?v=0.39.0">
+  <link rel="stylesheet" href="src/style.css?v=0.40.0">
 </head>
 <body>
   <main class="game-shell">
     <header class="hero">
       <div>
-        <span class="eyebrow">NAVEGADOR • v0.39.0 BETA</span>
+        <span class="eyebrow">NAVEGADOR • v0.40.0 BETA</span>
         <h1>Catoons TD</h1>
       </div>
       <div class="profile-cluster">
@@ -41,6 +41,7 @@
           <button type="button" data-screen="heroes"><i data-icon="crown"></i>Heróis</button>
           <button type="button" data-screen="powers"><i data-icon="power"></i>Poderes</button>
           <span class="nav-menu-label">EXPLORAR</span>
+          <button type="button" data-screen="rogue"><i data-icon="mystery"></i>Roguelike e relíquias</button>
           <button type="button" data-screen="event"><i data-icon="trophy"></i>Evento</button>
           <button type="button" data-screen="profile"><i data-icon="profile"></i>Perfil</button>
           <button type="button" data-screen="cosmetics"><i data-icon="can"></i>Cosméticos</button>
@@ -87,6 +88,17 @@
       </section>
     </section>
 
+    <section id="screen-rogue" class="screen">
+      <section class="panel rogue-lobby-panel">
+        <div class="panel-head"><div><span class="eyebrow">EXPEDIÇÃO SOLO</span><h2>Travessia das Relíquias</h2><p>Quatro mapas. Uma reserva de vidas. Gatinhos aleatórios e aprimoramentos conquistados por cartas.</p></div></div>
+        <div class="rogue-variant-picker" role="group" aria-label="Dificuldade da expedição"><button type="button" data-rogue-variant="normal" aria-pressed="true">Normal<small>Aprenda a montar sua equipe</small></button><button type="button" data-rogue-variant="extreme" aria-pressed="false">Extrema<small>Conquiste as quatro relíquias</small></button></div>
+        <div id="rogue-route" class="rogue-route"></div>
+        <div class="rogue-rules"><p>Seis rodadas por etapa. Os gatos e upgrades seguem na viagem; reposicione-os gratuitamente no próximo mapa. Até seis gatos na equipe.</p><p>Novos sorteios custam 200 salmões. Cartas evoluem uma unidade e oferecem até três escolhas válidas. T4 libera na terceira etapa; T5, na quarta.</p><p>Maestria normalizada, sem heróis, poderes da mochila ou relíquias durante a expedição. As relíquias conquistadas são usadas na campanha.</p></div>
+        <p id="rogue-lobby-status" role="status"></p><div class="rogue-lobby-actions"><button type="button" id="rogue-start" class="primary">Iniciar expedição</button><button type="button" id="rogue-resume" hidden>Continuar expedição salva</button></div>
+        <section class="relic-collection"><div class="panel-head"><div><h3>Relíquias da campanha</h3><p>Conquiste cada etapa na Extrema. Equipe até duas antes da partida. No cooperativo, o anfitrião escolhe pela equipe.</p></div><b id="relic-equipped-count">0/2 equipadas</b></div><div id="relic-collection" class="relic-grid"></div></section>
+      </section>
+    </section>
+
     <section id="screen-play" class="screen">
       <section class="panel play-lobby-panel">
         <div class="panel-head">
@@ -125,6 +137,7 @@
               <button type="button" id="play-enter" class="primary big-action">Entrar no mapa</button>
             </div>
             <section id="map-identity" class="map-identity" aria-label="Identidade do mapa" hidden></section>
+            <details id="campaign-relics" class="play-details"><summary id="campaign-relics-title">Relíquias · 0/2</summary><div id="campaign-relic-options"></div><button type="button" class="ghost" data-go-screen="rogue">Ver relíquias e roguelike</button></details>
             <details class="play-details map-objectives" id="map-objectives" hidden>
               <summary id="map-objectives-summary"></summary>
               <div id="map-objectives-list"></div>
@@ -287,6 +300,8 @@
 
             <div class="canvas-wrap">
               <canvas id="personal-td-canvas" width="1100" height="620" aria-label="Catoons TD"></canvas>
+              <div id="td-relics" class="game-relics" hidden aria-label="Relíquias da equipe"></div>
+              <div id="rogue-hud" class="rogue-hud" hidden><b id="rogue-stage-label"></b><span id="rogue-card-progress"></span><button type="button" id="rogue-open-cards">Cartas</button></div>
               <div id="boss-preparation" class="boss-preparation" hidden role="status"></div>
               <div id="connection-recovery" class="connection-recovery" hidden role="alert"><div><span class="eyebrow">RECUPERANDO EQUIPE</span><h3>Partida pausada</h3><p id="connection-recovery-text"></p><button type="button" id="connection-abandon" class="ghost">Sair da partida</button></div></div>
               <div id="event-boss-hud" class="event-boss-hud" hidden>
@@ -309,6 +324,7 @@
               <section id="td-synergy-panel" class="td-synergy-panel" hidden aria-live="polite"></section>
               <div id="match-class-filters" class="cat-class-filters compact-filters" aria-label="Filtrar gatinhos por categoria"></div>
               <div class="td-tower-picker" aria-label="Escolha um gatinho">
+                <div id="rogue-reserve" class="rogue-reserve" hidden></div>
                 <button type="button" id="td-mystery-box" aria-label="Caixinha Misteriosa · 200 salmões" hidden><span aria-hidden="true">?</span><small>🐟 200</small></button>
                 <button type="button" data-td-tower="dart" aria-label="Dardo, 77 salmões" title="Dardo • 77 salmões"><span class="tower-icon">🐱</span><small>🐟77</small></button>
                 <button type="button" data-td-tower="frost" aria-label="Gelinho, 105 salmões" title="Gelinho • 105 salmões"><span class="tower-icon">❄️</span><small>🐟105</small></button>
@@ -542,6 +558,11 @@
     </div>
   </div>
 
+  <div id="rogue-modal" class="game-modal rogue-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="rogue-modal-title">
+    <div class="game-modal-card rogue-modal-card" tabindex="-1"><header class="market-header"><div><span class="eyebrow" id="rogue-modal-kicker">ESCOLHA SEU CAMINHO</span><h2 id="rogue-modal-title">Cartas de aprimoramento</h2></div><button type="button" id="rogue-modal-close" aria-label="Fechar">✕</button></header><div class="rogue-modal-content"><p id="rogue-modal-text"></p><div id="rogue-draft" class="rogue-draft"></div></div><footer class="market-footer"><button type="button" id="rogue-modal-lobby">Salvar e sair</button><button type="button" id="rogue-modal-action" class="primary">Continuar</button></footer></div>
+  </div>
+  <div id="relic-confirm-modal" class="game-modal" role="dialog" aria-modal="true" aria-labelledby="relic-confirm-title" aria-hidden="true"><div class="game-modal-card"><span class="eyebrow">SACRIFÍCIO MÚTUO</span><h2 id="relic-confirm-title">Consumir a equipe?</h2><p id="relic-confirm-text"></p><div class="market-footer"><button type="button" id="relic-confirm-cancel">Cancelar</button><button type="button" id="relic-confirm-accept" class="danger-button">Sacrificar e liberar dano</button></div></div></div>
+
   <div id="market-modal" class="game-modal market-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="market-title" aria-describedby="market-rules">
     <div class="game-modal-card market-card" tabindex="-1">
       <header class="market-header"><div><span class="eyebrow">ACORDOS DE RISCO</span><h2 id="market-title">🛒 Mercado de Peixes</h2></div><button type="button" id="market-close" aria-label="Fechar mercado">✕</button></header>
@@ -603,9 +624,9 @@
           <input type="file" id="menu-import-save-input" accept="application/json,.json" hidden>
         </div>
         <section class="beta-notice" aria-label="Informações do beta">
-          <b>🧪 Beta v0.39.0</b>
+          <b>🧪 Beta v0.40.0</b>
           <p>O progresso fica salvo somente neste navegador. Exporte seu save regularmente para não perder a evolução ao limpar os dados do navegador ou trocar de computador.</p>
-          <a class="ghost beta-feedback-button" href="https://github.com/LuanHCP/CatoonsTD/issues/new?template=bug_report.md&amp;title=%5BBETA%20v0.39.0%5D%20" target="_blank" rel="noopener noreferrer">🐞 Enviar feedback ou relatar bug</a>
+          <a class="ghost beta-feedback-button" href="https://github.com/LuanHCP/CatoonsTD/issues/new?template=bug_report.md&amp;title=%5BBETA%20v0.40.0%5D%20" target="_blank" rel="noopener noreferrer">🐞 Enviar feedback ou relatar bug</a>
         </section>
         <small id="menu-save-io-status" class="modal-hint" hidden></small>
       </div>
@@ -622,7 +643,7 @@
       <details class="enemy-guide credits-details">
         <summary>🎬 Créditos</summary>
         <div class="credits-body">
-          <p class="credits-game"><b>🐱 Catoons TD</b> <span id="credits-version">v0.39.0</span></p>
+          <p class="credits-game"><b>🐱 Catoons TD</b> <span id="credits-version">v0.40.0</span></p>
           <p>Criado por <b>Luan</b>.</p>
           <p>Trilha sonora, efeitos sonoros e toda a arte das torres, heróis e mapas são originais, feitos direto no jogo.</p>
           <p class="credits-thanks">Obrigado por jogar! 🐾</p>
@@ -713,13 +734,14 @@
     </div>
   </div>
 
-  <script src="src/visuals.js?v=0.39.0"></script>
-  <script src="src/events.js?v=0.39.0"></script>
-  <script src="src/fieldwork.js?v=0.39.0"></script>
-  <script src="src/identity.js?v=0.39.0"></script>
-  <script src="src/cloud-save.js?v=0.39.0"></script>
+  <script src="src/rogue.js?v=0.40.0"></script>
+  <script src="src/visuals.js?v=0.40.0"></script>
+  <script src="src/events.js?v=0.40.0"></script>
+  <script src="src/fieldwork.js?v=0.40.0"></script>
+  <script src="src/identity.js?v=0.40.0"></script>
+  <script src="src/cloud-save.js?v=0.40.0"></script>
   <script src="src/vendor/peerjs.min.js"></script>
-  <script src="src/multiplayer.js?v=0.39.0"></script>
-  <script src="src/game.js?v=0.39.0"></script>
+  <script src="src/multiplayer.js?v=0.40.0"></script>
+  <script src="src/game.js?v=0.40.0"></script>
 </body>
 </html>

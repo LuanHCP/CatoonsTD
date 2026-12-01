@@ -91,7 +91,7 @@
   }
   function mapObjectiveStats(towers,soldTowers,hero){
     const units=[...towers,...soldTowers,...(hero?[hero]:[])];
-    return {placed:units.length,sales:soldTowers.length,
+    return {placed:units.length,sales:soldTowers.filter(unit=>!unit.sacrificed).length,
       spent:units.reduce((sum,unit)=>sum+(Number.isFinite(unit.spent)?unit.spent:0),0),
       valid:units.every(unit=>Number.isFinite(unit.spent)&&unit.spent>=0)};
   }

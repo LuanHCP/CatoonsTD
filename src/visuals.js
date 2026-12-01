@@ -2,6 +2,8 @@
 (()=>{
   'use strict';
   const glyphs={
+    spear:'<path d="m3 21 13-13m-1 1 1-7 6 0v6l-7 1Zm-8 6 4 4M5 17l2 2"/><path class="icon-solid" d="m16 8 6-6-6 0Z"/>',
+    sacrifice:'<path d="m12 1 2 6 6-3-3 6 6 2-6 2 3 6-6-3-2 6-2-6-6 3 3-6-6-2 6-2-3-6 6 3Z"/><circle class="icon-solid" cx="12" cy="12" r="3"/>',
     salmon:'<path class="icon-solid" d="M3 12C6 5 14 5 19 10l3-3v10l-3-3C14 19 6 19 3 12Z"/><path d="M8 8c-2 3-2 5 0 8m3-8 2 2m-2 4 2 2"/><circle class="icon-eye" cx="5.7" cy="11" r=".7"/>',
     coin:'<circle class="icon-solid" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.6"/><path d="m9 14 1.2-2h3.6l1.2 2-3 1.5Z"/><path d="M8 10v.2m3-2v.2m3 0v.2m2 1.8v.2"/>',
     can:'<path class="icon-solid" d="M5 6h14v14H5Z"/><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 18c3 2 11 2 14 0M10 5h4"/><path d="m8 12 3-2 4 2-4 3-3-2-2 1v-3Z"/>',

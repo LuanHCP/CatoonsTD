@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.40.0 — Travessia das Relíquias
+
+- Roguelike solo com Bosque, Porto, Ponte da Tempestade e Festa na Igreja, seis rodadas por mapa. Vidas, salmões e equipe seguem entre as etapas, com reposicionamento gratuito.
+- Novos gatos aleatórios por 200 salmões, até seis na equipe. Upgrades gratuitos por cartas: escolha uma entre até três opções. Cartas oferecem continuidade dos caminhos e adaptação contra camuflagem/blindagem. Sem heróis, poderes da mochila ou bônus de maestria.
+- Cartas por camadas originais destruídas, com metas progressivas de 30, 40, 50…; cartas de preparação entre mapas. T4 libera na terceira etapa e T5 na quarta. Regeneração não cria progresso extra.
+- Normal para aprender e Extrema para conquistar uma relíquia permanente por etapa. Duas relíquias equipadas antes da campanha, com usos próprios por partida. No cooperativo, o anfitrião escolhe e ativa pela equipe.
+- Fortuna do Rei dobra a renda da próxima rodada, duas vezes; Lança do Herói dobra o dano por 10s, com recarga de 180s de combate; Domínio Temporal paralisa balões e chefes por 15s, uma vez.
+- Sacrifício Mútuo consome gatos e herói sem reembolso e aplica 10× o DPS atual da equipe a cada inimigo presente, uma vez. Confirmação antes da ação, sem contar como venda para os objetivos.
+- Checkpoint separado para a expedição, incluindo sorteios, cartas, reserva e transição de mapa; recompensa final protegida contra duplicação. Campanha salva as relíquias equipadas e os usos. Relíquias conquistadas integram o perfil e a sincronização existente.
+
 ## v0.39.0 — identidade visual e leitura de combate
 
 - Ícones SVG próprios para moedas, salmões, latas, navegação e modos; paleta de cores consistente, botões e painéis mais discretos.

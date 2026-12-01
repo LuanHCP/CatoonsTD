@@ -14,6 +14,7 @@ const expected = `v${version}`;
 const requiredFiles = [
   "index.html",
   "src/game.js",
+  "src/rogue.js",
   "src/visuals.js",
   "src/events.js",
   "src/fieldwork.js",
@@ -52,6 +53,15 @@ if (duplicates.length) fail(`IDs HTML duplicados: ${duplicates.join(", ")}`);
 
 const requiredIds = [
   "screen-hub",
+  "screen-rogue",
+  "rogue-start",
+  "rogue-resume",
+  "rogue-modal",
+  "rogue-modal-action",
+  "rogue-modal-lobby",
+  "relic-collection",
+  "td-relics",
+  "relic-confirm-modal",
   "screen-play",
   "screen-game",
   "screen-profile",

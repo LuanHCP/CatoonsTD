@@ -30,13 +30,13 @@ function extract(name){
 }
 const eventContext={window:{}};vm.runInNewContext(readFileSync('src/events.js','utf8'),eventContext);
 const eventRules=()=>eventContext.window.CatoonsEvents.eventFormat(state.eventVariant,state.eventRulesVersion??0);
-const state={matchPlayers:1,eventVariant:'normal',towers:[],hero:null,enemies:[],pulses:[],masterySession:{}};
+const state={matchPlayers:1,eventVariant:'normal',towers:[],hero:null,enemies:[],pulses:[],masterySession:{},relics:{spear:0}};
 const no=()=>{},rewards=[];
 const combat=vm.createContext({state,eventRules,lan:{playerCount:1},types:{vine:{name:'Cipó',rootDuration:2,rootCount:3,rate:6,bossSlowFactor:.65}},profile:{coins:0},$t:x=>x,$T:(strings,...values)=>strings.reduce((sum,s,i)=>sum+s+(values[i]??''),''),
   currentMap:()=>({speedMultiplier:.92,rewardMultiplier:1.08}),currentDifficulty:()=>({speed:1.12,waveReward:.86,coinMultiplier:1.35}),
   strongestRegularDurability:()=>11.123,isSpecialEnemy:()=>false,pointAt:()=>({x:0,y:0}),spawnDamageNumber:no,spawnImpactFx:no,spawnFloatText:no,recordMastery:no,synergyActive:()=>false,sfx:no,
   playMusicTheme:no,addWallet:no,saveProfile:no,setMsg:no,grantHeroXp:no,summonShadowBalloon:no,recordProgressReward:reward=>rewards.push(reward),
-  countMission:no,isTraining:()=>false,canCheckpoint:()=>false,scenario:null,
+  countMission:no,isTraining:()=>false,isRogue:()=>false,relicIncome:n=>n,canCheckpoint:()=>false,scenario:null,
   effectActive:()=>false,hasLineOfSight:()=>true,vinePaths:t=>t.paths,vinePrimaryPath:()=>0,
   masteryState:()=>({level:50}),selectedTower:()=>({type:'vine'}),towerStats:()=>({}),MASTERY_ABILITIES:{vine:{name:'Floresta Prisional',icon:'X',cooldown:70}},updateUpgradePanel:no,updateStats:no,W:1100,H:620});
 for(const name of ['isThermalSource','bossShieldRequirement','damageEnemy','makeDailyBoss','canControlTarget','controlTargets','applyVineControl','tickVineControl','enemyMovementFactor','vineBaseStats','matchMasteryLevel','activateMasteryAbility'])vm.runInContext(extract(name),combat);
