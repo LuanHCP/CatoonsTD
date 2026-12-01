@@ -14,7 +14,11 @@ First victories on each map/difficulty grant a one-time +80/+130/+210 XP bonus. 
 
 Optional solo campaign objectives: place at most three units, stay within a salmon budget and win without selling. Each awards 30 coins once per map and difficulty. Progress is saved in the profile.
 
-**Status:** Public Beta · **Build:** v0.37.0
+**Status:** Public Beta · **Build:** v0.39.0
+
+Grouped navigation, custom interface icons and real route previews make the game easier to read. Unit upgrades have three visual stages with path-specific equipment. Visual effect intensity is saved per device; nearby damage labels merge to keep busy battles readable.
+
+The **Fish Market** cart offers optional risk/reward deals during Campaign, Mystery Box and boss events. Accept up to three per match, one per round: harder regular balloons for the next two waves in exchange for salmon now, salmon after clearing those waves, or coins on match victory. Overlapping risks add together; bosses remain unchanged. In co-op, the host negotiates and each player gets the reward.
 **Platforms:** Modern desktop and mobile browsers · Windows x64 through a lightweight Go launcher
 **Languages:** English and Brazilian Portuguese (auto-detected, switchable in-game)
 

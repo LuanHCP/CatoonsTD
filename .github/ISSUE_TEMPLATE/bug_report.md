@@ -21,7 +21,7 @@ Descreva o problema de forma objetiva.
 
 ## Contexto da partida
 
-- Versão: v0.37.0
+- Versão: v0.39.0
 - Idioma: Português / English
 - Mapa:
 - Tier:

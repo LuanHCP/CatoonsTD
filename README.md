@@ -8,7 +8,7 @@
 
 Objetivos opcionais da campanha solo: até três unidades colocadas, orçamento de salmões e vitória sem vendas. Cada um concede 30 moedas uma vez por mapa e dificuldade. O progresso fica salvo no perfil.
 
-**Status:** Beta público · **Build:** v0.37.0
+**Status:** Beta público · **Build:** v0.39.0
 **Plataformas:** Navegador moderno em computador e celular · Windows x64 via launcher local
 **Idiomas:** Português (Brasil) e English — detectado pelo navegador, com troca manual no jogo
 
@@ -34,6 +34,8 @@ Para testar localmente, você também pode abrir `index.html` em Edge/Chrome. Pa
 
 ## ✨ Destaques do projeto
 
+- **Interface e combate:** navegação agrupada, ícones próprios, prévias com trajetos reais dos balões, três estágios visuais dos upgrades e intensidade dos efeitos ajustável por aparelho.
+- **Mercado de Peixes:** carrinho durante a partida com até 3 acordos, no máximo 1 por rodada. Troque duas rodadas mais difíceis por salmões ou moedas na vitória; os riscos se somam e não alteram bosses. No cooperativo, o anfitrião negocia e cada jogador recebe a recompensa.
 - **Primeira vitória por mapa e dificuldade:** +80/+130/+210 XP uma única vez no Fácil/Normal/Difícil.
 - **Identidades nos mapas avançados:** frentes alternadas, rajadas, emboscadas na neblina e procissões protegidas.
 - **Eventos:** Fácil até a rodada 30; Difícil até a 60, com bosses a 50%/75%/100% da vida nas rodadas 20/40/60.

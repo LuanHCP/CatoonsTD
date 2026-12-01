@@ -1,4 +1,4 @@
-# Catoons TD v0.37.0 no itch.io
+# Catoons TD v0.39.0 no itch.io
 
 ## Configuração da página
 
@@ -8,7 +8,7 @@
 | Tipo | HTML |
 | Classificação | Video game |
 | Status | In development |
-| Upload do jogo | `CatoonsTD_v0.37.0_ITCH_HTML5.zip`, marcado para rodar no navegador |
+| Upload do jogo | `CatoonsTD_v0.39.0_ITCH_HTML5.zip`, marcado para rodar no navegador |
 | Exibição | Click to launch in fullscreen |
 | Celular | Mobile friendly após testar a página no aparelho, de preferência deitado |
 | Preço | $0 or Donate, com **US$ 5** como sugestão de apoio |
@@ -16,7 +16,7 @@
 | Tags | Tower Defense, Strategy, Cats, HTML5, 2D |
 | Generative AI Disclosure | Informe o uso de IA generativa nas artes e a assistência de IA no código |
 
-O arquivo `CatoonsTD_v0.37.0_ITCH_PAGE_KIT.zip` contém a capa, as capturas e este texto. Use a capa em **Cover image** e adicione as capturas na ordem dos nomes.
+O kit `CatoonsTD_v0.39.0_ITCH_PAGE_KIT.zip` pode ser gerado com `scripts/create_itch_assets.ps1`; inclui a capa, as capturas e este texto. Use a capa em **Cover image** e adicione as capturas na ordem dos nomes.
 
 [Guia de upload HTML5](https://itch.io/docs/creators/html5) · [Regras sobre declaração de IA](https://itch.io/docs/creators/quality-guidelines#ai-disclosure) · [Configuração de pagamentos](https://itch.io/docs/creators/payments)
 
@@ -34,6 +34,7 @@ Comece pela **Primeira Patrulha**. São sete rodadas no Bosque dos Gatinhos para
 - **17 gatinhos e unidades**, quatro heróis e caminhos de upgrade para experimentar combinações.
 - **Desafio semanal** com 12 rodadas e equipe limitada. A primeira vitória da semana rende 100 moedas.
 - **Chefes diários** a partir do nível 15: uma invasão na rodada 30 no Fácil ou três em 20/40/60 no Difícil, com 50%/75%/100% da vida-base.
+- **Mercado de Peixes:** até três acordos por partida, um por rodada. Aceite mais risco por duas rodadas em troca de salmões ou moedas na vitória.
 - **Português e inglês**. No celular, jogue deitado para ter mais espaço para o mapa.
 
 **Como jogar.** Escolha um gatinho e toque ou clique no mapa para colocá-lo. Selecione um gatinho em campo para abrir os upgrades. Use o botão de rodada para chamar os balões. No teclado, Esc fecha o painel ativo ou abre o menu da partida.

@@ -1,8 +1,28 @@
 # Checklist de Beta / Playtest
 
-## Objetivo — v0.37.0
+## Objetivo — v0.39.0
 
 Validar se os sistemas atuais funcionam juntos antes de adicionar novas mecânicas grandes.
+
+## Revisão visual — v0.39.0
+
+- [ ] Abrir cada opção principal, os links da Coleção e as opções de Mais por mouse, toque e teclado. Conferir fechamento do menu, rolagem em janela baixa e zoom 125%/150%.
+- [ ] Conferir ícones, nomes acessíveis e cores distintas de salmões, moedas e latas. Testar preço, compra, upgrade e a atualização da carteira.
+- [ ] Conferir as 14 prévias com uma/duas rotas, entradas e saídas; o traçado deve corresponder ao caminho dos balões. Imagens e rotas devem carregar também no Pages/itch.io.
+- [ ] No celular deitado, conferir a primeira linha de mapas e o botão Jogar acessíveis. No retrato, conferir rolagem sem vazamento horizontal.
+- [ ] Comparar base, estágio intermediário e máximo de todas as 17 unidades e dos três caminhos existentes. Conferir skins, maestria dourada, caixa de areia e rosto visível.
+- [ ] Alternar as três intensidades, recarregar e retomar partida. Conferir movimento reduzido e escolhas independentes em cada aparelho/cooperativo.
+- [ ] Conferir agrupamento de dano, críticos, limites dos efeitos e uma rodada com muitos balões. Os valores de dano, dinheiro e alcance devem permanecer iguais.
+
+## Mercado de Peixes — v0.38.0
+
+- [ ] Abrir o carrinho no notebook e celular deitado. Conferir fechamento por botão, fundo e Escape; restaurar o estado anterior de pausa. No cooperativo, consultar sem pausar a equipe.
+- [ ] Aceitar no máximo três acordos por partida e um por rodada; tentar clique repetido, combate em andamento, antes da rodada 2, com uma rodada restante e reconexão.
+- [ ] Conferir risco somente nas duas rodadas futuras, soma dos acordos sobrepostos e imunidade dos bosses/minibosses. A prévia deve corresponder à onda gerada.
+- [ ] Adiantamento paga 300 imediatamente; Caravana paga 500 apenas depois das duas rodadas; Prestígio paga 60 moedas somente na vitória final. Repetir ofertas em rodadas diferentes.
+- [ ] Salvar/retomar após aceitar, recarregar em combate e tentar salvar com armazenamento indisponível. Não repetir dinheiro, perder limites ou consumir acordo sem salvar.
+- [ ] No cooperativo, anfitrião aceita pela equipe; convidados não podem negociar. Conferir salmões em cada carteira, moedas individuais e snapshots repetidos sem duplicação.
+- [ ] Confirmar ausência do carrinho na introdução, desafio semanal, treino e Infinito. Conferir resultado dos acordos na vitória e derrota.
 
 ## Progressão e eventos — v0.37.0
 
@@ -181,7 +201,7 @@ Validações automatizadas executadas em 23/10/2026:
 Ainda exige playtest humano: balanceamento de uma partida completa sem atalhos de teste, desempenho em celulares físicos e reconexão entre computadores distintos por LAN/VPN. A integração automatizada não demonstra que uma composição real vence o Insano.
 
 ```text
-Versão: v0.37.0
+Versão: v0.39.0
 Idioma:
 Mapa:
 Tier:

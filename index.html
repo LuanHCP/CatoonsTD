@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <meta name="theme-color" content="#081017">
   <title>Catoons TD</title>
-  <link rel="stylesheet" href="src/style.css?v=0.37.0">
+  <link rel="stylesheet" href="src/style.css?v=0.39.0">
 </head>
 <body>
   <main class="game-shell">
     <header class="hero">
       <div>
-        <span class="eyebrow">NAVEGADOR • v0.37.0 BETA</span>
+        <span class="eyebrow">NAVEGADOR • v0.39.0 BETA</span>
         <h1>Catoons TD</h1>
       </div>
       <div class="profile-cluster">
         <button type="button" id="profile-open" class="profile-open" data-go-screen="profile" aria-label="Abrir meu perfil">Meu perfil</button>
         <div class="profile-wallet">
-          <span>🎖️ Nível <b id="profile-level">1</b></span>
-          <span>🪙 <b id="profile-coins">0</b></span>
-          <span title="Latas de salmão para cosméticos">🥫 <b id="profile-cans">0</b></span>
-          <span>⭐ <b id="profile-stars">0</b>/<b id="profile-stars-total">9</b></span>
+          <span><i data-icon="level"></i> Nível <b id="profile-level">1</b></span>
+          <span title="Moedas"><i data-icon="coin"></i><b id="profile-coins">0</b></span>
+          <span title="Latas de salmão para cosméticos"><i data-icon="can"></i><b id="profile-cans">0</b></span>
+          <span title="Estrelas"><i data-icon="star"></i><b id="profile-stars">0</b>/<b id="profile-stars-total">9</b></span>
         </div>
         <div class="mini-xp">
           <div class="mini-xp-bar"><i id="header-xp-fill"></i></div>
@@ -30,18 +30,26 @@
     </header>
 
     <nav class="main-tabs" aria-label="Lobbies">
-      <button type="button" class="active" data-screen="hub">⌂ Central</button>
-      <button type="button" data-screen="play">▷ Jogar</button>
-      <button type="button" data-screen="missions">📋 Missões</button>
-      <button type="button" data-screen="event">👑 Evento</button>
-      <button type="button" data-screen="profile">◈ Perfil</button>
-      <button type="button" data-screen="cosmetics">🥫 Cosméticos</button>
-      <button type="button" data-screen="cats">🐱 Gatinhos</button>
-      <button type="button" data-screen="heroes">🦸 Heróis</button>
-      <button type="button" data-screen="powers">⚡ Poderes</button>
-      <button type="button" data-screen="tutorial">📖 Almanaque</button>
-      <button type="button" id="hub-settings-btn" class="settings-tab" title="Configurações">⚙️ Configurações</button>
-      <button type="button" id="hub-language-btn" class="settings-tab" title="Idioma / Language">🌐 EN</button>
+      <button type="button" class="active nav-home" data-screen="hub" aria-label="Central"><i data-icon="home"></i><span class="nav-label">Central</span></button>
+      <button type="button" data-screen="play"><i data-icon="play"></i><span>Jogar</span></button>
+      <button type="button" data-screen="cats"><i data-icon="collection"></i><span>Coleção</span></button>
+      <button type="button" data-screen="missions"><i data-icon="missions"></i><span>Missões</span></button>
+      <details id="nav-more" class="nav-more">
+        <summary aria-label="Mais opções"><i data-icon="more"></i><span class="nav-label">Mais</span></summary>
+        <div class="nav-more-menu">
+          <span class="nav-menu-label">SUA EQUIPE</span>
+          <button type="button" data-screen="heroes"><i data-icon="crown"></i>Heróis</button>
+          <button type="button" data-screen="powers"><i data-icon="power"></i>Poderes</button>
+          <span class="nav-menu-label">EXPLORAR</span>
+          <button type="button" data-screen="event"><i data-icon="trophy"></i>Evento</button>
+          <button type="button" data-screen="profile"><i data-icon="profile"></i>Perfil</button>
+          <button type="button" data-screen="cosmetics"><i data-icon="can"></i>Cosméticos</button>
+          <button type="button" data-screen="tutorial"><i data-icon="book"></i>Almanaque</button>
+          <span class="nav-menu-label">PREFERÊNCIAS</span>
+          <button type="button" id="hub-settings-btn" title="Configurações"><i data-icon="settings"></i>Configurações</button>
+          <button type="button" id="hub-language-btn" title="Idioma / Language"><i data-icon="globe"></i>EN</button>
+        </div>
+      </details>
     </nav>
 
     <section id="screen-hub" class="screen active">
@@ -55,9 +63,9 @@
       <section id="solo-checkpoints" class="checkpoint-list" aria-label="Partidas salvas" hidden></section>
       <section class="hub-launcher" data-scenarios="hub" aria-label="Modos de jogo"></section>
       <section class="lobby-grid collection-shortcuts" aria-label="Preparar equipe">
-        <button class="lobby-card cats-card" type="button" data-go-screen="cats"><span class="lobby-icon">🐱</span><span><b>Gatinhos</b><small>Conheça e evolua sua coleção</small></span></button>
-        <button class="lobby-card heroes-card" type="button" data-go-screen="heroes"><span class="lobby-icon">🦸</span><span><b>Heróis</b><small>Escolha o líder da defesa</small></span></button>
-        <button class="lobby-card powers-card" type="button" data-go-screen="powers"><span class="lobby-icon">⚡</span><span><b>Poderes</b><small>Prepare sua mochila</small></span></button>
+        <button class="lobby-card cats-card" type="button" data-go-screen="cats"><span class="lobby-icon" data-icon="collection"></span><span><b>Gatinhos</b><small>Conheça e evolua sua coleção</small></span></button>
+        <button class="lobby-card heroes-card" type="button" data-go-screen="heroes"><span class="lobby-icon" data-icon="crown"></span><span><b>Heróis</b><small>Escolha o líder da defesa</small></span></button>
+        <button class="lobby-card powers-card" type="button" data-go-screen="powers"><span class="lobby-icon" data-icon="power"></span><span><b>Poderes</b><small>Prepare sua mochila</small></span></button>
         <button class="lobby-card" type="button" data-go-screen="cosmetics"><span class="lobby-icon">🥫</span><span><b>Cosméticos</b><small>Personalize seu perfil</small></span></button>
       </section>
 
@@ -103,6 +111,7 @@
             <h3 class="play-section-title">Escolher mapa</h3>
             <div id="map-category-picker" class="map-category-picker" aria-label="Categorias de mapas"></div>
             <div id="map-category-note" class="map-category-note"></div>
+            <div class="map-route-key"><span><i></i>Entrada</span><span><i></i>Saída</span></div>
             <div id="map-selection-grid" class="map-selection-grid"></div>
           </div>
           <aside class="mission-briefing" aria-label="Dificuldade e equipe">
@@ -243,12 +252,15 @@
           </div>
           <div class="td-head-right">
             <div class="td-stats">
-              <span>❤ <b id="td-lives">23</b></span>
-              <span class="td-salmon-wallet">🐟 <b id="td-money">260</b><small>salmões</small></span>
+              <span title="Vidas"><i data-icon="heart"></i><b id="td-lives">23</b></span>
+              <span class="td-salmon-wallet"><i data-icon="salmon"></i><b id="td-money">260</b><small>salmões</small></span>
               <span>Rodada <b id="td-wave">0</b>/<b id="td-wave-max">15</b></span>
               <span><b id="td-count">0</b> alvos</span>
             </div>
-            <button type="button" id="td-exit" class="exit-button" title="Abrir menu da partida">☰ Menu</button>
+            <div class="td-match-actions">
+              <button type="button" id="td-market" class="market-button" aria-haspopup="dialog" aria-controls="market-modal" title="Mercado de Peixes"><i data-icon="cart"></i><small id="market-count">0/3</small></button>
+              <button type="button" id="td-exit" class="exit-button" title="Abrir menu da partida">☰ Menu</button>
+            </div>
           </div>
         </div>
 
@@ -530,6 +542,21 @@
     </div>
   </div>
 
+  <div id="market-modal" class="game-modal market-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="market-title" aria-describedby="market-rules">
+    <div class="game-modal-card market-card" tabindex="-1">
+      <header class="market-header"><div><span class="eyebrow">ACORDOS DE RISCO</span><h2 id="market-title">🛒 Mercado de Peixes</h2></div><button type="button" id="market-close" aria-label="Fechar mercado">✕</button></header>
+      <div class="market-content">
+        <p id="market-rules">Até 3 negociações por partida e 1 por rodada. Cada risco dura as próximas 2 rodadas. Efeitos simultâneos se somam e não alteram bosses.</p>
+        <p id="market-coop" hidden>O anfitrião negocia pela equipe. Cada jogador recebe os salmões e, na vitória, suas moedas.</p>
+        <p id="market-status" role="status" aria-live="polite"></p>
+        <div id="market-offers" class="market-offers"></div>
+        <div id="market-confirmation" class="market-confirmation" hidden></div>
+        <section id="market-history" class="market-history" hidden><h3>Acordos desta partida</h3><div id="market-history-list"></div></section>
+      </div>
+      <footer class="market-footer"><button type="button" id="market-back">Voltar ao jogo</button><button type="button" id="market-accept" class="primary" disabled>Aceitar acordo</button></footer>
+    </div>
+  </div>
+
   <div id="pause-menu" class="game-modal" aria-hidden="true">
     <div class="game-modal-card pause-card">
       <span class="eyebrow" id="menu-kicker">PARTIDA PAUSADA</span>
@@ -552,6 +579,11 @@
           </select>
         </label>
         <small id="menu-language-hint" class="modal-hint" style="display:none">Troque o idioma no lobby (a página recarrega).</small>
+        <label class="ui-scale-control" for="menu-visual-effects">
+          <span>Efeitos visuais</span>
+          <select id="menu-visual-effects"><option value="low">Leves</option><option value="balanced" selected>Equilibrados</option><option value="high">Intensos</option></select>
+        </label>
+        <small class="modal-hint">Altera partículas e números de dano. Os ataques mantêm o mesmo alcance e dano.</small>
         <label class="ui-scale-control" for="menu-ui-scale">
           <span>🔍 Tamanho da interface</span>
           <select id="menu-ui-scale">
@@ -571,9 +603,9 @@
           <input type="file" id="menu-import-save-input" accept="application/json,.json" hidden>
         </div>
         <section class="beta-notice" aria-label="Informações do beta">
-          <b>🧪 Beta v0.37.0</b>
+          <b>🧪 Beta v0.39.0</b>
           <p>O progresso fica salvo somente neste navegador. Exporte seu save regularmente para não perder a evolução ao limpar os dados do navegador ou trocar de computador.</p>
-          <a class="ghost beta-feedback-button" href="https://github.com/LuanHCP/CatoonsTD/issues/new?template=bug_report.md&amp;title=%5BBETA%20v0.37.0%5D%20" target="_blank" rel="noopener noreferrer">🐞 Enviar feedback ou relatar bug</a>
+          <a class="ghost beta-feedback-button" href="https://github.com/LuanHCP/CatoonsTD/issues/new?template=bug_report.md&amp;title=%5BBETA%20v0.39.0%5D%20" target="_blank" rel="noopener noreferrer">🐞 Enviar feedback ou relatar bug</a>
         </section>
         <small id="menu-save-io-status" class="modal-hint" hidden></small>
       </div>
@@ -590,7 +622,7 @@
       <details class="enemy-guide credits-details">
         <summary>🎬 Créditos</summary>
         <div class="credits-body">
-          <p class="credits-game"><b>🐱 Catoons TD</b> <span id="credits-version">v0.37.0</span></p>
+          <p class="credits-game"><b>🐱 Catoons TD</b> <span id="credits-version">v0.39.0</span></p>
           <p>Criado por <b>Luan</b>.</p>
           <p>Trilha sonora, efeitos sonoros e toda a arte das torres, heróis e mapas são originais, feitos direto no jogo.</p>
           <p class="credits-thanks">Obrigado por jogar! 🐾</p>
@@ -681,12 +713,13 @@
     </div>
   </div>
 
-  <script src="src/events.js?v=0.37.0"></script>
-  <script src="src/fieldwork.js?v=0.37.0"></script>
-  <script src="src/identity.js?v=0.37.0"></script>
-  <script src="src/cloud-save.js?v=0.37.0"></script>
+  <script src="src/visuals.js?v=0.39.0"></script>
+  <script src="src/events.js?v=0.39.0"></script>
+  <script src="src/fieldwork.js?v=0.39.0"></script>
+  <script src="src/identity.js?v=0.39.0"></script>
+  <script src="src/cloud-save.js?v=0.39.0"></script>
   <script src="src/vendor/peerjs.min.js"></script>
-  <script src="src/multiplayer.js?v=0.37.0"></script>
-  <script src="src/game.js?v=0.37.0"></script>
+  <script src="src/multiplayer.js?v=0.39.0"></script>
+  <script src="src/game.js?v=0.39.0"></script>
 </body>
 </html>

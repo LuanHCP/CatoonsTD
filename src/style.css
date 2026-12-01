@@ -1617,4 +1617,129 @@ body[data-screen="play"] .mission-briefing .difficulty-picker{grid-template-colu
 .leak-leader-report li{display:grid;gap:5px;line-height:1.5;overflow-wrap:anywhere}
 .leak-leader-report li b{font-size:13px;color:#f2e6df}
 .leak-leader-report li span{font-size:12px;color:#d4bdb7}
+.td-match-actions{display:flex;align-items:center;gap:5px}
+.market-button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:48px;min-height:44px;padding:6px 9px;background:#15352e;border-color:#507f70;color:#d3f2dd}
+.market-button small{font-size:10px;white-space:nowrap}
+.market-button[hidden],.market-modal [hidden]{display:none!important}
+.market-modal{z-index:85}
+.market-modal .market-card{width:min(820px,100%);max-height:calc(100dvh - 24px);padding:0;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+.market-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;padding:18px 20px;border-bottom:1px solid #304755}
+.market-header h2{font-size:23px;margin:4px 0 0}
+.market-header button{min-width:44px;min-height:44px;padding:8px}
+.market-content{padding:16px 20px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.market-card p{font-size:13px;line-height:1.6}
+.market-card #market-coop{margin-top:8px;color:#b1dece}
+#market-status{margin:12px 0;color:#ead3a0}
+.market-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.market-offer{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;min-height:210px;padding:16px;text-align:left;white-space:normal;background:#101f29;border:1px solid #3d5663;border-radius:14px;line-height:1.5}
+.market-offer[aria-pressed="true"]{border-color:#a0e1be;box-shadow:inset 0 0 0 1px #a0e1be;background:#19362e}
+.market-offer:disabled{opacity:.7}
+.market-offer b{font-size:15px;color:#eef5f1}
+.market-offer .market-gain{color:#c2edcd;font-weight:700;font-size:14px}
+.market-offer .market-risk{font-size:12px;color:#ead0af}
+.market-offer small{font-size:11px;color:#a9bfca;margin-top:auto}
+.market-confirmation{margin-top:12px;border:1px solid #7c7050;border-radius:12px;padding:12px;color:#ecdfbd;font-size:13px;line-height:1.7}
+.market-history{margin-top:18px;border-top:1px solid #304755;padding-top:12px}
+.market-history h3{font-size:13px;color:#b8d2ce;margin:0 0 8px}
+.market-history article{display:grid;gap:3px;padding:9px 0;font-size:12px;line-height:1.5}
+.market-history article+article{border-top:1px solid #263b46}
+.market-history article span{color:#acc4ce}
+.market-footer{display:flex;flex-shrink:0;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #304755;background:#0d1b24}
+.market-footer button{min-height:44px;white-space:normal}
+@media(max-width:700px),(max-height:520px){
+  .market-modal{padding:8px}
+  .market-modal .market-card{max-height:calc(100dvh - 16px);border-radius:14px}
+  .market-header{padding:9px 12px}.market-header h2{font-size:18px}.market-header .eyebrow{font-size:9px}
+  .market-content{padding:10px 12px}.market-offers{gap:7px}.market-offer{padding:10px;min-height:180px;gap:7px}
+  .market-offer b{font-size:13px}.market-offer .market-gain{font-size:12px}
+  .market-footer{padding:8px 12px}.market-footer button{flex:1;font-size:12px}
+  body.in-game .market-button{padding:3px 5px;min-width:43px;min-height:38px;font-size:13px}
+  body.in-game .market-button small{font-size:9px}
+}
+@media(max-width:480px){.market-offers{grid-template-columns:1fr}.market-offer{min-height:0}.market-offer small{margin-top:0}}
+
+/* A shared visual language: sea glass, warm metals and quiet surfaces. */
+:root{--accent:#8ed7c3;--border:#31424c;--muted:#acc0c9;--action:#225f60}
+.game-icon{display:inline-block;width:1.25em;height:1.25em;flex-shrink:0;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+[data-icon]{display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex-shrink:0}
+.game-icon .icon-solid{fill:currentColor;fill-opacity:.18}.game-icon .icon-eye{fill:currentColor;stroke:none}
+.icon-salmon{color:#9fdfc8}.icon-coin,.icon-level,.icon-star{color:#eac27e}.icon-can,.icon-heart{color:#efaa96}
+.profile-wallet .game-icon{width:19px;height:19px}.td-stats .game-icon{width:17px;height:17px;margin-right:4px}
+.primary{background:#256b6b;border-color:#65b3a4;font-weight:750;box-shadow:inset 0 1px 0 #ffffff12}
+.primary:hover:not(:disabled){background:#2a7b78;border-color:#95dcca;box-shadow:0 5px 14px #0003}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #b3efd8;outline-offset:3px}
+body:not(.in-game) .main-tabs{position:relative;z-index:60;display:flex;align-items:center;gap:6px;overflow:visible!important;width:100%;padding:5px;border-color:#31424c;background:#101d26;backdrop-filter:none!important}
+body:not(.in-game) .main-tabs>button,.nav-more>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;font-weight:650;line-height:1.2;font-size:13px}
+body:not(.in-game) .main-tabs>button.active{background:#233e3d;color:#e0f6eb;border-color:#669284}
+.nav-more{margin-left:auto;position:relative;color:#b6c9d2}
+.nav-more>summary{cursor:pointer;border:1px solid transparent;border-radius:9px;list-style:none;user-select:none}
+.nav-more>summary::-webkit-details-marker{display:none}
+.nav-more[open]>summary,.nav-more.secondary-active>summary{background:#24323d;border-color:#536772;color:#f0f6f5}
+.nav-more-menu{position:fixed;z-index:95;top:var(--nav-menu-top,140px);right:var(--nav-menu-right,16px);width:min(270px,calc(100vw - 24px));max-height:calc(100dvh - var(--nav-menu-top,140px) - 12px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border:1px solid #4f6771;border-radius:14px;background:#14232d;box-shadow:0 18px 50px #0009}
+body:not(.in-game) .nav-more-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;justify-content:flex-start;padding:10px 12px;background:transparent;font-weight:550}
+.nav-menu-label{display:block;margin:9px 12px 5px;font-size:9px;font-weight:750;letter-spacing:.12em;color:#88a39f}
+.nav-more-menu .game-icon{color:#a2c8bd}
+.collection-subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.collection-subnav button{display:flex;align-items:center;gap:7px;min-height:42px;background:#15252e;font-size:12px;padding:9px 14px}
+.collection-subnav button.active{border-color:#80bba4;color:#c9efdb;background:#203b35}
+body[data-screen="hub"] .lobby-hero{border-color:#3c5558;background-color:#14232b!important;min-height:140px;padding:26px}
+.lobby-copy h2{font-weight:750!important;letter-spacing:-.025em}.lobby-copy p{color:#bfd0d4}
+.checkpoint-card{background:#18332f!important;border-color:#547f6c!important;border-radius:16px;padding:20px!important}
+.checkpoint-card small{color:#aed6bf!important;letter-spacing:.08em}.checkpoint-card h3{font-size:19px!important;margin:8px 0!important}
+.hub-launcher{gap:18px}.hub-mode-grid{gap:12px}
+.hub-mode-card{border-color:#354a53!important;border-radius:14px!important;box-shadow:none!important}
+.hub-mode-card b{font-weight:700!important}.hub-mode-card small{color:#b4c4cc!important;line-height:1.5}
+.hub-mode-card .game-icon{width:30px;height:30px}
+.map-choice{border-radius:14px!important;border-color:#344b55!important}
+.map-choice.selected{border-color:#9ed9c5!important;box-shadow:0 0 0 1px #9ed9c5 inset!important}
+.map-preview{isolation:isolate}
+.map-preview-image{object-fit:fill!important;object-position:center!important}
+.map-route-preview{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+.map-route-preview polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.route-shadow{stroke:#0b161c;stroke-width:7;opacity:.75}
+.route-line{stroke:var(--route-color);stroke-width:2.4;opacity:.92}
+.route-entry{fill:#c3ecd2;stroke:#112a26;stroke-width:5}
+.route-exit{fill:none;stroke:#f5c399;stroke-width:8;stroke-linecap:round}
+.map-preview-label{z-index:2!important}
+.map-choice:focus-visible .route-line,.map-choice.selected .route-line{stroke-width:3}
+.map-route-key{display:flex;gap:16px;align-items:center;font-size:11px;color:#bbcbc8;margin:9px 0 15px}
+.map-route-key span{display:inline-flex;align-items:center;gap:6px}.map-route-key i{width:7px;height:7px;border-radius:50%;background:#c3ecd2}.map-route-key span:last-child i{border-radius:1px;background:#f5c399;transform:rotate(45deg)}
+.map-choice .map-preview-image{filter:saturate(.82) brightness(.88)}
+.map-choice.selected .map-preview-image,.map-choice:hover .map-preview-image{filter:saturate(.95) brightness(.96)}
+.td-tower-picker small .game-icon,.dart-price .game-icon{width:14px;height:14px}
+.td-tower-picker .tower-price{display:inline-flex;gap:3px;align-items:center;white-space:nowrap;line-height:1}
+.td-tower-picker .tower-price .game-icon{width:11px;height:11px}
+body.in-game #td-exit,body.in-game #td-market{min-height:44px!important}
+.pause-card button{min-height:44px}
+.market-gain .game-icon{width:17px;height:17px}.market-gain{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+@media(max-width:700px){
+ body:not(.in-game) .main-tabs{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr)) 44px;gap:3px;width:100%;padding:4px}
+ body:not(.in-game) .main-tabs>button,.nav-more>summary{padding:8px 4px;min-width:0;font-size:12px;gap:5px;min-height:44px}
+ .nav-home .nav-label,.nav-more>summary .nav-label{display:none}
+ .nav-more{margin:0}.nav-more>summary{width:100%}
+ body[data-screen="hub"] .lobby-hero{min-height:118px;padding:20px}
+ .checkpoint-card{padding:15px!important}.checkpoint-card h3{font-size:16px!important}
+}
+@media(max-width:430px){body:not(.in-game) .main-tabs>button:not(.nav-home)>i{display:none}.main-tabs>button span{font-size:11px}.collection-subnav button{flex:1;justify-content:center;padding:8px;font-size:11px}}
+.collection-shortcuts .lobby-icon .game-icon{width:26px;height:26px;color:#a9cfc2}
+@media(max-height:520px) and (min-width:600px){
+ body[data-screen="play"] .play-lobby-panel{padding:12px}
+ #screen-play .play-lobby-panel>.panel-head{display:none}
+ #screen-play .play-modes{margin-bottom:10px}
+ #screen-play .play-mode-picker button{min-height:42px;padding:8px;font-size:12px}
+ #screen-play #mode-description{font-size:11px;margin:5px 0}
+ #screen-play .mission-setup-grid{grid-template-columns:minmax(0,1fr) 210px;gap:12px}
+ #screen-play .mission-briefing{position:sticky;top:0;align-self:start}
+ #screen-play .mission-map-panel>.play-section-title{display:none}
+ #screen-play .map-category-picker{gap:4px;margin-bottom:4px}
+ #screen-play .map-category-picker button{min-height:38px;padding:6px;font-size:10px}
+ #screen-play .map-category-note{font-size:10px;margin:4px 0}
+ #screen-play .map-route-key{margin:6px 0 9px;font-size:10px}
+ #screen-play .map-selection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #screen-play .map-preview{height:95px!important}
+ #screen-play .difficulty-strip{padding:12px;gap:8px}
+ #screen-play .difficulty-button{padding:7px 3px;font-size:10px}
+ #screen-play .map-info{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.screen.active{animation:none!important}button{transition:none!important}}
 @media(max-width:560px){.event-variant-picker{gap:5px}.event-variant-picker button{padding:8px 5px}.event-variant-picker small{font-size:10px}}

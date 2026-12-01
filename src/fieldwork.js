@@ -137,7 +137,43 @@
     const max=Math.max(0,...rows.map(row=>row.lives));
     return rows.filter(row=>row.lives===max);
   }
+  const marketOffers=Object.freeze([
+    Object.freeze({id:'advance',name:'Adiantamento arriscado',icon:'⚡',speed:.25,count:0,salmon:300,timing:'now',coins:0}),
+    Object.freeze({id:'freight',name:'Caravana lotada',icon:'📦',speed:0,count:.40,salmon:500,timing:'clear',coins:0}),
+    Object.freeze({id:'bounty',name:'Contrato de prestígio',icon:'🏅',speed:.15,count:.25,salmon:0,timing:'victory',coins:60})
+  ]);
+  const marketOffer=id=>marketOffers.find(offer=>offer.id===id);
+  function normalizeMarketDeals(saved,rounds){
+    const seen=new Set();
+    return (Array.isArray(saved)?saved:[]).filter(deal=>{
+      if(!deal||!marketOffer(deal.offerId)||!Number.isInteger(deal.acceptedWave)||deal.acceptedWave<2||deal.acceptedWave>rounds-2||seen.has(deal.acceptedWave))return false;
+      seen.add(deal.acceptedWave);return true;
+    }).slice(0,3).map(deal=>({offerId:deal.offerId,acceptedWave:deal.acceptedWave,
+      cleared:deal.cleared===true,rewarded:deal.rewarded===true}));
+  }
+  function marketModifiers(deals,round){
+    let speed=1,count=1;
+    for(const deal of deals){
+      const offer=marketOffer(deal.offerId);
+      // A deal changes only its two scheduled waves, even when waves overlap.
+      if(offer&&round>deal.acceptedWave&&round<=deal.acceptedWave+2){speed+=offer.speed;count+=offer.count;}
+    }
+    return {speed,count};
+  }
+  function marketAvailability({mode,scenario,wave,rounds,busy,finished,recovering,guest,deals}){
+    if(scenario||!['campaign','random','boss-event'].includes(mode))return 'mode';
+    if(finished)return 'finished';
+    if(guest)return 'host';
+    if(recovering)return 'connection';
+    if(deals.length>=3)return 'limit';
+    if(deals.some(deal=>deal.acceptedWave===wave))return 'round';
+    if(busy)return 'busy';
+    if(wave<2)return 'early';
+    if(wave>rounds-2)return 'late';
+    return '';
+  }
   globalThis.CatoonsFieldwork={period,normalize,advance,discover,discoveries,weeklyGoal,weeklyCoins,intro,weeklyChallenge,normalizeScenarios,awardScenario,
+    marketOffers,marketOffer,normalizeMarketDeals,marketModifiers,marketAvailability,
     mapIdentities,mapWaveRule,firstVictoryXp,leakLeaders,
     normalizeMapObjectives,mapObjectives,mapObjectiveStats,meetsMapObjective,awardMapObjectives};
 })();

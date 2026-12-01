@@ -14,6 +14,7 @@ const expected = `v${version}`;
 const requiredFiles = [
   "index.html",
   "src/game.js",
+  "src/visuals.js",
   "src/events.js",
   "src/fieldwork.js",
   "src/cloud-save.js",

@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.39.0 — identidade visual e leitura de combate
+
+- Ícones SVG próprios para moedas, salmões, latas, navegação e modos; paleta de cores consistente, botões e painéis mais discretos.
+- Navegação principal com Central, Jogar, Coleção e Missões; opções secundárias em Mais. Coleção reúne atalhos para gatinhos, heróis e poderes. Menu acessível por teclado, mouse e toque, inclusive em zoom 125%/150%.
+- As miniaturas dos 14 mapas mostram os trajetos reais, entradas e saídas. Seleção compacta no celular deitado mantém os primeiros mapas e o botão Jogar visíveis.
+- Unidades ganham três estágios de aparência e acessórios diferentes conforme o caminho, com emblemas, mantos e armaduras que preservam o rosto e as skins. A caixa de areia ganha módulos próprios.
+- Efeitos Leves, Equilibrados ou Intensos por aparelho; preferência de movimento reduzido respeitada. Impactos, disparos decorativos e números possuem limites próprios, sem alterar os projéteis ou as regras de combate.
+- Dano próximo é agrupado em janelas curtas, com destaque para críticos; números têm contorno para leitura sobre o mapa. Menos brilho permanente e tremor mais moderado.
+- Acessórios visuais em cache limitado; painéis de poderes e sinergias preservam os botões quando o conteúdo não muda. HUD periódico limitado a 10 atualizações por segundo, com atualização imediata nas ações e mudanças de rodada/vidas.
+
+## v0.38.0 — Mercado de Peixes
+
+- Carrinho opcional na partida com ofertas de risco/recompensa e confirmação dos efeitos totais antes de aceitar. Até 3 negociações por partida e no máximo 1 por rodada; é possível repetir uma oferta em outra rodada.
+- Adiantamento: +300 salmões agora, +25% de velocidade nas próximas duas rodadas. Caravana: +40% de balões nas próximas duas rodadas, +500 salmões ao concluí-las. Prestígio: +15% de velocidade e +25% de balões por duas rodadas, +60 moedas somente na vitória da partida.
+- Riscos simultâneos se somam e afetam apenas balões comuns, sem alterar bosses ou minibosses. Negociações abrem após concluir duas rodadas, entre combates, com pelo menos duas rodadas restantes.
+- Campanha, Caixinha Misteriosa e eventos de bosses. Introdução, desafio semanal, treino e Infinito mantêm suas regras próprias.
+- Checkpoints guardam acordos junto com os salmões; derrotas não pagam recompensas pendentes. No cooperativo, só o anfitrião aceita e cada jogador recebe salmões e moedas próprios, com recibos para evitar duplicação.
+- Janela com histórico dos acordos, riscos acumulados e rodadas afetadas; botões fixos e conteúdo rolável em notebook e celular. Resultado da partida mostra o desfecho dos acordos.
+
 ## v0.37.0 — progressão, identidades dos mapas e bosses
 
 - Primeira vitória de cada mapa/dificuldade dá +80/+130/+210 XP no Fácil/Normal/Difícil. O bônus não se repete e usa as estrelas existentes; o XP normal da partida continua disponível. Convidados recebem seu próprio bônus, sem duplicação por snapshots.

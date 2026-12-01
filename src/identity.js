@@ -62,6 +62,8 @@
     if(!reward?.id||p.honors.seenRewards.includes(reward.id))return false;
     p.honors.seenRewards.push(reward.id);p.honors.seenRewards=p.honors.seenRewards.slice(-240);
     p.salmonCans+=finite(reward.cans);
+    // Market receipts share the existing match reward deduplication, including LAN guests.
+    if(reward.marketCoins===60)p.coins=(Number(p.coins)||0)+60;
     if(reward.bossKill)p.honors.bossKills++;
     if(reward.eventWin)p.honors.eventWins++;
     if(reward.insaneWin)p.honors.insaneWins++;
