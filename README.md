@@ -8,7 +8,7 @@
 
 Objetivos opcionais da campanha solo: até três unidades colocadas, orçamento de salmões e vitória sem vendas. Cada um concede 30 moedas uma vez por mapa e dificuldade. O progresso fica salvo no perfil.
 
-**Status:** Beta público · **Build:** v0.40.0
+**Status:** Beta público · **Build:** v0.40.1
 **Plataformas:** Navegador moderno em computador e celular · Windows x64 via launcher local
 **Idiomas:** Português (Brasil) e English — detectado pelo navegador, com troca manual no jogo
 

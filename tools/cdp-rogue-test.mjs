@@ -18,6 +18,13 @@ async function press(selector,touch){
  if(touch){await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y}]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
  else{await call('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',clickCount:1});}
 }
+async function placeViaMap(touch){
+ await run("document.querySelector('#personal-td-canvas').scrollIntoView({block:'center'})");
+ const p=await run(`(()=>{const t=__CatoonsTest,s=t.state,c=document.querySelector('#personal-td-canvas'),r=c.getBoundingClientRect();for(let y=60;y<570;y+=40)for(let x=80;x<1000;x+=40){if(t.distPath(x,y)<48||t.obstacleAt(x,y,25)||s.towers.some(u=>Math.hypot(u.x-x,u.y-y)<55))continue;const cx=r.x+x*r.width/1100,cy=r.y+y*r.height/620;if(document.elementFromPoint(cx,cy)===c)return{x:cx,y:cy};}return null;})()`);
+ assert(p,'No reachable placement point');
+ if(touch){await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+ else{await call('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});}
+}
 try{
  await call('Runtime.enable');await until('Boolean(window.__CatoonsTest)');await run("localStorage.setItem('catoonsTD_lang','pt')");await reload();
  // Each choice improves one unit and never spends salmon. Paid upgrade paths are blocked.
@@ -64,11 +71,22 @@ try{
  // Actual pointer/touch interaction at notebook, 125%/150% equivalent CSS sizes and phones.
  for(const [width,height,mobile] of [[1366,768,false],[1093,614,false],[911,512,false],[844,390,true],[667,375,true],[390,844,true],[320,568,true]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await call('Emulation.setTouchEmulationEnabled',{enabled:mobile});
-  await run('beginRogue();drawCat();__CatoonsTest.openRogueDraft()');
+  if(width===1366||width===844)for(const mode of ['campaign','random']){
+   const before=await run(`(()=>{fresh();personalTd.loadSelection('grove','easy',${JSON.stringify(mode)});setScreen('game');return{money:__CatoonsTest.state.money,price:${mode==='random'?200:"personalTd.towerPrice('dart')"}};})()`);
+   await press(mode==='random'?'#td-mystery-box':'.td-tower-picker [data-td-tower="dart"]',mobile);await placeViaMap(mobile);
+   assert.equal(await run('__CatoonsTest.state.towers.length'),1,mode+' placement');assert.equal(await run('__CatoonsTest.state.money'),before.money-before.price);
+  }
+  await run('beginRogue()');await press('#td-mystery-box',mobile);
+  assert.equal(await run('__CatoonsTest.state.selected'),'__mystery__','Rogue draw button must arm placement');
+  await placeViaMap(mobile);assert.equal(await run('__CatoonsTest.state.towers.length'),1);assert.equal(await run('__CatoonsTest.state.money'),300);
+  await press('#td-mystery-box',mobile);await press('#td-mystery-box',mobile);assert.equal(await run('__CatoonsTest.state.selected'),null);
+  await press('#td-mystery-box',mobile);await placeViaMap(mobile);assert.equal(await run('__CatoonsTest.state.towers.length'),2);assert.equal(await run('__CatoonsTest.state.money'),100);
+  await run('__CatoonsTest.openRogueDraft()');
   await press('[data-rogue-card]',mobile);await press('#rogue-modal-action',mobile);
   assert.equal(await run('__CatoonsTest.state.rogue.pendingCards'),0);
   await run('__CatoonsTest.state.wave=6;__CatoonsTest.completeRogueStage()');await press('#rogue-modal-action',mobile);
   assert.equal(await run('__CatoonsTest.state.rogue.stage'),1);
+  await press('[data-rogue-reserve]',mobile);await placeViaMap(mobile);assert.equal(await run('__CatoonsTest.state.towers.length'),1);assert.equal(await run('__CatoonsTest.state.rogue.reserve.length'),1);assert.equal(await run('__CatoonsTest.state.money'),100);
   await run(`(()=>{fresh();profile.rogue.owned=[...Rogue.relicIds];profile.rogue.equipped=['sacrifice'];personalTd.loadSelection('grove','easy','campaign');setScreen('game');const s=__CatoonsTest.state;s.money=5000;s.selected='dart';__CatoonsTest.placeTower(150,60);personalTd.startWave();s.spawn=[];const boss=__CatoonsTest.makeBoss(3);boss.id=1;boss.hp=boss.maxHp=1e6;s.enemies=[boss];__CatoonsTest.activateRelic('sacrifice');})()`);
   await press('#relic-confirm-cancel',mobile);assert.equal(await run('__CatoonsTest.state.towers.length'),1);
   await run("__CatoonsTest.activateRelic('sacrifice')");await press('#relic-confirm-accept',mobile);assert.equal(await run('__CatoonsTest.state.towers.length'),0);
@@ -78,5 +96,5 @@ try{
  }
  await run("localStorage.setItem('catoonsTD_lang','en')");await reload();await run("setScreen('rogue')");assert.match(await run("document.querySelector('#screen-rogue').textContent"),/Relic Expedition/);await run('beginRogue();drawCat();__CatoonsTest.openRogueDraft()');assert.match(await run("document.querySelector('#rogue-modal-title').textContent"),/Upgrade cards/);
  assert.deepEqual(errors,[]);
- console.log('OK: valid free cards, tier/paid-upgrade guards, deterministic credit, stage carry, free reserve placement, live/intermission checkpoints, four unlocks only in Extreme, fixed loadout, Fortune, Spear, Temporal Domain, full-map sacrifice with no refund and no duplicate rewards.');
+ console.log('OK: real draw/cancel/map/reserve mouse and touch placement at seven viewports, campaign/random placement, valid free cards, tier guards, stage carry, checkpoints, four unlocks only in Extreme, fixed loadout, four relics and no duplicate rewards.');
 }finally{try{await call('Page.close');}catch{}socket.close();}

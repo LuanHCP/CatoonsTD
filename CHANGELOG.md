@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.40.1 — correção do posicionamento no roguelike
+
+- O botão de sorteio aceita cliques e toques no roguelike; antes, aparecia na tela mas só armava o posicionamento na Caixinha Misteriosa.
+- A reserva usa o mesmo fluxo de seleção dos demais gatinhos, cancelando reposicionamentos anteriores ao escolher outra unidade.
+- Teste de regressão percorre botão, cancelamento, mapa, cobrança e reserva com mouse/toque em sete tamanhos de tela, além da campanha e da Caixinha Misteriosa.
+
 ## v0.40.0 — Travessia das Relíquias
 
 - Roguelike solo com Bosque, Porto, Ponte da Tempestade e Festa na Igreja, seis rodadas por mapa. Vidas, salmões e equipe seguem entre as etapas, com reposicionamento gratuito.

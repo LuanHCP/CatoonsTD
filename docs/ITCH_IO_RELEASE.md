@@ -1,4 +1,4 @@
-# Catoons TD v0.40.0 no itch.io
+# Catoons TD v0.40.1 no itch.io
 
 ## Configuração da página
 
@@ -8,7 +8,7 @@
 | Tipo | HTML |
 | Classificação | Video game |
 | Status | In development |
-| Upload do jogo | `CatoonsTD_v0.40.0_ITCH_HTML5.zip`, marcado para rodar no navegador |
+| Upload do jogo | `CatoonsTD_v0.40.1_ITCH_HTML5.zip`, marcado para rodar no navegador |
 | Exibição | Click to launch in fullscreen |
 | Celular | Mobile friendly após testar a página no aparelho, de preferência deitado |
 | Preço | $0 or Donate, com **US$ 5** como sugestão de apoio |
@@ -16,7 +16,7 @@
 | Tags | Tower Defense, Strategy, Cats, HTML5, 2D |
 | Generative AI Disclosure | Informe o uso de IA generativa nas artes e a assistência de IA no código |
 
-O kit `CatoonsTD_v0.40.0_ITCH_PAGE_KIT.zip` pode ser gerado com `scripts/create_itch_assets.ps1`; inclui a capa, as capturas e este texto. Use a capa em **Cover image** e adicione as capturas na ordem dos nomes.
+O kit `CatoonsTD_v0.40.1_ITCH_PAGE_KIT.zip` pode ser gerado com `scripts/create_itch_assets.ps1`; inclui a capa, as capturas e este texto. Use a capa em **Cover image** e adicione as capturas na ordem dos nomes.
 
 [Guia de upload HTML5](https://itch.io/docs/creators/html5) · [Regras sobre declaração de IA](https://itch.io/docs/creators/quality-guidelines#ai-disclosure) · [Configuração de pagamentos](https://itch.io/docs/creators/payments)
 

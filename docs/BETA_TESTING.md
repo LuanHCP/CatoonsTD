@@ -1,6 +1,6 @@
 # Checklist de Beta / Playtest
 
-## Objetivo — v0.40.0
+## Objetivo — v0.40.1
 
 Validar se os sistemas atuais funcionam juntos antes de adicionar novas mecânicas grandes.
 

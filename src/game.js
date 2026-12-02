@@ -343,8 +343,8 @@ const I18N_EN={
   "s • bosses: lentidão": "s • boss slow",
   "Não causa dano por padrão: prende inimigos comuns e desacelera bosses sem pará-los. Combine com torres de dano.": "Deals no damage by default: roots regular enemies and slows bosses without stopping them. Combine with damage towers.",
   "O último escudo aceita todos os ataques. O Cipó desacelera bosses sem prendê-los.": "The last shield accepts every attack. Vine Cat slows bosses without rooting them.",
-  "NAVEGADOR • v0.40.0 BETA": "BROWSER • v0.40.0 BETA",
-  "🧪 Beta v0.40.0": "🧪 Beta v0.40.0",
+  "NAVEGADOR • v0.40.1 BETA": "BROWSER • v0.40.1 BETA",
+  "🧪 Beta v0.40.1": "🧪 Beta v0.40.1",
   "FICHA DE UPGRADES": "UPGRADE SHEET",
   "CAMINHO": "PATH",
   "EVOLUÇÃO": "PROGRESSION",
@@ -9624,7 +9624,7 @@ canvas.addEventListener('click',e=>{
 
 if($('#td-start'))$('#td-start').onclick=startWave;
 $('#rogue-open-cards').onclick=openRogueDraft;
-$('#rogue-reserve').onclick=e=>{const b=e.target.closest('[data-rogue-reserve]');if(b){state.selected='__reserve:'+b.dataset.rogueReserve;state.selectedTower=null;syncPlacementUi();renderRogueHud();}};
+$('#rogue-reserve').onclick=e=>{const b=e.target.closest('[data-rogue-reserve]');if(b){armPlacement('__reserve:'+b.dataset.rogueReserve);renderRogueHud();}};
 $('#rogue-draft').onclick=e=>{const b=e.target.closest('[data-rogue-card]');if(!b||b.disabled)return;rogueCardSelection=b.dataset.rogueCard;$$('[data-rogue-card]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#rogue-modal-action').disabled=false;};
 $('#rogue-modal-action').onclick=()=>{if(state.rogue?.awaiting)advanceRogueStage();else applyRogueCard(rogueCardSelection);};
 $('#rogue-modal-close').onclick=()=>closeRogueModal(true);
@@ -9783,13 +9783,13 @@ if($('#td-hero-ultimate'))$('#td-hero-ultimate').onclick=e=>{e.stopPropagation()
 if($('#td-hero-buy-level'))$('#td-hero-buy-level').onclick=e=>{e.stopPropagation();buyHeroLevel();};
 
 $('#td-mystery-box').onclick=()=>{
-  if(!isRandom())return;
+  if(!isMystery())return;
   if(state.selected==='__mystery__'){cancelPlacement();return;}
   armPlacement('__mystery__');
   setMsg($t('Escolha um ponto do mapa para revelar o gatinho.'));
 };
 $$('.td-tower-picker [data-td-tower]').forEach(btn=>btn.onclick=()=>{
-  if(isRandom())return;
+  if(isMystery())return;
   const id=btn.dataset.tdTower,t=types[id];
   if(state.repositionTower)cancelReposition(true);
   if(!allowedMatchTower(id)){setMsg(scenario?$t('Gatinho fora da equipe desta missão.'):$T`${t.name} libera no nível ${t.unlockLevel}.`);return;}
