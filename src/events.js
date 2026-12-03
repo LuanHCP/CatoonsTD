@@ -5,7 +5,7 @@
   const mapping={dart:'standard',frost:'standard',burst:'standard',ninja:'standard',boomerang:'standard',mister:'standard',wizard:'magic',vine:'magic',alchemist:'magic',chronomancer:'magic',demonking:'magic',laser:'tech',electric:'tech',sniper:'tech',celestial:'tech',salmon:'support',litter:'support'};
   const bosses={spine:{id:'spine',name:'Almirante Espinha',title:'Maré Blindada',icon:'🦈',color:'#55c7c2'},eclipse:{id:'eclipse',name:'Eclipse Devorador',title:'Banquete do Eclipse',icon:'🌑',color:'#c19aff'}};
   const phaseClass=phase=>['standard','magic','tech','support'][Math.max(0,Math.min(3,(phase||1)-1))];
-  const categoryOf=type=>mapping[type]||'standard';
+  const categoryOf=type=>type==='pilot'?'tech':mapping[type]||'standard';
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function dailyBoss(date=new Date()){
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date),part=type=>parts.find(p=>p.type===type).value;
@@ -23,15 +23,15 @@
       return '<button type="button" data-cat-class="'+c.id+'" aria-pressed="'+pressed+'" class="'+(pressed?'selected':'')+'">'+c.icon+' '+escape(translate(c.name))+'</button>';
     }).join('');
   }
-  function targets(boss,units,pointAt){
+  function targets(boss,units,pointAt,positionOf=unit=>unit){
     if(boss.dead||boss.raidBoss!=='eclipse')return[];
     const p=pointAt(boss.d,boss.path),category=phaseClass(boss.bossPhase);
-    return units.filter(unit=>categoryOf(unit.type)===category&&Math.hypot(unit.x-p.x,unit.y-p.y)<=(boss.auraRadius||150));
+    return units.filter(unit=>{const q=positionOf(unit);return categoryOf(unit.type)===category&&Math.hypot(q.x-p.x,q.y-p.y)<=(boss.auraRadius||150);});
   }
-  function aura(boss,units,dt,pointAt){
+  function aura(boss,units,dt,pointAt,positionOf=unit=>unit){
     if(boss.dead||boss.raidBoss!=='eclipse')return{targets:[],healed:0};
     const warning=Math.max(0,boss.auraWarning||0),activeDt=Math.max(0,dt-warning);boss.auraWarning=Math.max(0,warning-dt);
-    const affected=boss.auraWarning>0?[]:targets(boss,units,pointAt);
+    const affected=boss.auraWarning>0?[]:targets(boss,units,pointAt,positionOf);
     const ceiling=boss.maxHp*(1-((boss.bossPhase||1)-1)*.25);
     const healed=Math.min(Math.max(0,ceiling-boss.hp),boss.maxHp*.0025*Math.min(4,affected.length)*activeDt);
     boss.hp+=healed;boss.healedTotal=(boss.healedTotal||0)+healed;boss.auraCount=affected.length;boss.auraHealRate=affected.length?boss.maxHp*.0025*Math.min(4,affected.length):0;

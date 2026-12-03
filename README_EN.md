@@ -14,7 +14,9 @@ First victories on each map/difficulty grant a one-time +80/+130/+210 XP bonus. 
 
 Optional solo campaign objectives: place at most three units, stay within a salmon budget and win without selling. Each awards 30 coins once per map and difficulty. Progress is saved in the profile.
 
-**Status:** Public Beta · **Build:** v0.40.1
+**Status:** Public Beta · **Build:** v0.41.0
+
+New in v0.41.0: Astro Cat with three upgrade paths; Necromancer, King's Revenge and Sovereign of Fear paths for the Demon King; campaign lengths of 20/35/50/60 by map category and five progressive Colossi. Existing checkpoints keep their previous round limits. Expedition sharing, instincts, interactive scenery and a modular event boss remain future designs.
 
 **Relic Expedition:** a solo roguelike across four six-round maps. Random kittens cost 200 salmon; upgrades come only from cards. Lives and team carry across stages, with free redeployment and a separate checkpoint. Clear Extreme stages to earn four permanent relics, then equip up to two for campaign. Relics use simulation time; Mutual Sacrifice consumes the entire defense without refunds and deals 10× current team DPS to every enemy present. In campaign co-op, the host chooses and activates the shared relic loadout.
 

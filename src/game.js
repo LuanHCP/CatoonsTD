@@ -3,6 +3,7 @@ const EventRules=window.CatoonsEvents;
 const Fieldwork=window.CatoonsFieldwork;
 const Visuals=window.CatoonsVisuals;
 const Rogue=window.CatoonsRogue;
+const Expansion=window.CatoonsExpansion;
 let rogueVariant='normal';
 let collectionClass='all',matchClass='all';
 // ===== i18n (v0.29.0) =====
@@ -17,6 +18,7 @@ const I18N_LANG=(()=>{
   return /^pt/i.test(nav)?'pt':'en';
 })();
 const I18N_EN={
+  ...Expansion.english,
   "Roguelike e relíquias":"Roguelike and relics",
   "EXPEDIÇÃO SOLO":"SOLO EXPEDITION","Travessia das Relíquias":"Relic Expedition",
   "Quatro mapas. Uma reserva de vidas. Gatinhos aleatórios e aprimoramentos conquistados por cartas.":"Four maps. One shared life pool. Random kittens and upgrades earned through cards.",
@@ -343,8 +345,8 @@ const I18N_EN={
   "s • bosses: lentidão": "s • boss slow",
   "Não causa dano por padrão: prende inimigos comuns e desacelera bosses sem pará-los. Combine com torres de dano.": "Deals no damage by default: roots regular enemies and slows bosses without stopping them. Combine with damage towers.",
   "O último escudo aceita todos os ataques. O Cipó desacelera bosses sem prendê-los.": "The last shield accepts every attack. Vine Cat slows bosses without rooting them.",
-  "NAVEGADOR • v0.40.1 BETA": "BROWSER • v0.40.1 BETA",
-  "🧪 Beta v0.40.1": "🧪 Beta v0.40.1",
+  "NAVEGADOR • v0.41.0 BETA": "BROWSER • v0.41.0 BETA",
+  "🧪 Beta v0.41.0": "🧪 Beta v0.41.0",
   "FICHA DE UPGRADES": "UPGRADE SHEET",
   "CAMINHO": "PATH",
   "EVOLUÇÃO": "PROGRESSION",
@@ -389,10 +391,10 @@ const I18N_EN={
   "Amo jogar minecraft por 14h seguidas": "I love playing Minecraft for 14 hours straight",
   "Gatinho Mister, 999 salmões": "Mister Kitten, 999 salmon",
   "Fácil": "Easy",
-  "Começa com 🐟 350 salmões. +3 vidas, menos rodadas e sem blindados.": "Starts with 🐟 350 salmon. +3 lives, fewer rounds and no armored enemies.",
+  "Começa com 🐟 350 salmões. +3 vidas e sem blindados. Rodadas definidas pela categoria do mapa.": "Starts with 🐟 350 salmon. +3 lives and no armored enemies. Map category determines the round limit.",
   "Começa com 🐟 350 salmões. Ondas mais cheias, inimigos mais rápidos e blindados a partir daqui.": "Starts with 🐟 350 salmon. Fuller waves, faster enemies and armored enemies from here on.",
   "Difícil": "Hard",
-  "Começa com 🐟 350 salmões. Inimigos muito rápidos, mais rodadas e margem pequena para erro.": "Starts with 🐟 350 salmon. Very fast enemies, more rounds and little room for error.",
+  "Começa com 🐟 350 salmões. Inimigos muito rápidos e margem pequena para erro. Rodadas definidas pela categoria do mapa.": "Starts with 🐟 350 salmon. Very fast enemies and little room for error. Map category determines the round limit.",
   "Bosque dos Gatinhos": "Kitten Grove",
   "Curvas abertas, árvores iluminadas e um grande gancho ao redor do bosque central — o mapa mais simples para aprender as tropas.": "Wide curves, glowing trees and a big hook around the central grove — the simplest map for learning your troops.",
   "Serra Felina": "Feline Ridge",
@@ -1723,9 +1725,9 @@ const SAVE_KEY = 'catoonsTD_v066';
 const PREVIOUS_SAVE_KEYS = ['catoonsTD_v065','catoonsTD_v064','catoonsTD_v063','catoonsTD_v062','catoonsTD_v061','catoonsTD_v060','catoonsTD_v050','luanCatDefense_v030','luanCatDefense_v020'];
 
 const difficulties = {
-  easy:   {name:$t('Fácil'),  star:'★', hp:.90, speed:1.00, startMoney:1.00, extraLives:3, waveReward:.78, xpMultiplier:1.00, coinMultiplier:1.00, clearXp:80,  roundsDelta:-4, description:$t('Começa com 🐟 350 salmões. +3 vidas, menos rodadas e sem blindados.')},
+  easy:   {name:$t('Fácil'),  star:'★', hp:.90, speed:1.00, startMoney:1.00, extraLives:3, waveReward:.78, xpMultiplier:1.00, coinMultiplier:1.00, clearXp:80,  roundsDelta:-4, description:$t('Começa com 🐟 350 salmões. +3 vidas e sem blindados. Rodadas definidas pela categoria do mapa.')},
   normal: {name:'Normal', star:'★', hp:1.00, speed:1.12, startMoney:.90, extraLives:0, waveReward:.86, xpMultiplier:1.25, coinMultiplier:1.35, clearXp:130, roundsDelta:0,  description:$t('Começa com 🐟 350 salmões. Ondas mais cheias, inimigos mais rápidos e blindados a partir daqui.')},
-  hard:   {name:$t('Difícil'),star:'★', hp:1.16, speed:1.28, startMoney:.78, extraLives:-3,waveReward:.95, xpMultiplier:1.55, coinMultiplier:1.75, clearXp:210, roundsDelta:5,  description:$t('Começa com 🐟 350 salmões. Inimigos muito rápidos, mais rodadas e margem pequena para erro.')}
+  hard:   {name:$t('Difícil'),star:'★', hp:1.16, speed:1.28, startMoney:.78, extraLives:-3,waveReward:.95, xpMultiplier:1.55, coinMultiplier:1.75, clearXp:210, roundsDelta:5,  description:$t('Começa com 🐟 350 salmões. Inimigos muito rápidos e margem pequena para erro. Rodadas definidas pela categoria do mapa.')}
 };
 const difficultyOrder = ['easy','normal','hard'];
 const TOWER_LIMIT_PER_TYPE = 4;
@@ -1934,7 +1936,7 @@ const MAP_CATEGORIES=[
 
 const mapArtUrl=id=>`assets/maps/${id}.webp`;
 const mapPreviewArt=id=>`<img class="map-preview-image" src="${mapArtUrl(id)}" alt="" decoding="async" width="1320" height="744">${maps[id]?Visuals.routePreview(maps[id],$t('Trajeto dos balões')):''}`;
-const catArtUrl=id=>`assets/gatinhos/${id}.webp`;
+const catArtUrl=id=>`assets/gatinhos/${id}.${id==='pilot'?'svg':'webp'}`;
 const artImages=new Map();
 function loadArt(url){
   if(!artImages.has(url)){
@@ -1988,13 +1990,15 @@ const TIERS=[
 function tierIndex(hp){return Math.max(0,Math.min(TIERS.length-1,Math.ceil(hp)-1));}
 function tierOf(hp){return TIERS[tierIndex(hp)];}
 
-// map.rounds is the Normal baseline; cada dificuldade soma/subtrai rodadas via roundsDelta.
-function mapRounds(mapId,diffId){
+// New campaigns use the map category. Version 0 preserves checkpoint round limits.
+function mapRounds(mapId,diffId,version=1){
+  if(version>=1)return Expansion.rounds[mapCategoryForMap(mapId).id];
   const map=maps[mapId]||maps.grove,diff=difficulties[diffId]||difficulties.normal;
   return Math.max(8,map.rounds+(diff.roundsDelta||0));
 }
 
 const types = {
+  pilot:{name:$t('Gato Astro'),icon:'🚀',role:$t('Patrulha aérea / 3 caminhos'),special:$t('Uma nave tripulada patrulha o mapa com tiros leves e rápidos. A plataforma marca sua posição de seleção. Resgate Orbital devolve balões comuns à entrada; chefes são imunes.'),cost:360,unlockLevel:7,limit:2,range:170,globalRange:true,rate:.18,damage:.65,color:'#88d8ee',fur:'#d3a46f',accent:'#98e1e8',shot:'pilot'},
   dart:   {name:$t('Gatinho Dardo'), icon:'🐱', role:$t('Versátil / 3 caminhos'), special:$t('Possui árvore própria de upgrades: Arqueiro, Lanceiro de Fogo ou Suporte. Pode usar até 2 caminhos; um chega ao T5 e o secundário ao T3.'), cost:70, unlockLevel:1, range:116, rate:.56, damage:1.55, color:'#f3bf67', fur:'#d8a56f', accent:'#f3bf67', shot:'dart'},
   frost:  {name:$t('Gato Gelinho'), icon:'❄️', role:$t('Controle em área'), special:$t('FULL AOE: a cada ataque acerta e reduz a velocidade de todos os alvos válidos dentro do alcance.'), cost:95, unlockLevel:1, range:104, rate:.94, damage:.84, slow:2.0, fullAoe:true, color:'#70caea', fur:'#ffffff', accent:'#70caea', shot:'snow'},
   burst:  {name:$t('Gato Bombinha'), icon:'💥', role:$t('Blindagem + área / 3 caminhos'), special:$t('Sempre quebra blindagem (incluindo pesados e camuflados-revelados) e causa dano em área. Possui árvore própria: Barril Reforçado, Fragmentação ou Nuvem Tóxica. Pode usar até 2 caminhos; um chega ao T5 e o secundário ao T3.'), cost:140, unlockLevel:1, range:138, rate:1.12, damage:3.10, splash:58, color:'#ff7180', fur:'#6f6265', accent:'#ff7180', shot:'bomb', breaksArmor:true},
@@ -2460,6 +2464,7 @@ const LITTER_PATHS=[
 // A coleção usa as mesmas definições da partida para que nomes, preços e efeitos
 // nunca fiquem diferentes entre a ficha do gatinho e a árvore comprável no mapa.
 const COLLECTION_TOWER_PATHS={
+  demonking:Expansion.definitions('demonking',$t),pilot:Expansion.definitions('pilot',$t),
   dart:DART_PATHS,sniper:SNIPER_PATHS,frost:FROST_PATHS,vine:VINE_PATHS,burst:BURST_PATHS,
   ninja:NINJA_PATHS,laser:LASER_PATHS,wizard:WIZARD_PATHS,electric:ELECTRIC_PATHS,celestial:CELESTIAL_PATHS,litter:LITTER_PATHS
 };
@@ -2527,7 +2532,7 @@ function renderRoomLevelBadges(){
 const MYSTERY_BOX_COST=200;
 const MYSTERY_START_MONEY=380;
 const LOBBY_SCREENS=['hub','play','event','profile','cosmetics','cats','heroes','powers','tutorial','missions','training','rogue'];
-const CHECKPOINT_FIELDS=['map','difficulty','mode','eventVariant','eventBossId','matchId','wave','lastClearedWave','lastFarmPaidWave','lives','gameSpeed','nextTowerId','nextEnemyId','hero','towers','soldTowers','bossHealing','progressAwards','effects','masterySession','unitPlacedThisMatch','shadowBloons','airstrikes','bombs','worstLeak','objectivesVersion','eventRulesVersion','leakTotals','leakReportComplete','marketDeals','rogue','relics'];
+const CHECKPOINT_FIELDS=['map','difficulty','mode','eventVariant','eventBossId','matchId','wave','lastClearedWave','lastFarmPaidWave','lives','gameSpeed','nextTowerId','nextEnemyId','hero','towers','soldTowers','bossHealing','progressAwards','effects','masterySession','unitPlacedThisMatch','shadowBloons','airstrikes','bombs','worstLeak','objectivesVersion','eventRulesVersion','leakTotals','leakReportComplete','marketDeals','rogue','relics','campaignRulesVersion','startingLives'];
 function normalizeCheckpoints(saved){
   const slots={};
   for(const mode of CHECKPOINT_MODES){
@@ -2536,7 +2541,7 @@ function normalizeCheckpoints(saved){
     const run=mode==='rogue'?Rogue.normalizeRun(slot.rogue,Object.keys(types)):null;
     if(mode==='rogue'&&(!run||Rogue.maps[run.stage]!==slot.map||run.reserve.length+(slot.towers?.length||0)>6))continue;
     if(mode==='rogue'&&(Boolean(slot.wave===6)!==run.awaiting||slot.difficulty!==(run.variant==='extreme'?'hard':'normal')||slot.hero))continue;
-    const rounds=mode==='rogue'?6:mode==='boss-event'?EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).rounds:mapRounds(slot.map,slot.difficulty);
+    const rounds=mode==='rogue'?6:mode==='boss-event'?EventRules.eventFormat(slot.eventVariant,slot.eventRulesVersion??0).rounds:mapRounds(slot.map,slot.difficulty,slot.campaignRulesVersion??0);
     if(typeof slot.matchId!=='string'||!slot.matchId||!Number.isInteger(slot.wave)||slot.wave<0||slot.wave>=rounds&&!(run?.awaiting&&slot.wave===6))continue;
     if(!Number.isFinite(slot.money)||slot.money<0||!Number.isFinite(slot.lives)||slot.lives<=0||!Number.isFinite(slot.savedAt))continue;
     if(mode==='boss-event'&&(!Object.hasOwn(EventRules.bosses,slot.eventBossId)||!['easy','normal','insane'].includes(slot.eventVariant)))continue;
@@ -2551,7 +2556,7 @@ function normalizeCheckpoints(saved){
 function cloneDefaultProfile(){
   const p=JSON.parse(JSON.stringify(DEFAULT_PROFILE));window.CatoonsIdentity.normalize(p);
   p.missions=Fieldwork.normalize();p.scenarios=Fieldwork.normalizeScenarios();p.discoveries=[];p.checkpoints={};
-  p.rogue=Rogue.normalizeProfile();
+  p.rogue=Rogue.normalizeProfile();p.mastery.pilot={level:1,xp:0,maxRewardClaimed:false};
   return p;
 }
 function requiredXp(level){ return Math.round(100*Math.pow(1.30,Math.max(0,level-1))); }
@@ -2703,6 +2708,7 @@ let heroCollectionSelection=profile.selectedHero||'king';
 const MASTERY_MAX_LEVEL=50;
 const MASTERY_MAX_COINS=500;
 const MASTERY_ABILITIES={
+  pilot:{name:$t('Órbita de Emergência'),icon:'🚀',cooldown:75,description:$t('Patrulha acelerada: +35% de cadência por 10 segundos.')},
   mister:{name:$t('Só mais uma partida'),icon:'🎮',cooldown:60,description:$t('Mister promete que vai ajudar: volta a dar 1 de dano por 10 segundos antes de voltar pro Minecraft.')},
   dart:{name:$t('Chuva de Dardos'),icon:'🌧️',cooldown:40,description:$t('Todos os inimigos no mapa recebem 50% do dano atual deste Dardo.')},
   sniper:{name:$t('Tiro de Execução'),icon:'💥',cooldown:30,description:$t('Dispara no inimigo de maior vida e causa 10× o dano atual do Sniper.')},
@@ -3194,9 +3200,9 @@ function infiniteBestFor(mapId,diffId){
 function mapObjectiveTitle(id){
   return $t({trio:'Equipe enxuta',budget:'Economia de salmões',noSales:'Sem despedidas'}[id]);
 }
-function mapObjectiveMarkup(map,difficulty,{stats=null,victory=false,earned=[]}={}){
+function mapObjectiveMarkup(map,difficulty,{stats=null,victory=false,earned=[],rounds=null}={}){
   const completed=profile.maps[map].objectives[difficulty];
-  const objectives=Fieldwork.mapObjectives(mapRounds(map,difficulty),towerPriceMultiplier(map));
+  const objectives=Fieldwork.mapObjectives(rounds??mapRounds(map,difficulty),towerPriceMultiplier(map));
   const rows=objectives.map(o=>{
     const fresh=earned.some(reward=>reward.id===o.id),done=completed.includes(o.id);
     const met=stats&&Fieldwork.meetsMapObjective(o,stats);
@@ -4212,7 +4218,7 @@ function initPersonalTd(){
     map:'grove',difficulty:'easy',mode:'campaign',eventVariant:'normal',eventBossId:'spine',soldTowers:[],bossHealing:0,matchPlayers:1,matchId:'',progressAwards:[],connectionPaused:false,money:720,lives:25,wave:0,lastClearedWave:0,lastFarmPaidWave:0,selected:null,selectedTower:null,selectedHero:false,repositionTower:null,hero:null,
     nextTowerId:1,nextEnemyId:1,paused:false,menuOpen:false,defeatShown:false,gameSpeed:1,waveActive:false,completed:false,rewardGranted:false,
     enemies:[],towers:[],shots:[],spawn:[],shadowBloons:[],pulses:[],lightning:[],airstrikes:[],bombs:[],floatTexts:[],particles:[],impactFx:[],muzzleFx:[],particleTimer:0,screenShake:0,last:0,
-    pendingClearCash:0,pendingWaveXp:0,paidMilestones:new Set(),worstLeak:null,eventRulesVersion:EVENT_RULES_VERSION,leakTotals:{},leakReportComplete:true,marketDeals:[],rogue:null,relics:Rogue.newRelics([]),
+    pendingClearCash:0,pendingWaveXp:0,paidMilestones:new Set(),worstLeak:null,eventRulesVersion:EVENT_RULES_VERSION,leakTotals:{},leakReportComplete:true,campaignRulesVersion:1,startingLives:1,marketDeals:[],rogue:null,relics:Rogue.newRelics([]),
     masteryXpGranted:false,masterySession:Object.fromEntries(Object.keys(types).map(id=>[id,{used:false,damage:0,pops:0,income:0,actions:0}])),
     effects:{frenzy:0,focus:0,blizzard:0},powerUiClock:0,synergyAnnounced:{},
     playtest:{visible:false,frames:0,fps:0,lastFpsAt:performance.now(),lastPanelAt:0},
@@ -4252,7 +4258,7 @@ function initPersonalTd(){
       paused:state.paused,defeatShown:state.defeatShown,gameSpeed:state.gameSpeed,waveActive:state.waveActive,completed:state.completed,
       rewardGranted:state.rewardGranted,pendingClearCash:state.pendingClearCash,pendingWaveXp:state.pendingWaveXp,
       paidMilestones:[...state.paidMilestones],effects:state.effects,hero:state.hero,
-      worstLeak:state.defeatShown?state.worstLeak:null,eventRulesVersion:state.eventRulesVersion,marketDeals:state.marketDeals,relics:state.relics,
+      worstLeak:state.defeatShown?state.worstLeak:null,eventRulesVersion:state.eventRulesVersion,campaignRulesVersion:state.campaignRulesVersion,startingLives:state.startingLives,marketDeals:state.marketDeals,relics:state.relics,
       leakTotals:state.defeatShown?state.leakTotals:{},leakReportComplete:state.leakReportComplete,
       towers:state.towers,enemies:state.enemies,spawn:state.spawn,shadowBloons:state.shadowBloons,
       pulses:state.pulses.slice(-24),lightning:state.lightning.slice(-24),airstrikes:state.airstrikes.slice(-12),bombs:state.bombs.slice(-20),
@@ -4271,7 +4277,7 @@ function initPersonalTd(){
     const mapChanged=state.map!==next.map||state.mode!==next.mode;
     const localSelection={selected:state.selected,selectedTower:state.selectedTower,selectedHero:state.selectedHero,repositionTower:state.repositionTower};
     Object.assign(state,next);
-    state.relics=Rogue.normalizeRelics(next.relics);
+    state.relics=Rogue.normalizeRelics(next.relics);state.campaignRulesVersion=next.campaignRulesVersion??0;state.startingLives=next.startingLives||Math.max(1,currentMap().lives+currentDifficulty().extraLives);
     state.marketDeals=Fieldwork.normalizeMarketDeals(next.marketDeals,matchRounds());
     state.paidMilestones=new Set(next.paidMilestones||[]);
     state.shots=[];state.floatTexts=[];state.particles=[];state.impactFx=[];state.muzzleFx=[];
@@ -4314,7 +4320,7 @@ function initPersonalTd(){
       }else if(action==='sell'&&ownedTower())sellSelectedTower();
       else if(action==='upgrade'&&ownedTower())upgradeTower();
       else if(action==='upgradePath'&&ownedTower()){
-        const handlers={dart:upgradeDartPath,sniper:upgradeSniperPath,frost:upgradeFrostPath,vine:upgradeVinePath,burst:upgradeBurstPath,ninja:upgradeNinjaPath,laser:upgradeLaserPath,wizard:upgradeWizardPath,electric:upgradeElectricPath,celestial:upgradeCelestialPath,litter:upgradeLitterPath};
+        const handlers={dart:upgradeDartPath,sniper:upgradeSniperPath,frost:upgradeFrostPath,vine:upgradeVinePath,burst:upgradeBurstPath,ninja:upgradeNinjaPath,laser:upgradeLaserPath,wizard:upgradeWizardPath,electric:upgradeElectricPath,celestial:upgradeCelestialPath,litter:upgradeLitterPath,demonking:upgradeExpansionPath,pilot:upgradeExpansionPath};
         const tower=selectedTower();if(tower&&handlers[tower.type])handlers[tower.type](Number(data.path));
       }else if(action==='priority'&&ownedTower()){
         const tower=selectedTower();tower.priority=TARGET_PRIORITIES.includes(data.priority)?data.priority:'first';
@@ -4395,6 +4401,7 @@ function initPersonalTd(){
   function isRandom(){return state.mode==='random';}
   function isRogue(){return state.mode==='rogue';}
   function isMystery(){return isRandom()||isRogue();}
+  function expandedCampaign(){return state.campaignRulesVersion>=1&&!scenario&&!isInfinite()&&!isBossEvent()&&!isTraining();}
   function isBossEvent(){return state.mode==='boss-event';}
   function isTraining(){return state.mode==='training';}
   function startScenario(mode){
@@ -4440,7 +4447,7 @@ function initPersonalTd(){
     for(const tower of state.towers)tower.elevated=Boolean(perchAt(tower.x,tower.y));
     state.money=slot.money;state.missionSettledWave=slot.wave;
     state.objectivesVersion=slot.objectivesVersion??0;
-    state.eventRulesVersion=slot.eventRulesVersion??0;
+    state.eventRulesVersion=slot.eventRulesVersion??0;state.campaignRulesVersion=slot.campaignRulesVersion??0;state.startingLives=slot.startingLives||Math.max(1,currentMap().lives+currentDifficulty().extraLives);
     state.leakTotals=slot.leakTotals||{};state.leakReportComplete=slot.leakReportComplete===true;
     state.marketDeals=Fieldwork.normalizeMarketDeals(slot.marketDeals,matchRounds());
     state.relics=Rogue.normalizeRelics(slot.relics);
@@ -4467,7 +4474,7 @@ function initPersonalTd(){
     state.pendingPowers={};
   }
   function eventRules(){return EventRules.eventFormat(state.eventVariant,state.eventRulesVersion??0);}
-  function matchRounds(){return scenario?.rounds||(isBossEvent()?eventRules().rounds:mapRounds(state.map,state.difficulty));}
+  function matchRounds(){return scenario?.rounds||(isBossEvent()?eventRules().rounds:mapRounds(state.map,state.difficulty,state.campaignRulesVersion));}
   function mapWaveRule(round,index){
     return !scenario&&!isBossEvent()&&!isTraining()&&!isInfinite()
       ?Fieldwork.mapWaveRule(state.map,round,index,matchRounds(),state.difficulty):{};
@@ -4529,7 +4536,7 @@ function initPersonalTd(){
     try{
       if(card.kind==='adapt')t.rogueAdapt=true;
       else if(card.kind==='level')upgradeTower();
-      else({dart:upgradeDartPath,sniper:upgradeSniperPath,frost:upgradeFrostPath,vine:upgradeVinePath,burst:upgradeBurstPath,ninja:upgradeNinjaPath,laser:upgradeLaserPath,wizard:upgradeWizardPath,electric:upgradeElectricPath,celestial:upgradeCelestialPath,litter:upgradeLitterPath})[t.type](card.path);
+      else({dart:upgradeDartPath,sniper:upgradeSniperPath,frost:upgradeFrostPath,vine:upgradeVinePath,burst:upgradeBurstPath,ninja:upgradeNinjaPath,laser:upgradeLaserPath,wizard:upgradeWizardPath,electric:upgradeElectricPath,celestial:upgradeCelestialPath,litter:upgradeLitterPath,demonking:upgradeExpansionPath,pilot:upgradeExpansionPath})[t.type](card.path);
     }finally{rogueCardApplying=false;state.selectedTower=selected;}
     if(before===JSON.stringify([t.paths,t.level,t.rogueAdapt]))return false;
     state.rogue.pendingCards--;state.rogue.draft=null;captureCheckpoint();saveProfile();
@@ -4887,6 +4894,7 @@ function initPersonalTd(){
   }
 
   function hasLineOfSight(tower,point){
+    if(tower.type==='pilot')return true;
     if(tower&&tower.elevated)return true;
     return !currentObstacles().some(o=>segmentHitsCircle(tower.x,tower.y,point.x,point.y,o.x,o.y,o.r));
   }
@@ -4964,7 +4972,7 @@ function initPersonalTd(){
     const objectivePanel=$('#match-map-objectives');
     objectivePanel.hidden=!isObjectiveCampaign();
     if(!objectivePanel.hidden)$('#match-map-objectives-list').innerHTML=state.objectivesVersion===1
-      ?mapObjectiveMarkup(state.map,state.difficulty,{stats:objectiveStats()})
+      ?mapObjectiveMarkup(state.map,state.difficulty,{stats:objectiveStats(),rounds:matchRounds()})
       :'<p class="objective-help">'+$t('Os objetivos estarão disponíveis na próxima partida. Este save é de uma versão anterior.')+'</p>';
     $('#menu-save-lobby').hidden=!canCheckpoint();
     $('#menu-lobby').hidden=canCheckpoint();
@@ -5735,6 +5743,8 @@ function initPersonalTd(){
     if(t.type==='electric')return electricBaseStats(t);
     if(t.type==='celestial')return celestialBaseStats(t);
     if(t.type==='litter')return litterBaseStats(t);
+    if(t.type==='demonking')return Expansion.demonStats(types.demonking,t,state.lives,state.startingLives);
+    if(t.type==='pilot')return Expansion.pilotStats(types.pilot,t);
     const base=types[t.type],step=Math.max(0,(t.level||1)-1);
     const normalRate=Math.max(base.rate*.48,base.rate*Math.pow(.82,step));
     const rootRate=base.rootHold?Math.max(base.minRate||4,base.rate-step*((base.rate-(base.minRate||4))/Math.max(1,MAX_LEVEL-1))):normalRate;
@@ -5766,12 +5776,13 @@ function initPersonalTd(){
 
   // Buffs iguais não acumulam entre vários Dardos de Suporte: vale o maior buff local recebido.
   function supportBonusesFor(target){
+    const q=combatPosition(target);
     let damage=0,range=0,attack=0,salmon=0;
     for(const source of state.towers){
       if(source.id===target.id||source.type!=='dart'||source.eclipseStunned)continue;
       const st=dartBaseStats(source);
       if(!st.supportAuraRadius)continue;
-      if(Math.hypot(source.x-target.x,source.y-target.y)>st.supportAuraRadius)continue;
+      if(Math.hypot(source.x-q.x,source.y-q.y)>st.supportAuraRadius)continue;
       damage=Math.max(damage,st.supportDamage||0);
       range=Math.max(range,st.supportRange||0);
       attack=Math.max(attack,st.supportAttack||0);
@@ -5797,7 +5808,7 @@ function initPersonalTd(){
     const out={damage:0,range:0,attack:0,salmon:0};
     const h=state.hero;if(!h)return out;
     const hs=heroStats(h);if(!hs)return out;
-    const dist=Math.hypot(h.x-target.x,h.y-target.y),inside=hs.auraRange&&dist<=hs.auraRange;
+    const q=combatPosition(target),dist=Math.hypot(h.x-q.x,h.y-q.y),inside=hs.auraRange&&dist<=hs.auraRange;
     if(h.type==='king'){
       if(inside){out.range+=.10;out.attack+=.10;if((h.commandTimer||0)>0){out.damage+=.25;out.attack+=.25;}}
       if((h.ultimateTimer||0)>0){out.damage+=.20;out.range+=.20;out.attack+=.20;}
@@ -5847,6 +5858,7 @@ function initPersonalTd(){
     st.sourceTowerId=t.id;
     st.sourceType=t.type;
     if(t.type==='mister'){st.damage=t.misterQuit?0:1;st.range=5;st.rate=1;st.detectsCamo=false;st.breaksArmor=false;st.misterQuit=Boolean(t.misterQuit);}
+    if(t.colossusSuppression)st.rate*=1.25;
     if(isRogue()&&t.rogueAdapt){st.detectsCamo=true;st.breaksArmor=true;}
     return st;
   }
@@ -6218,6 +6230,22 @@ function initPersonalTd(){
     root.onclick=e=>{const btn=e.target.closest('[data-litter-path]');if(!btn||btn.disabled)return;e.stopPropagation();upgradeLitterPath(Number(btn.dataset.litterPath));};
   }
 
+  function upgradeExpansionPath(path){
+    if(isRogue()&&!rogueCardApplying){openRogueDraft();return;}
+    const t=selectedTower();if(!t||!['pilot','demonking'].includes(t.type))return;
+    if(requestLanAction('upgradePath',{towerId:t.id,path} ))return;
+    const lock=Expansion.lock(t,path);if(lock){setMsg($t(lock));return;}
+    const p=Expansion.unitPaths(t),tier=COLLECTION_TOWER_PATHS[t.type][path].tiers[p[path]],cost=upgradePrice(tier.cost);
+    if(state.money<cost)return;state.money-=cost;t.spent=(t.spent||towerPrice(t.type,state.map))+cost;p[path]++;t.paths=p;
+    t[t.type+'MainPath']=p.findIndex(n=>n>=4);t[t.type+'LastPath']=path;
+    updateUpgradePanel();updateStats();if(captureCheckpoint())saveProfile(false);
+  }
+  function renderExpansionTree(t){
+    const root=$('#dart-upgrade-tree'),p=Expansion.unitPaths(t);
+    renderTreeHTML(root,renderPathCards(t,COLLECTION_TOWER_PATHS[t.type],p,Expansion.lock,'data-expansion-path',p.findIndex(n=>n>=4)));
+    root.onclick=e=>{const b=e.target.closest('[data-expansion-path]');if(!b||b.disabled)return;e.stopPropagation();upgradeExpansionPath(Number(b.dataset.expansionPath));};
+  }
+
   const NO_PRIORITY_TYPES=['salmon','frost','vine','litter'];
   function updatePriorityRow(t){
     const row=$('#td-priority-row'),select=$('#td-priority');
@@ -6251,10 +6279,16 @@ function initPersonalTd(){
     if(perf)perf.textContent=towerPerformanceText(t);
     if(sellBtn)sellBtn.textContent=$T`🐟 Vender ${towerRefund(t)}`;
     if(moveBtn)moveBtn.textContent=$t('↔ Reposicionar');
-    if(abilityBtn){const level=matchMasteryLevel(t.type),ab=MASTERY_ABILITIES[t.type];abilityBtn.hidden=level<50;abilityBtn.disabled=(t.masteryAbilityCd||0)>0;abilityBtn.textContent=level>=50?`${ab.icon} ${ab.name}${(t.masteryAbilityCd||0)>0?` • ${Math.ceil(t.masteryAbilityCd)}s`:''}`:$t('⭐ Habilidade Nv.50');}
+    if(abilityBtn){const level=matchMasteryLevel(t.type),ab=MASTERY_ABILITIES[t.type];abilityBtn.hidden=level<50||!ab;abilityBtn.disabled=(t.masteryAbilityCd||0)>0;abilityBtn.textContent=level>=50&&ab?`${ab.icon} ${ab.name}${(t.masteryAbilityCd||0)>0?` • ${Math.ceil(t.masteryAbilityCd)}s`:''}`:$t('⭐ Habilidade Nv.50');}
     updatePriorityRow(t);
     const st=towerStats(t);
 
+    if(['demonking','pilot'].includes(t.type)){
+      tree.hidden=false;bar?.classList.add('dart-mode');btn.hidden=true;
+      const p=Expansion.unitPaths(t);name.textContent=st.name+' · '+$t('árvore de especialização');
+      stats.textContent=$t('Dano')+' '+st.damage.toFixed(2)+' · '+(1/st.rate).toFixed(2)+'/s · '+p.map((n,i)=>(i+1)+':T'+n).join(' / ')+(t.type==='demonking'?' · '+$t('Vingança')+' ×'+st.revengeMultiplier.toFixed(2):' · '+$t('Alcance GLOBAL'));
+      renderExpansionTree(t);return;
+    }
     if(t.type==='dart'){
       if(tree)tree.hidden=false;if(bar)bar.classList.add('dart-mode');btn.hidden=true;
       const p=dartPaths(t),active=p.filter(v=>v>0).length;
@@ -6488,7 +6522,7 @@ function initPersonalTd(){
       const k=enemyKind(round,i);
       if(k!=='normal')kinds.add(k);
     }
-    const boss=isBossEvent()?eventRules().bossRounds.includes(round):!isInfinite()&&round===matchRounds();
+    const boss=isBossEvent()?eventRules().bossRounds.includes(round):!isInfinite()&&(round===matchRounds()||expandedCampaign()&&Boolean(Expansion.encounter(round)));
     return{tier:tierOf(waveHp(round)).name,kinds,boss};
   }
 
@@ -6518,7 +6552,7 @@ function initPersonalTd(){
     if(!scenario?.weekKey&&needsCamo&&!earlier.has('camo')&&!earlier.has('camoArmored'))news.push($t('🥷 Primeiros camuflados: prepare um Sniper ou detecção'));
     if(!scenario?.weekKey&&needsArmor&&!['armored','heavyArmored','camoArmored'].some(kind=>earlier.has(kind)))news.push($t('🛡️ Primeiros blindados: prepare um Bombinha ou quebra de blindagem'));
     for(const kind of upcoming.kinds)if(!previous.kinds.has(kind))news.push(waveKindLabels[kind]||kind);
-    if(upcoming.boss)news.push(scenario===Fieldwork.intro?'👑 '+$t('Mini Dirigível'):isBossEvent()?EventRules.bosses[state.eventBossId].icon+' '+EventRules.bosses[state.eventBossId].name:'👑 BOSS');
+    if(upcoming.boss){const colossus=expandedCampaign()?Expansion.encounter(next,next===totalRounds):null;news.push(colossus?'◈ '+$t(colossus.name)+' · '+$t(colossus.description):scenario===Fieldwork.intro?'👑 '+$t('Mini Dirigível'):isBossEvent()?EventRules.bosses[state.eventBossId].icon+' '+EventRules.bosses[state.eventBossId].name:'👑 BOSS');}
     const milestone=isInfinite()&&next%10===0;
     if(milestone)news.push($T`🪙 +${infiniteMilestoneReward(next)} moedas permanentes ao concluir`);
     root.className=`next-wave-alert ${news.length?'warning':'quiet'}`;
@@ -6651,12 +6685,12 @@ function initPersonalTd(){
     hudPaintAt=0;hudPaintKey='';
     const map=currentMap(),diff=currentDifficulty();
     state.worstLeak=null;leaksByRound.clear();state.objectivesVersion=1;
-    state.eventRulesVersion=EVENT_RULES_VERSION;state.leakTotals={};state.leakReportComplete=true;
+    state.eventRulesVersion=EVENT_RULES_VERSION;state.campaignRulesVersion=1;state.leakTotals={};state.leakReportComplete=true;
     state.matchId=crypto.randomUUID();state.progressAwards=[];state.soldTowers=[];state.bossHealing=0;state.matchPlayers=activeWalletIds().length;state.connectionPaused=false;
     const startingMoney=scenario?.money??(isTraining()?100000:isBossEvent()?eventStartMoney(activeWalletIds().length):isRandom()?MYSTERY_START_MONEY:MATCH_START_MONEY);
     state.playerWallets=Object.fromEntries(activeWalletIds().map(id=>[id,startingMoney]));
     if(!state.playerWallets.host)state.playerWallets.host=startingMoney;
-    state.lives=scenario?.lives??Math.max(1,map.lives+diff.extraLives);
+    state.lives=scenario?.lives??Math.max(1,map.lives+diff.extraLives);state.startingLives=state.lives;
     state.wave=0;state.lastClearedWave=0;state.lastFarmPaidWave=0;state.selected=null;state.selectedTower=null;state.selectedHero=false;state.repositionTower=null;state.hero=null;state.nextTowerId=1;state.nextEnemyId=1;
     state.unitPlacedThisMatch=false;
     state.missionCounts={};state.missionSettledWave=0;state.pendingBossRewards=[];state.pendingPowers={};
@@ -6842,6 +6876,14 @@ function initPersonalTd(){
       hp,maxHp:hp,elite:false,speed,reward,regenPause:0,d:0,slowTimer:0,color:'#ffb347',bossScale:75,strongestHp:strongest};
   }
 
+  function makeCampaignColossus(round,final=false){
+    const def=Expansion.encounter(round,final);if(!def)return null;
+    const boss=makeMiniBoss(round);boss.colossus=def.id;boss.colossusTime=0;boss.name=$t(def.name);boss.color=def.color;
+    boss.hp=boss.maxHp=Number((strongestRegularDurability(round,matchRounds())*def.scale*(final?1.15:1)).toFixed(1));
+    boss.speed=(50+round*2.2)*currentMap().speedMultiplier*currentDifficulty().speed*def.pace;
+    boss.miniBoss=!final;boss.bossScale=def.scale;boss.reward=Math.round((90+round*6)*currentDifficulty().waveReward);return boss;
+  }
+
   function makeDailyBoss(round){
     const format=eventRules(),map=isTraining()?EVENT_ARENA_MAP:currentMap(),diff=currentDifficulty();
     const encounter=Math.max(1,Math.min(format.bossRounds.length,format.bossRounds.indexOf(round)+1||Math.round(round/20)));
@@ -7006,11 +7048,13 @@ function initPersonalTd(){
       return e;
     });
     let boss=null,miniBoss=null;
-    if(!endless&&!isBossEvent()&&!final&&state.wave===15&&state.difficulty!=='easy'){
+    if(expandedCampaign()&&!final&&Expansion.encounter(state.wave)){
+      miniBoss=makeCampaignColossus(state.wave);miniBoss.path=(Math.floor(state.wave/10)-2)%pathsList.length;miniBoss.at=(newcomers.at(-1)?.at||0)+1.7;newcomers.push(miniBoss);
+    }else if(!expandedCampaign()&&!endless&&!isBossEvent()&&!final&&state.wave===15&&state.difficulty!=='easy'){
       miniBoss=makeMiniBoss(state.wave);miniBoss.path=0;miniBoss.at=(newcomers.length?newcomers[newcomers.length-1].at:0)+1.7;newcomers.push(miniBoss);
     }
     if(raidBossRound||final){
-      boss=raidBossRound?makeDailyBoss(state.wave):makeBoss(state.wave);
+      boss=raidBossRound?makeDailyBoss(state.wave):expandedCampaign()?makeCampaignColossus(state.wave,true):makeBoss(state.wave);
       if(isRogue()){
         const stage=state.rogue.stage;boss.hp=boss.maxHp=[80,180,220,900][stage]*(state.rogue.variant==='extreme'?1.5:1);
         boss.speed=38*(1+stage*.13)*(state.rogue.variant==='extreme'?1.08:1);boss.reward=120+stage*70;boss.name=$t('Guardião da Travessia')+' '+(stage+1);boss.bossScale=0;
@@ -7031,8 +7075,8 @@ function initPersonalTd(){
     const milestone=endless&&state.wave%10===0?$T` 🪙 MARCO: conclua a rodada ${state.wave} para receber +${infiniteMilestoneReward(state.wave)} moedas permanentes.`:'';
     const bossNotice=final&&isRogue()?' '+boss.name+' · '+boss.hp.toFixed(0)+' HP.':final&&scenario?' '+$t(scenario.weekKey?'Dirigível na última rodada.':'Mini Dirigível na última rodada.'):raidBossRound
       ?' '+(boss.raidBoss==='eclipse'?'🌑':'🦈')+' INVASÃO '+boss.encounter+'/3! '+boss.name+' chegou com '+boss.hp.toFixed(0)+' HP. '+(boss.raidBoss==='eclipse'?'Retire a categoria marcada da aura após o aviso de 3s!':'Rompa os quatro escudos especializados.')
-      :final?$T` RODADA FINAL! 👑 ${boss.name} chegou com ${boss.hp.toFixed(0)} HP — 75× a vida do inimigo regular mais resistente e anda a 55% da velocidade-base!`:'';
-    sfx((final||raidBossRound)?'boss':'wave');setMsg($T`${overlapping?$t('🚀 Rodada chamada antecipadamente! '):' '}${roundLabel}: ${count} alvos • ${armored} blindado(s) • ${camo} camo${extra?' • '+extra:''}.${miniBoss?$T` MINI BOSS! 👹 ${miniBoss.name} com ${miniBoss.hp.toFixed(0)} HP — 30× o inimigo mais resistente até aqui.`:''}${bossNotice}${milestone}`);
+      :boss?.colossus?' '+boss.name+' · '+boss.hp.toFixed(0)+' HP.':final?$T` RODADA FINAL! 👑 ${boss.name} chegou com ${boss.hp.toFixed(0)} HP — 75× a vida do inimigo regular mais resistente e anda a 55% da velocidade-base!`:'';
+    sfx((final||raidBossRound)?'boss':'wave');setMsg($T`${overlapping?$t('🚀 Rodada chamada antecipadamente! '):' '}${roundLabel}: ${count} alvos • ${armored} blindado(s) • ${camo} camo${extra?' • '+extra:''}.${miniBoss?' '+miniBoss.name+' · '+miniBoss.hp.toFixed(0)+' HP.':''}${bossNotice}${milestone}`);
     updateStats();
   }
 
@@ -7080,7 +7124,7 @@ function initPersonalTd(){
     }
     const type=types[typeId],limit=matchTowerLimit(typeId);
     state.money-=price;
-    const pathTower=['dart','sniper','frost','vine','burst','ninja','laser','wizard','electric','celestial','litter'].includes(typeId);
+    const pathTower=['demonking','pilot','dart','sniper','frost','vine','burst','ninja','laser','wizard','electric','celestial','litter'].includes(typeId);
     const tower={id:state.nextTowerId++,x,y,type:typeId,owner:localWalletId(),elevated:Boolean(perchAt(x,y)),cool:0,level:1,angle:0,paths:pathTower?[0,0,0]:undefined,dartMainPath:null,dartLastPath:null,sniperMainPath:null,sniperLastPath:null,planeTimer:0,planeLastWave:state.wave,
       spent:price,damageDealt:0,pops:0,incomeGenerated:0,masteryAbilityCd:0,masteryBuffTimer:0,fearCooldown:typeId==='demonking'?1.4:0};
     state.towers.push(tower);state.masterySession[typeId].used=true;state.unitPlacedThisMatch=true;
@@ -7323,7 +7367,7 @@ function initPersonalTd(){
     if(!t){setMsg($t('Clique primeiro em um gatinho já posicionado.'));return;}
     if(requestLanAction('upgrade',{towerId:t.id})){setMsg($t('🐾 Upgrade solicitado ao anfitrião.'));return;}
     if(t.type==='mister'){setMsg($t('Mister não aceita upgrades. Ele está ocupado demais jogando.'));return;}
-    if(t.type==='dart'||t.type==='sniper'||t.type==='frost'||t.type==='vine'||t.type==='burst'||t.type==='ninja'||t.type==='laser'||t.type==='wizard'||t.type==='electric'||t.type==='celestial'||t.type==='litter'){setMsg($T`${types[t.type].name} usa a árvore de 3 caminhos na aba de upgrades da direita.`);updateUpgradePanel();return;}
+    if(t.type==='demonking'||t.type==='pilot'||t.type==='dart'||t.type==='sniper'||t.type==='frost'||t.type==='vine'||t.type==='burst'||t.type==='ninja'||t.type==='laser'||t.type==='wizard'||t.type==='electric'||t.type==='celestial'||t.type==='litter'){setMsg($T`${types[t.type].name} usa a árvore de 3 caminhos na aba de upgrades da direita.`);updateUpgradePanel();return;}
     if(t.level>=MAX_LEVEL){setMsg($T`${types[t.type].name} já está no nível máximo.`);return;}
     const cost=upgradeCost(t);
     if(state.money<cost){setMsg($T`Faltam 🐟 ${cost-Math.floor(state.money)} salmões para o upgrade.`);return;}
@@ -7389,6 +7433,8 @@ function initPersonalTd(){
       applyDemonFear(t,{...st,fearRadius:Math.max(W,H)*2,fearBack:95,fearDuration:8,fearVuln:.25,shadowCap:Math.max(12,st.shadowCap||8),shadowDamageMult:(st.shadowDamageMult||1)*1.35},true);
       alive.forEach(e=>{if(!e.dead)applyBurn(e,{damage:Math.max(2,st.damage*.28),interval:.8,ticks:6},{...st,detectsCamo:true,breaksArmor:true});});
       state.pulses.push({x:W/2,y:H/2,range:Math.max(W,H),life:1.2,maxLife:1.2,color:'#7d2dc2'});
+    }else if(t.type==='pilot'){
+      t.masteryBuffTimer=10;
     }else if(t.type==='celestial'){
       t.masteryBuffTimer=12;state.pulses.push({x:t.x,y:t.y,range:st.range,life:1,maxLife:1,color:'#8fdcff'});
       for(const e of alive){const p=pointAt(e.d,e.path);if(Math.hypot(p.x-t.x,p.y-t.y)<=st.range&&e.camo)e.revealed=true;}
@@ -7550,7 +7596,7 @@ function initPersonalTd(){
     const global=effectActive('blizzard')?.35:1;
     const angel=(enemy.divineShield||0)>0?(enemy.angelSlowFactor||.82):1;
     const shield=enemy.eventBoss&&(enemy.bossShieldHp||0)>0?.16:1;
-    const normal=slow*global*angel*shield;
+    const normal=slow*global*angel*shield*(enemy.colossus?Expansion.motion(enemy):1);
     // Do not multiply Vine slow by an already stronger frost/power/shield slowdown.
     return enemy.kind==='boss'&&(enemy.vineSlowTimer||0)>0?Math.min(normal,enemy.vineSlowFactor||.65):normal;
   }
@@ -7785,9 +7831,10 @@ function initPersonalTd(){
     const isBoss=enemy.kind==='boss',count=isBoss?Math.min(3,cap-state.shadowBloons.length):1;
     for(let i=0;i<count;i++){
       const baseHp=Math.max(1,enemy.maxHp||1);
-      state.shadowBloons.push({path:enemy.path||0,d:Math.max(0,pathTotal(enemy.path)-4-i*12),hp:isBoss?6:Math.max(2,Math.min(6,2+Math.floor(baseHp/3))),damage:(isBoss?8.5:Math.max(2,Math.min(8,1.6+baseHp*.34)))*(source?.shadowDamageMult||1),speed:isBoss?105:92,cool:0,life:18,source:{...(source||types.demonking),sourceType:'demonking',isShadowSummon:true}});
+      const royal=isBoss&&source?.shadowRoyal,hp=(royal?10:isBoss?6:Math.max(2,Math.min(6,2+Math.floor(baseHp/3))))*(source?.shadowHpMult||1);
+      state.shadowBloons.push({path:enemy.path||0,d:Math.max(0,pathTotal(enemy.path)-4-i*12),hp,maxHp:hp,elite:Boolean(source?.shadowElite),royal,damage:(royal?14:isBoss?8.5:Math.max(2,Math.min(8,1.6+baseHp*.34)))*(source?.shadowDamageMult||1),speed:isBoss?105:92,cool:0,life:source?.shadowLife||18,source:{...(source||types.demonking),sourceType:'demonking',isShadowSummon:true}});
     }
-    const p=pointAt(pathTotal(enemy.path),enemy.path);spawnFloatText(p.x,p.y-26,isBoss?$t('🌑 ×3 SOMBRAS'):$t('🌑 SOMBRA INVOCADA'),'#d48cff');
+    const p=pointAt(pathTotal(enemy.path),enemy.path);spawnFloatText(p.x,p.y-26,'🌑 ×'+count+' '+$t('SOMBRAS'),'#d48cff');
   }
 
   function updateShadowBloons(dt){
@@ -7803,7 +7850,7 @@ function initPersonalTd(){
 
   function drawShadowBloons(){
     const now=performance.now()/1000;
-    for(const s of state.shadowBloons){const p=pointAt(s.d,s.path),pulse=.85+.12*Math.sin(now*5+s.d*.02);ctx.save();ctx.translate(p.x,p.y);ctx.globalAlpha=.92;ctx.shadowColor='#a64dff';ctx.shadowBlur=12;ctx.fillStyle='#17131f';ctx.beginPath();ctx.ellipse(0,0,13*pulse,16*pulse,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#d45cff';ctx.beginPath();ctx.ellipse(-4,-2,2.3,1.7,-.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(4,-2,2.3,1.7,.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7e3ab8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,15);ctx.quadraticCurveTo(-5,22,2,26);ctx.stroke();ctx.restore();}
+    for(const s of state.shadowBloons){const p=pointAt(s.d,s.path),pulse=.85+.12*Math.sin(now*5+s.d*.02);ctx.save();ctx.translate(p.x,p.y);ctx.scale(s.royal?1.45:s.elite?1.2:1,s.royal?1.45:s.elite?1.2:1);ctx.globalAlpha=.92;ctx.shadowColor='#a64dff';ctx.shadowBlur=12;ctx.fillStyle='#17131f';ctx.beginPath();ctx.ellipse(0,0,13*pulse,16*pulse,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#d45cff';ctx.beginPath();ctx.ellipse(-4,-2,2.3,1.7,-.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(4,-2,2.3,1.7,.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7e3ab8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,15);ctx.quadraticCurveTo(-5,22,2,26);ctx.stroke();ctx.restore();}
   }
 
   function isThermalSource(source){const type=source.sourceType||source.shot;return type==='laser'||Boolean(source.burn&&['dart','burst','wizard','demonking'].includes(type));}
@@ -7816,7 +7863,7 @@ function initPersonalTd(){
     const source=typeof sourceRef==='string'?types[sourceRef]:(sourceRef||{});
     if(enemy.camo&&!enemy.revealed&&!source.detectsCamo)return false;
 
-    let dealt=Math.max(0,Number(amount)||0)*(state.relics.spear>0&&source.sourceType!=='relic'?2:1);
+    let dealt=Math.max(0,Number(amount)||0)*(state.relics.spear>0&&source.sourceType!=='relic'?2:1)*(enemy.colossus?Expansion.resistance(enemy):1);
     const sourceTower=Number.isFinite(source.sourceTowerId)?state.towers.find(t=>t.id===source.sourceTowerId)||(state.soldTowers||[]).find(t=>t.id===source.sourceTowerId):null;
     const sourceHero=source.isHeroSource?state.hero:null;
     const rewardOwner=sourceTower?.owner||sourceHero?.owner||'host';
@@ -7892,7 +7939,7 @@ function initPersonalTd(){
       if(sourceTower){sourceTower.pops=(sourceTower.pops||0)+1;recordMastery(sourceTower.type,'pops',1);}
       if(sourceHero){sourceHero.pops=(sourceHero.pops||0)+1;grantHeroXp(enemy.kind==='boss'?75:(enemy.elite?5:2));}
       const p=pointAt(enemy.d,enemy.path);
-      if(feared&&!source.isShadowSummon&&fearSource)summonShadowBalloon(enemy,fearSource);
+      if(!source.isShadowSummon&&(feared&&fearSource||source.summonOnKill))summonShadowBalloon(enemy,feared&&fearSource?fearSource:source);
       if(enemy.kind==='boss'){
         sfx('boss');
         playMusicTheme(state.map);
@@ -8021,7 +8068,7 @@ function initPersonalTd(){
     const xpReward=diff.clearXp+firstClearBonusXp;
     profile.coins+=coinReward;
     const objectiveAwards=Fieldwork.awardMapObjectives(profile,{map:state.map,difficulty:state.difficulty,
-      rounds:mapRounds(state.map,state.difficulty),priceMultiplier:towerPriceMultiplier(state.map),stats:objectiveStats(),
+      rounds:matchRounds(),priceMultiplier:towerPriceMultiplier(state.map),stats:objectiveStats(),
       eligible:isObjectiveCampaign()&&state.objectivesVersion===1,victory:true});
     const objectiveCoins=objectiveAwards.reduce((sum,o)=>sum+o.coins,0);
     const levels=grantXp(xpReward);
@@ -8055,7 +8102,7 @@ function initPersonalTd(){
     if(state.relics.domain>0)return;
     for(const boss of state.enemies){
       if(boss.dead||boss.raidBoss!=='eclipse')continue;
-      const result=EventRules.aura(boss,state.towers,dt,pointAt);
+      const result=EventRules.aura(boss,state.towers,dt,pointAt,combatPosition);
       for(const unit of result.targets)unit.eclipseStunned=true;
       state.bossHealing+=result.healed;
     }
@@ -8123,7 +8170,7 @@ function initPersonalTd(){
     root.innerHTML=(victory?'':renderDefeatReport())+'<h4>Resumo da equipe</h4><p>🌑 Vida recuperada pelo boss: '+number(report.bossHealing)+' HP. Dano inclui escudos; produção conta fazendas e habilidades, não salmões por estouros.</p>'+(report.rows.length?table(report.players)+'<h4>Contribuição de cada gatinho</h4>'+table(report.rows,true):'<p>Nenhum gatinho foi colocado nesta partida.</p>');
     if(isObjectiveCampaign()&&state.objectivesVersion===1)root.insertAdjacentHTML('afterbegin',
       '<section class="map-objectives result-objectives"><h4>'+$t('Objetivos opcionais do mapa')+'</h4>'+
-      mapObjectiveMarkup(state.map,state.difficulty,{stats:objectiveStats(),victory,earned:objectiveAwards})+'</section>');
+      mapObjectiveMarkup(state.map,state.difficulty,{stats:objectiveStats(),victory,earned:objectiveAwards,rounds:matchRounds()})+'</section>');
     if(state.marketDeals.length)root.insertAdjacentHTML('beforeend','<section class="market-history"><h4>🛒 '+$t('Acordos desta partida')+'</h4>'+state.marketDeals.map(deal=>{
       const offer=Fieldwork.marketOffer(deal.offerId);
       return '<article><b>'+offer.icon+' '+$t(offer.name)+'</b><span>'+marketDealStatus(deal)+'</span></article>';
@@ -8140,6 +8187,27 @@ function initPersonalTd(){
         }
         if(e.burn&&e.burn.ticks<=0)e.burn=null;
       }
+  }
+
+  function updateCampaignAuras(dt,frozen){
+    for(const t of state.towers)t.colossusSuppression=false;
+    if(frozen)return;
+    for(const e of state.enemies){
+      if(e.dead||!['furnace','beacon'].includes(e.colossus))continue;const p=pointAt(e.d,e.path);
+      if(e.colossus==='beacon')for(const t of state.towers){const q=t.type==='pilot'?Expansion.flight(t,t.flightClock||0,W,H):t;if(Math.hypot(q.x-p.x,q.y-p.y)<=125)t.colossusSuppression=true;}
+      else for(const target of state.enemies){if(target.dead||target.kind==='boss'||target.armored||target.hp>=target.maxHp)continue;const q=pointAt(target.d,target.path);if(Math.hypot(q.x-p.x,q.y-p.y)<=105)target.hp=Math.min(target.maxHp,target.hp+target.maxHp*.05*dt);}
+    }
+  }
+  function combatPosition(t){return t.type==='pilot'?Expansion.flight(t,t.flightClock||0,W,H):t;}
+  function updatePilot(t,st,dt){
+    t.flightClock=(t.flightClock||0)+dt;
+    if(!state.waveActive||t.eclipseStunned||(t.stunTimer||0)>0||!st.tractorCount)return;
+    t.tractorClock=(t.tractorClock??st.tractorCooldown)-dt;if(t.tractorClock>0)return;
+    const targets=state.enemies.filter(e=>!e.dead&&e.kind!=='boss'&&(!e.camo||e.revealed||st.detectsCamo)&&(!e.armored||st.tractorArmor)).sort((a,b)=>b.d/pathTotal(b.path)-a.d/pathTotal(a.path)).slice(0,st.tractorCount);
+    if(!targets.length)return;t.tractorClock=st.tractorCooldown;
+    const ship=Expansion.flight(t,t.flightClock,W,H);
+    for(const e of targets){const p=pointAt(e.d,e.path);e.d=st.tractorReturn?0:Math.max(0,e.d-150);state.lightning.push({points:[ship,p,pointAt(e.d,e.path)],life:.6,maxLife:.6,color:'#8ee5d1',kind:'tractor'});}
+    recordMastery(t.type,'actions',targets.length);spawnFloatText(ship.x,ship.y-26,$t('RETORNO')+' ×'+targets.length,'#b0f2dd');
   }
 
   function update(dt,now){
@@ -8161,6 +8229,7 @@ function initPersonalTd(){
 
     state.enemies.forEach(e=>{
       if(frozen){tickEnemyBurn(e,dt);return;}
+      if(e.colossus)e.colossusTime=(e.colossusTime||0)+dt;
       e.slowTimer=Math.max(0,(e.slowTimer||0)-dt);
       if(e.slowTimer<=0)e.slowFactor=1;
       e.rootTimer=Math.max(0,(e.rootTimer||0)-dt);
@@ -8231,6 +8300,7 @@ function initPersonalTd(){
       return true;
     });
 
+    updateCampaignAuras(dt,frozen);
     const speedBoost=effectActive('frenzy')?2:1,damageBoost=effectActive('focus')?2:1;
     state.screenShake=Math.max(0,state.screenShake-dt*18);
     state.towers.forEach(t=>{t.recoil=Math.max(0,(t.recoil||0)-dt*5.5);t.attackFlash=Math.max(0,(t.attackFlash||0)-dt*7);t.stunTimer=Math.max(0,(t.stunTimer||0)-dt);});
@@ -8248,6 +8318,7 @@ function initPersonalTd(){
         if(t.misterQuit)return;
       }
       const st=towerStats(t);
+      if(t.type==='pilot')updatePilot(t,st,dt);
       if(st.farm||st.supportOnly)return;
       if((t.stunTimer||0)>0||t.eclipseStunned)return;
 
@@ -8360,6 +8431,10 @@ function initPersonalTd(){
         return;
       }
 
+      if(t.type==='pilot'){
+        const mode=TARGET_PRIORITIES.includes(t.priority)?t.priority:'first',targets=targetsInRange(t,st).sort((a,b)=>targetPriorityScore(b,mode)-targetPriorityScore(a,mode));if(!targets.length)return;t.cool=st.rate;const ship=Expansion.flight(t,t.flightClock||0,W,H);
+        for(let i=0;i<Math.max(1,st.multiShot||1);i++){const target=targets[i%targets.length],p=pointAt(target.d,target.path);state.shots.push({x:ship.x+(i-1)*5,y:ship.y+14,tx:p.x,ty:p.y,target:target.id,type:'pilot',sourceType:'pilot',sourceStats:st,towerId:t.id,speed:800,damage:st.damage*damageBoost,slow:st.slow,splash:0,color:st.color,level:Math.max(...Expansion.unitPaths(t))});}return;
+      }
       if(t.type==='celestial'){
         const valid=targetsInRange(t,st);if(!valid.length)return;
         t.cool=st.rate;triggerAttackFx(t,st,'celestial');
@@ -8729,6 +8804,7 @@ function drawLitterBoxTower(t,st,selected,tier){
 }
 
 function drawTower(t){
+    if(t.type==='pilot'){Expansion.drawPilot(ctx,t,t.flightClock||0,W,H,loadArt(catArtUrl('pilot')),t.id===state.selectedTower);return;}
     const st=towerStats(t),dartTier=t.type==='dart'?Math.max(0,...dartPaths(t)):null,sniperTier=t.type==='sniper'?Math.max(0,...sniperPaths(t)):null,frostTier=t.type==='frost'?Math.max(0,...frostPaths(t)):null,vineTier=t.type==='vine'?Math.max(0,...vinePaths(t)):null,burstTier=t.type==='burst'?Math.max(0,...burstPaths(t)):null,ninjaTier=t.type==='ninja'?Math.max(0,...ninjaPaths(t)):null,laserTier=t.type==='laser'?Math.max(0,...laserPaths(t)):null,wizardTier=t.type==='wizard'?Math.max(0,...wizardPaths(t)):null,electricTier=t.type==='electric'?Math.max(0,...electricPaths(t)):null,celestialTier=t.type==='celestial'?Math.max(0,...celestialPaths(t)):null,litterTier=t.type==='litter'?Math.max(0,...litterPaths(t)):null,pathTier=t.type==='dart'?dartTier:t.type==='sniper'?sniperTier:t.type==='frost'?frostTier:t.type==='vine'?vineTier:t.type==='burst'?burstTier:t.type==='ninja'?ninjaTier:t.type==='laser'?laserTier:t.type==='wizard'?wizardTier:t.type==='electric'?electricTier:t.type==='celestial'?celestialTier:t.type==='litter'?litterTier:null,lv=pathTier!==null?Math.max(1,pathTier):t.level||1,selected=t.id===state.selectedTower;
     if(t.type==='litter'){drawLitterBoxTower(t,st,selected,litterTier||0);return;}
     const mastered=matchMasteryLevel(t.type)>=50;
@@ -9087,7 +9163,8 @@ function drawEnemy(e){
       // Boss visual: um dirigível/carrinho voador, bem maior e imediatamente reconhecível.
       const bob=Math.sin(t*3+e.id)*2.2;
       ctx.translate(0,bob);
-      if(e.raidBoss==='eclipse'){
+      if(e.colossus){Expansion.drawColossus(ctx,e,t);
+      }else if(e.raidBoss==='eclipse'){
         const c=EventRules.classes[EventRules.phaseClass(e.bossPhase)],orb=ctx.createRadialGradient(-14,-15,4,0,0,45);orb.addColorStop(0,'#9f72c9');orb.addColorStop(.5,'#452664');orb.addColorStop(1,'#15172e');
         ctx.shadowColor=c.color;ctx.shadowBlur=22;ctx.fillStyle=orb;ctx.strokeStyle='#e2c6ff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,42,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
         ctx.strokeStyle=c.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,56,22,t*.45,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#c8a3df77';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,51,30,-t*.3,0,Math.PI*2);ctx.stroke();

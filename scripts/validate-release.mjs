@@ -15,6 +15,8 @@ const requiredFiles = [
   "index.html",
   "src/game.js",
   "src/rogue.js",
+  "src/expansion.js",
+  "assets/gatinhos/pilot.svg",
   "src/visuals.js",
   "src/events.js",
   "src/fieldwork.js",

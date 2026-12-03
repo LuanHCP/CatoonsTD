@@ -1,8 +1,19 @@
 # Checklist de Beta / Playtest
 
-## Objetivo — v0.40.1
+## Objetivo — v0.41.0
 
 Validar se os sistemas atuais funcionam juntos antes de adicionar novas mecânicas grandes.
+
+## Próxima atualização — v0.41.0
+
+- [ ] Completar campanhas de cada categoria com 20/35/50/60 rodadas e conferir os encontros desde a 20. Testar as três dificuldades em cada categoria.
+- [ ] Retomar checkpoints da v0.40.1 com a quantidade anterior de rodadas, orçamento dos objetivos, vidas e investimentos preservados.
+- [ ] Gato Astro: seleção pela plataforma, decolagem, disparos leves/rápidos, três caminhos e maestria máxima. Testar mouse/toque, pausa e velocidade 1×/2×/3×.
+- [ ] Resgate: capacidade/recarga por tier, início da própria rota, camuflagem, blindados somente no T4, chefes imunes e ausência de salmões/cartas pelo retorno.
+- [ ] Rei Demônio: seis combinações de caminhos, sombras de elite/reais, capacidade limitada e ausência de invocação em cadeia por sombras.
+- [ ] Vingança: vidas iniciais, perda, cura, retorno à partida salva, limite de bônus e cooperação. Não retirar vidas automaticamente.
+- [ ] Colossos: proteção do Casulo, arrancadas da Caravela, cura limitada da Fornalha, aura local do Farol e ciclos da Coroa. Conferir o aviso antes da rodada.
+- [ ] Campanha cooperativa de 2–4 aparelhos, autoridade de compra, salmões por jogador, atualização das posições da nave e reconexão. Playtest humano nas campanhas longas e nas equipes aleatórias do roguelike.
 
 ## Roguelike e relíquias — v0.40.0
 
@@ -213,7 +224,7 @@ Validações automatizadas executadas em 23/10/2026:
 Ainda exige playtest humano: balanceamento de uma partida completa sem atalhos de teste, desempenho em celulares físicos e reconexão entre computadores distintos por LAN/VPN. A integração automatizada não demonstra que uma composição real vence o Insano.
 
 ```text
-Versão: v0.40.0
+Versão: v0.41.0
 Idioma:
 Mapa:
 Tier:

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.41.0 — Gato Astro, Rei Demônio e Colossos
+
+- Gato Astro, da classe Tecnológico, liberado no nível 7: plataforma selecionável e nave com patrulha visual pelo mapa, tiros leves/rápidos e três caminhos de cinco tiers. Esquadrão de Pulso, Resgate Orbital e Farol de Reconhecimento. Resgate não devolve chefes; blindados só a partir do T4.
+- Rei Demônio recebe árvores Necromante, A Vingança do Rei e Soberano do Medo. Sombras com mais resistência/dano e Arautos Reais; vingança limitada pelas vidas iniciais, reduzida ao curar; medo como suporte à equipe. Cada unidade usa até dois caminhos, um T5 e outro T3. Investimentos de unidades antigas são preservados.
+- Campanha e Caixinha Misteriosa passam a 20/35/50/60 rodadas conforme a categoria Iniciante/Mediano/Difícil/Impossível. Fácil/Normal/Difícil continuam variantes de inimigos, velocidade, vidas e recompensas. Introdução, roguelike, desafios e eventos mantêm seus formatos.
+- Colossos próprios a cada dez rodadas desde a 20: Casulo de Lata, Caravela da Maré, Fornalha Errante, Farol do Silêncio e Coroa do Vazio, com formas e comportamentos diferentes. A categoria Mediana encerra na 35 com um comandante da classe Caravela. São inimigos da campanha, separados dos dois bosses diários.
+- Checkpoints guardam a versão das regras e as vidas iniciais; partidas anteriores continuam com as rodadas e orçamento anteriores. Novas árvores funcionam na coleção, na campanha, no cooperativo e nas cartas do roguelike.
+- Compartilhamento de expedições, instintos, interações de cenário e o futuro boss desmontável permanecem propostas para desenvolvimento posterior.
+
 ## v0.40.1 — correção do posicionamento no roguelike
 
 - O botão de sorteio aceita cliques e toques no roguelike; antes, aparecia na tela mas só armava o posicionamento na Caixinha Misteriosa.

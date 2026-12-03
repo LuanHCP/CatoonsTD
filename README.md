@@ -8,7 +8,7 @@
 
 Objetivos opcionais da campanha solo: até três unidades colocadas, orçamento de salmões e vitória sem vendas. Cada um concede 30 moedas uma vez por mapa e dificuldade. O progresso fica salvo no perfil.
 
-**Status:** Beta público · **Build:** v0.40.1
+**Status:** Beta público · **Build:** v0.41.0
 **Plataformas:** Navegador moderno em computador e celular · Windows x64 via launcher local
 **Idiomas:** Português (Brasil) e English — detectado pelo navegador, com troca manual no jogo
 
@@ -34,6 +34,7 @@ Para testar localmente, você também pode abrir `index.html` em Edge/Chrome. Pa
 
 ## ✨ Destaques do projeto
 
+- **Novidades v0.41.0:** Gato Astro, três caminhos para o Rei Demônio, 20/35/50/60 rodadas por categoria e cinco Colossos progressivos de campanha. [Regras e limites da atualização](docs/EXPANSAO_041.md).
 - **Travessia das Relíquias**: roguelike solo em quatro mapas de seis rodadas, gatinhos aleatórios por 200 salmões e upgrades apenas por cartas. Vidas e equipe continuam entre mapas, com reposicionamento gratuito e checkpoint próprio. A Extrema conquista quatro relíquias permanentes; equipe até duas para usar na campanha. [Regras completas](docs/ROGUELIKE.md).
 - **Interface e combate:** navegação agrupada, ícones próprios, prévias com trajetos reais dos balões, três estágios visuais dos upgrades e intensidade dos efeitos ajustável por aparelho.
 - **Mercado de Peixes:** carrinho durante a partida com até 3 acordos, no máximo 1 por rodada. Troque duas rodadas mais difíceis por salmões ou moedas na vitória; os riscos se somam e não alteram bosses. No cooperativo, o anfitrião negocia e cada jogador recebe a recompensa.
@@ -51,14 +52,14 @@ Para testar localmente, você também pode abrir `index.html` em Edge/Chrome. Pa
 - **Missões e treino**. Três missões solo rotativas, recompensa semanal, almanaque de inimigos e um campo de treino sem efeitos no perfil.
 - **Retomada solo**. Campanha e evento têm checkpoints separados entre rodadas. Abra **Continuar partida** na central para retomar.
 
-- **Categorias dos 17 gatinhos**: Padrão, Mágico, Tecnológico e Suporte, com símbolos, cores e filtros na coleção e na partida. Segredo/exclusividade continuam sendo condições de desbloqueio.
+- **Categorias dos 18 gatinhos**: Padrão, Mágico, Tecnológico e Suporte, com símbolos, cores e filtros na coleção e na partida. Segredo/exclusividade continuam sendo condições de desbloqueio.
 - **Dois bosses em rotação diária**, alternados à meia-noite de Brasília. O **Eclipse Devorador** atordoa a categoria marcada somente dentro de sua aura e se cura com esses gatos. Cada etapa avisa por 3s; reposicionar/vender interrompe o efeito, e a cura não restaura etapas vencidas. Heróis não entram nas categorias.
 - **Conquistas e cosméticos do Eclipse**: broches, banners e foto lunar, incluindo **Banquete Negado** por vencer sem nenhuma cura nas três invasões.
 - **Resumo de vitória/derrota** com dano e produção por jogador/gatinho, vida recuperada pelo boss e histórico dos gatos vendidos. Disponível também aos convidados.
 
 - **14 mapas** organizados em 4 tiers: 6 Iniciantes, 4 Médios, 2 Difíceis e 2 Impossíveis. Em **Festa na Igreja**, duas rotas formam uma cruz e os bancos funcionam como posições elevadas.
 - **3 dificuldades por mapa**: Fácil, Normal e Difícil.
-- **17 gatinhos**, incluindo personagens secretos, o **Gatinho Rei Demônio**, o exclusivo **Gato Celestial**, a unidade de suporte **Caixinha de Areia** e o inútil (de propósito) **Gatinho Mister**.
+- **18 gatinhos**, incluindo personagens secretos, o **Gatinho Rei Demônio**, o exclusivo **Gato Celestial**, a unidade de suporte **Caixinha de Areia** e o inútil (de propósito) **Gatinho Mister**.
 - **Roleta Celestial** com um giro gratuito a cada 24 horas, recompensas de moedas/XP e garantia do Gato Celestial no 50º giro sem sucesso.
 - **Árvores de upgrade** com caminhos e crosspath limitado em unidades específicas, incluindo o Rei Demônio com Senhor do Medo, Chamas do Abismo e Legião Sombria.
 - **Maestria até o nível 50**, com bônus permanentes, skin dourada e habilidade exclusiva no nível máximo.
